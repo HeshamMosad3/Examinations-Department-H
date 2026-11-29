@@ -8,6 +8,8 @@
         [cms('global.footer.service_4', 'الشهادات الدولية'), cms_url('global.footer.service_4_url', url('/#certifications'))],
         [cms('global.footer.service_5', 'المقاييس والتقييم'), cms_url('global.footer.service_5_url', url('/#assessments'))],
     ];
+    // Quick links column is hidden for now (see the commented block below). Restore this array together with it:
+    /*
     $links = [
         [cms('global.footer.link_1', 'الرئيسية'), cms_url('global.footer.link_1_url', url('/'))],
         [cms('global.footer.link_2', 'الدورات'), cms_url('global.footer.link_2_url', url('/courses'))],
@@ -15,6 +17,7 @@
         [cms('global.footer.link_4', 'المقاييس'), cms_url('global.footer.link_4_url', url('/#assessments'))],
         [cms('global.footer.link_5', 'عن دار الرؤى'), cms_url('global.footer.link_5_url', url('/#about'))],
     ];
+    */
     $phone = cms('global.footer.phone', '+966 50 623 5130'); // Figma: WhatsApp number
     $email = cms('global.footer.email', 'info@alruaa.com');
 @endphp
@@ -44,7 +47,8 @@
         </ul>
       </div>
 
-      {{-- Quick links --}}
+      {{-- Quick links column (روابط سريعة): hidden on request, kept here so it can come back. To restore: un-comment this block and the $links array above,
+           then switch the footer layout rules in theme.css back to 4 columns (see the "4 columns" notes there).
       <div class="bs-fcol bs-fcol-links">
         <div class="bs-fhead"><h4>{{ cms('global.footer.links_title', 'روابط سريعة') }}</h4><span class="bs-fhead-mark" dir="ltr"><i></i><b></b></span></div>
         <ul class="bs-flist">
@@ -53,6 +57,7 @@
           @endforeach
         </ul>
       </div>
+      --}}
 
       {{-- Contact --}}
       <div class="bs-fcol bs-fcol-contact">

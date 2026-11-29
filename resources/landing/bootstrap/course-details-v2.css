@@ -16,8 +16,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .cdv2-wrap { max-width: 1241px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 64px; }
 
 /* ---------- Top bar: countdown (82) + logo bar (92) = 174 ---------- */
-.cdv2-top { display: contents; } /* so the logo bar can stick to the viewport top (its containing block becomes <body>) */
-.cdv2-countdown { position: relative; height: 82px; box-sizing: border-box; background: #204A7A; border-bottom: 2px solid #CFA63D; display: flex; align-items: center; justify-content: center; gap: 107px; direction: ltr; }
+.cdv2-top { display: contents; } /* so the countdown can stick to the viewport top (its containing block becomes <body>); the logo bar scrolls away with the page */
+.cdv2-countdown { position: sticky; top: 0; z-index: 1030; height: 82px; box-sizing: border-box; background: #204A7A; border-bottom: 2px solid #CFA63D; display: flex; align-items: center; justify-content: center; gap: 107px; direction: ltr; }
 .cdv2-cd { display: flex; gap: 6px; }
 .cdv2-cd-box { box-sizing: border-box; width: 56px; min-width: 56px; padding: 4px 6px; border-radius: 8px; background: rgba(255,255,255,.1); text-align: center; }
 .cdv2-cd-box b { display: block; font: 900 18px/28px 'Cairo', sans-serif; color: #fff; }
@@ -30,7 +30,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .cdv2-cd-seats { color: #E6B844; }
 .cdv2-cd-sep { width: 16px; height: 1px; transform: rotate(90deg); margin: 0 5px; }
 .cdv2-cd-dot { width: 5px; height: 5px; border-radius: 50%; background: #FBBF24; box-shadow: 0 0 8px #FBBF24; margin-left: 9px; }
-.cdv2-logobar { position: sticky; top: 0; z-index: 1030; height: 92px; display: flex; justify-content: center; align-items: flex-start; padding-top: 6px; box-sizing: border-box; background: linear-gradient(180deg, #F1F1F1 0, #FBFBFB 40%, #FCFCFC 100%); }
+.cdv2-logobar { position: relative; height: 92px; display: flex; justify-content: center; align-items: flex-start; padding-top: 6px; box-sizing: border-box; background: linear-gradient(180deg, #F1F1F1 0, #FBFBFB 40%, #FCFCFC 100%); }
 .cdv2-logobar a { position: relative; display: block; width: 86px; height: 79px; overflow: hidden; }
 .cdv2-logobar .cdv2-logo-m { display: none; }
 .cdv2-logobar .cdv2-logo-d { position: absolute; height: 124.73%; left: -14.4%; top: -12.77%; width: 127.45%; max-width: none; } /* Figma crop of 3931:12658 */
@@ -42,7 +42,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* rail = form 562.6 + 64 down to the "اكتشف تفاصيل الدورة" divider */
 .cdv2-form-rail { width: 458.6px; height: 626.6px; flex: none; }
 /* the enrollment card (top = 626.6 + 94 = 720.6) pins as soon as it appears and stays until the end of the page (the side column spans all of it) */
-.cdv2-side .cdv2-card { margin-top: 94px; position: sticky; top: 108px; }
+.cdv2-side .cdv2-card { margin-top: 94px; position: sticky; top: 98px; }
 .cdv2-hero { grid-column: 1; grid-row: 1; }
 .cdv2-discover { grid-column: 1 / -1; grid-row: 2; width: 100%; }
 .cdv2-stage > .cdv2-main { grid-column: 1; grid-row: 3; }
@@ -76,7 +76,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .cdv2-badges span { font-size: 12px; line-height: 1.5; font-weight: 600; color: #262626; white-space: nowrap; }
 
 /* booking form card — 458.6 × 562.6 */
-.cdv2-form { position: relative; z-index: 5; /* scrolls with the hero: always 64px above the "اكتشف تفاصيل الدورة" divider, as in Figma */ scroll-margin-top: 108px; box-sizing: border-box; width: 458.6px; height: 562.6px; padding: 18px 38px; background: #fff; border: .8px solid #E3E8EF; border-radius: 16px; filter: drop-shadow(0 4px 13px rgba(23,53,90,.1)); display: flex; flex-direction: column; gap: 24px; }
+.cdv2-form { position: relative; z-index: 5; /* scrolls with the hero: always 64px above the "اكتشف تفاصيل الدورة" divider, as in Figma */ scroll-margin-top: 98px; box-sizing: border-box; width: 458.6px; height: 562.6px; padding: 18px 38px; background: #fff; border: .8px solid #E3E8EF; border-radius: 16px; filter: drop-shadow(0 4px 13px rgba(23,53,90,.1)); display: flex; flex-direction: column; gap: 24px; }
 .cdv2-form-head { width: 339px; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .cdv2-form-logo { position: relative; display: block; width: 61px; height: 61px; overflow: hidden; }
 .cdv2-form-logo img { position: absolute; height: 119.09%; left: -12.38%; top: -11.82%; width: 124.76%; max-width: none; }
@@ -372,7 +372,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .cdv2-countdown .cdv2-cd-label, .cdv2-countdown .cdv2-cd-seats { font-size: 11px; margin: 0; }
   .cdv2-countdown .cdv2-cd-sep { width: 9px; margin: 0 -3.35px; } /* measured against Figma: label → line 6.7, line → text 8 */
   .cdv2-countdown .cdv2-cd-dot { margin-left: .7px; }
-  .cdv2-logobar { height: 57px; padding-top: 3px; background: #FCFCFC; } /* Figma: white at 65% over the #F6F6F6 page — opaque now that it sticks */
+  .cdv2-logobar { height: 57px; padding-top: 3px; background: #FCFCFC; } /* Figma: white at 65% over the #F6F6F6 page */
   .cdv2-logobar a { width: 58px; height: 45px; overflow: visible; } /* centred in the bar */ /* box = Figma 58 × 45; the png's empty margins may spill, the logo itself is never clipped */
   .cdv2-logobar .cdv2-logo-d { display: none; }
   .cdv2-logobar .cdv2-logo-m { display: block; position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: fill; max-width: none; } /* Figma 3931:14239 stretches the square logo to 58 × 45 (size-full, no object-fit) */

@@ -95,7 +95,7 @@
           </div>
         </section>
         @else
-        <form class="cdv2-form" action="#" method="post" novalidate data-registered="{{ $v2['registered_demo'] ?? '' }}" data-whatsapp="https://wa.me/{{ ltrim($course['help']['phone'], '+') }}" data-start="{{ $v2['start_at'] }}" data-title="{{ trim($course['title'].' '.$course['title_en']) }}">
+        <form class="cdv2-form" action="#" method="post" novalidate data-registered="{{ $v2['registered_demo'] ?? '' }}" data-whatsapp="https://wa.me/{{ ltrim($course['help']['phone'], '+') }}" data-start="{{ $v2['start_at'] }}" data-days="{{ \Illuminate\Support\Carbon::parse($c['date_from'])->diffInDays(\Illuminate\Support\Carbon::parse($c['date_to'])) + 1 }}" data-place="{{ $h['location'] }}" data-title="{{ trim($course['title'].' '.$course['title_en']) }}">
           <div class="cdv2-form-head">
             <span class="cdv2-form-logo"><img src="{{ $im }}/hero-WhatsAppImage.png" alt="" /></span>
             <div class="cdv2-form-title"><h2>{{ $f['title'] }}</h2><img src="{{ $ic }}/hero-Line72.svg" alt="" aria-hidden="true" /></div>
