@@ -86,9 +86,9 @@ $(function () {
   // ---- floating signup button: appears as soon as the booking form starts leaving the screen; click brings the form back ----
   var form = document.querySelector('.cdv2-form'), fab = document.getElementById('cdv2-fab');
   if (form && fab) {
-    var bar = document.querySelector('.cdv2-logobar');
+    var bar = document.querySelector('.cdv2-countdown');
     var checkFab = function () {
-      // shown once the booking form has completely left the screen (its bottom edge is under the sticky logo bar); hidden again when it comes back
+      // shown once the booking form has completely left the screen (its bottom edge is under the sticky countdown bar); hidden again when it comes back
       var r = form.getBoundingClientRect();
       var show = r.bottom <= (bar ? bar.offsetHeight : 0);
       fab.classList.toggle('is-visible', show);
@@ -163,10 +163,17 @@ $(function () {
     for (i = 0; i <= a.length; i++) { d[i] = [i]; }
     for (j = 1; j <= b.length; j++) { d[0][j] = j; }
     for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++)
+    {
       d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); // swapped letters
+    }
     return d[a.length][b.length];
   };
-  var phoneDigits = function (v) { return v.replace(/\D/g, '').replace(/^966/, '').replace(/^0/, ''); };
+  // Arabic-Indic (٠-٩) and Persian (۰-۹) digits -> 0-9
+  var westernDigits = function (v) {
+    return String(v).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 0x0660; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 0x06F0; });
+  };
+  var phoneDigits = function (v) { return westernDigits(v).replace(/\D/g, '').replace(/^966/, '').replace(/^0/, ''); };
   var setErr = function (input, msg, suggestion) {
     var $field = $(input).closest('.cdv2-field'), $err = $field.find('.cdv2-err');
     $field.toggleClass('is-error', !!msg);
@@ -203,6 +210,10 @@ $(function () {
     return true;
   };
   $('.cdv2-form')
+    .on('input', 'input[name="phone"]', function () {
+      var conv = westernDigits(this.value);
+      if (conv !== this.value) { var pos = this.selectionStart; this.value = conv; try { this.setSelectionRange(pos, pos); } catch (err) {} }
+    })
     .on('input', 'input', function () { if ($(this).closest('.cdv2-field').hasClass('is-error')) check(this); })
     .on('blur', 'input', function () { if ($.trim(this.value)) check(this); })
     .on('mousedown click', '.cdv2-err button', function (e) { e.preventDefault(); if (e.type === 'click') { var i = $(this).closest('.cdv2-field').find('input')[0]; i.value = $(this).data('fill'); check(i); i.focus(); } });
@@ -212,7 +223,7 @@ $(function () {
     var f = this, first = null;
     $(f).find('input').each(function () { if (!check(this) && !first) first = this; });
     if (first) { first.focus(); return; }
-    var digits = f.phone.value.replace(/\D/g, '').replace(/^966/, '').replace(/^0/, '');
+    var digits = phoneDigits(f.phone.value);
     $('[data-cdv2-wa]').attr('href', $(f).data('whatsapp'));
     if ($(f).data('registered') && String(digits) === String($(f).data('registered'))) {
       $('[data-cdv2-masked]').text('+966 ' + digits.slice(0, 3) + ' ••• ' + digits.slice(-3));
@@ -223,17 +234,42 @@ $(function () {
     }
   });
 
-  // "add to calendar": a one-event .ics file from the course start
+  // "add to calendar": iPhone/iPad (and desktop) get a .ics file with 3 reminders (3 days, 1 day and 1 hour before);
+  // Android opens Google Calendar with the event filled in. The course repeats every day from the start date to the end date.
   $('[data-cdv2-ics]').on('click', function () {
     var f = document.querySelector('.cdv2-form');
     var start = new Date($(f).data('start')), end = new Date(start.getTime() + 7 * 3600 * 1000);
+    var days = parseInt($(f).data('days'), 10) || 1;
+    var title = String($(f).data('title')), place = String($(f).data('place') || ''), url = location.href.split('#')[0];
     var z = function (d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
-    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dar Al-Ruya//Course//AR', 'BEGIN:VEVENT',
-      'UID:' + z(start) + '@dar-alruya', 'DTSTAMP:' + z(new Date()), 'DTSTART:' + z(start), 'DTEND:' + z(end),
-      'SUMMARY:' + String($(f).data('title')).replace(/[,;]/g, ' '), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    var esc = function (t) { return String(t).replace(/[\\,;]/g, function (c) { return '\\' + c; }).replace(/\n/g, '\\n'); };
+    var ua = navigator.userAgent || '';
+    var isAndroid = /Android/i.test(ua);
+    var isApple = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    if (isAndroid) {
+      var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+        + '&text=' + encodeURIComponent(title)
+        + '&dates=' + z(start) + '/' + z(end)
+        + '&details=' + encodeURIComponent(url)
+        + (place ? '&location=' + encodeURIComponent(place) : '')
+        + (days > 1 ? '&recur=' + encodeURIComponent('RRULE:FREQ=DAILY;COUNT=' + days) : '');
+      window.open(g, '_blank', 'noopener');
+      return;
+    }
+
+    var alarm = function (trigger, text) {
+      return ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(text), 'TRIGGER:' + trigger, 'END:VALARM'];
+    };
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dar Al-Ruya//Course//AR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+      'UID:' + z(start) + '@dar-alruya', 'DTSTAMP:' + z(new Date()), 'DTSTART:' + z(start), 'DTEND:' + z(end)]
+      .concat(days > 1 ? ['RRULE:FREQ=DAILY;COUNT=' + days] : [])
+      .concat(['SUMMARY:' + esc(title)], place ? ['LOCATION:' + esc(place)] : [], ['URL:' + url])
+      .concat(alarm('-P3D', title + ' - بعد 3 أيام'), alarm('-P1D', title + ' - بكرة'), alarm('-PT1H', title + ' - بعد ساعة'))
+      .concat(['END:VEVENT', 'END:VCALENDAR']).join('\r\n');
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-    a.download = 'course.ics';
+    if (!isApple) a.download = 'course.ics'; // iOS Safari opens the "Add to Calendar" sheet itself for a .ics link
     document.body.appendChild(a); a.click(); a.remove();
   });
 
