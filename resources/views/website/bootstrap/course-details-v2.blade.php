@@ -4,6 +4,10 @@
 @section('description', $course['lead'])
 @section('no_header', '1')
 
+@push('meta')
+  @include('website.bootstrap.partials.course-share')
+@endpush
+
 @push('vite')
   {{ (clone app(\Illuminate\Foundation\Vite::class))->useHotFile(public_path('landing.hot'))->useBuildDirectory('assets/website/build')->withEntryPoints(['resources/landing/bootstrap/course-details-v2.js']) }}
 @endpush

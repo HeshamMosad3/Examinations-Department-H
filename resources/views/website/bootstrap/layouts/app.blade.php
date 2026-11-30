@@ -8,6 +8,7 @@
   <meta name="description" content="@yield('description', cms('global.seo.description', 'دار الرؤى للتدريب - منصة رائدة في التدريب والتطوير وبناء المهارات القيادية.'))" />
   <meta name="theme-color" content="#204A7A" />
   <link rel="icon" type="image/png" href="/assets/website/images/logo.png" />
+  @stack('meta')
 
   {{-- Bootstrap 5 (RTL) + jQuery + FontAwesome + fonts: installed with npm and bundled by Vite (no CDN).
        This layout does NOT load the Tailwind bundle, so the two frameworks never clash. --}}
