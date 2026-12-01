@@ -89,6 +89,15 @@
         @foreach ($courses as $c)
           <div class="col-12 col-md-6 col-xl-4 course-col" data-search="{{ $c['title'] }} {{ implode(' ', $c['cover']) }} {{ $c['desc'] }}">
             <article class="course-card">
+              @php($coverFile = 'assets/website/images/courses/covers/'.($c['slug'] ?? '').'.webp')
+              @if (! empty($c['slug']) && is_file(public_path($coverFile)))
+              {{-- Figma cover: photo + title + details flattened into one image (Figma 4165:18294–18311), so "Save image as" keeps the details --}}
+              <div class="course-cover course-cover--img">
+                <a href="{{ route('courses.show', $c['slug']) }}" class="course-cover-link" tabindex="-1" aria-hidden="true"><img src="/{{ $coverFile }}" srcset="/{{ str_replace('.webp', '-2x.webp', $coverFile) }} 796w, /{{ $coverFile }} 1194w" sizes="(min-width: 1200px) 400px, (min-width: 768px) 50vw, 100vw"
+                  width="1194" height="1077" class="course-cover-flat" loading="lazy" decoding="async"
+                  alt="{{ $c['title'] }} – دار الرؤى للتدريب، أونلاين. الساعات التدريبية: {{ $c['hours'] }}، المدة الكلية: {{ $c['days'] }}، مجانية (لا تشمل الشهادة)، معتمدة برقم اعتماد {{ $c['accr'] }}" /></a>
+              </div>
+              @else
               <div class="course-cover">
                 @php($p = $c['pos'] ?? null)
                 <img src="{{ $img }}/{{ $c['img'] }}" alt="" class="course-cover-img{{ $p ? ' has-pos' : '' }}" loading="lazy"
@@ -137,6 +146,7 @@
                   </div>
                 </div>
               </div>
+              @endif
 
               <div class="course-body">
                 <span class="course-tag">الدورات التطويرية</span>

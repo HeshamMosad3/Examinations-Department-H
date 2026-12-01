@@ -341,3 +341,15 @@
   .info-row:last-child strong { margin-top: .9px; }
   .trust-box { padding-top: 8.9px; }
 }
+
+/* Flattened Figma covers (photo + title + details in one image, so "Save image as" keeps the details).
+   The box follows the image proportions instead of a fixed height, so nothing is cropped at any card width:
+   desktop frame 398 × 359, phone frame 361 × 329. Courses without an image keep the HTML cover above. */
+.course-cover--img { background: #0B2440; }
+/* the image sits above the card-wide title link (z-index 2) inside its own link: a click still opens the course,
+   and right-click offers "Save image as" (the title link stays the keyboard / screen-reader target) */
+.course-cover-link { position: relative; z-index: 3; display: block; width: 100%; height: 100%; }
+.course-cover-flat { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+/* every cover (image or HTML fallback) keeps the Figma proportions, so cards in one row stay the same height */
+.course-cover { height: auto; aspect-ratio: 361 / 329; }
+@media (min-width: 768px) { .course-cover { height: auto; aspect-ratio: 398 / 359; } }
