@@ -406,26 +406,8 @@
           </div>
         </section>
 
-        {{-- corporate training banner → quote dialog (Figma 4169:12832) --}}
+        {{-- corporate training banner → quote dialog (Figma 4169:12832); takes the place of the old closing countdown banner --}}
         @include('website.bootstrap.partials.course-corp-banner-v2')
-
-        {{-- closing countdown banner (only before the course starts) --}}
-        @unless ($ended || $ongoing)
-        <section class="cdv2-closing" aria-label="{{ $v2['closing']['text'] }}">
-          <span class="cdv2-closing-blob" aria-hidden="true"></span>
-          <div class="cdv2-closing-in" dir="ltr">
-            <div class="cdv2-cd" data-cdv2-countdown="{{ $v2['start_at'] }}" role="timer" aria-label="{{ $tb['label'] }}">
-              @foreach ([3, 2, 1, 0] as $i)
-                <div class="cdv2-cd-box{{ $i === 3 ? ' is-sec' : '' }}"><b data-unit="{{ ['d', 'h', 'm', 's'][$i] }}">00</b><small>{{ $tb['units'][$i] }}</small></div>
-              @endforeach
-            </div>
-            <div class="cdv2-closing-text">
-              <span class="cdv2-closing-pill"><b>{{ $v2['closing']['seats'] }}</b><i class="cdv2-closing-dot" aria-hidden="true"></i></span>
-              <p>{{ $v2['closing']['text'] }}<span class="cdv2-only-m">.</span></p>
-            </div>
-          </div>
-        </section>
-        @endunless
       </div>
 
     </div>
