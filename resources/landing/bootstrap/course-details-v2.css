@@ -870,3 +870,37 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .cdv2-seats--ended .cdv2-open { width: 80px; height: 23px; }
   .cdv2-seats--ended .cdv2-open i { width: 3.571px; height: 3.571px; box-shadow: 0 0 0 1.786px rgba(32,74,122,.12); }
 }
+
+/* ==========================================================================
+   Corporate training banner → "اطلب عرض سعر لجهتك" dialog (Figma 4169:12832, 726 × 146)
+   Phone (no Figma frame): text on top, full-width button below.
+   ========================================================================== */
+.cdv2-corp { position: relative; box-sizing: border-box; width: 726px; max-width: 100%; min-height: 146px; padding: 20px 28.5px 19px; border-radius: 12px; overflow: hidden; background: linear-gradient(125deg, #163655 0%, #204A7A 70%, #2D5D8F 100%); }
+.cdv2-corp-ring { position: absolute; left: -45px; top: -70px; width: 150px; height: 150px; box-sizing: border-box; border: .8px solid rgba(255,255,255,.08); border-radius: 50%; box-shadow: 0 0 0 24px rgba(255,255,255,.02), 0 0 0 48px rgba(255,255,255,.02); pointer-events: none; }
+.cdv2-corp-in { position: relative; min-height: 107px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.cdv2-corp-info { align-self: stretch; display: flex; align-items: flex-start; gap: 17px; min-width: 0; }
+.cdv2-corp-ico { flex: none; width: 40px; height: 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2.4px solid rgba(255,255,255,.12); border-radius: 12px; background: #E5BA61; background-clip: padding-box; }
+.cdv2-corp-ico img { display: block; width: 22px; height: 22px; }
+.cdv2-corp-text { width: 350px; max-width: 100%; display: flex; flex-direction: column; gap: 6px; text-align: right; }
+.cdv2-corp-text :where(h2, p) { margin: 0; }
+.cdv2-corp-eyebrow { font-size: 12px; line-height: normal; font-weight: 700; color: #E5BA61; }
+.cdv2-corp-text h2 { font-size: 16px; line-height: 1.5; font-weight: 600; color: #fff; }
+.cdv2-corp-text h2 + p { margin-top: -2px; font-size: 14px; line-height: normal; font-weight: 500; color: #F6F6F6; white-space: nowrap; } /* one line in Figma (hug text, wider than the 350 column) */
+.cdv2-corp-btn { flex: none; width: 194px; height: 40px; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 16px; border: 0; border-radius: 10px; background: #E5BA61; color: #1D436E; font-family: inherit; font-size: 14px; line-height: 1.5; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color .3s ease-out; }
+.cdv2-corp-btn img { display: block; width: 12px; height: 12px; }
+.cdv2-corp-btn:hover { background: #EFC978; }
+.cdv2-corp-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 767.98px) {
+  .cdv2-corp { width: 100%; min-height: 0; padding: 18px 16px 16px; border-radius: 10px; }
+  .cdv2-corp-ring { left: -40px; top: -64px; width: 120px; height: 120px; box-shadow: 0 0 0 18px rgba(255,255,255,.02), 0 0 0 36px rgba(255,255,255,.02); }
+  .cdv2-corp-in { min-height: 0; flex-direction: column; align-items: stretch; gap: 16px; }
+  .cdv2-corp-info { gap: 12px; }
+  .cdv2-corp-ico { width: 36px; height: 36px; border-radius: 10px; }
+  .cdv2-corp-ico img { width: 20px; height: 20px; }
+  .cdv2-corp-text { width: auto; flex: 1; gap: 4px; }
+  .cdv2-corp-eyebrow { font-size: 10px; }
+  .cdv2-corp-text h2 { font-size: 14px; }
+  .cdv2-corp-text h2 + p { margin-top: 0; font-size: 12px; line-height: 1.5; white-space: normal; }
+  .cdv2-corp-btn { width: 100%; }
+}

@@ -406,6 +406,9 @@
           </div>
         </section>
 
+        {{-- corporate training banner → quote dialog (Figma 4169:12832) --}}
+        @include('website.bootstrap.partials.course-corp-banner-v2')
+
         {{-- closing countdown banner (only before the course starts) --}}
         @unless ($ended || $ongoing)
         <section class="cdv2-closing" aria-label="{{ $v2['closing']['text'] }}">
@@ -466,4 +469,6 @@
   </div>
 </div>
 @endunless
+{{-- corporate quote dialog (Figma desktop 4169:13799 / phone 4169:13878) --}}
+@include('website.bootstrap.partials.course-corp-modal')
 @endsection

@@ -1,6 +1,7 @@
 // Course details REDESIGN (v2) — countdowns, sliders, accordions, floating button, count-up, booking modals (no backend)
 import $ from 'jquery';
 import './course-details-v2.css';
+import './corp-modal.js';
 
 $(function () {
   var mq = window.matchMedia('(max-width: 767.98px)'); // phone layout (tablet 768–1279 and desktop use the 726 column sections)

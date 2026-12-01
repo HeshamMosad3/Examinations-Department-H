@@ -1,4 +1,4 @@
-{{-- "اطلب عرض سعر لجهتك" dialog (Bootstrap modal). Figma: desktop 3707:9964 · mobile 3707:10047. UI demo only — nothing is sent. --}}
+{{-- "اطلب عرض سعر لجهتك" dialog (Bootstrap modal). Figma: desktop 4169:13799 · mobile 4169:13878. UI demo only — nothing is sent. --}}
 @php
     $di = '/assets/website/icons/course-details/dialog';
     // RTL order: right → left, top → bottom (the mobile frame shows the same sequence in one column)
@@ -7,7 +7,7 @@
         ['job', 'المسمى الوظيفي', 'text', 'مثال: مدير الموارد البشرية', true],
         ['company', 'اسم الشركة', 'text', 'اسم المنشأة', true],
         ['field', 'مجال الشركة', 'text', 'مثال: تقنية المعلومات', true],
-        ['phone', 'رقم الجوال', 'tel', '00000000', true],
+        ['phone', 'رقم الجوال', 'tel', '5XXXXXXXX', true],
         ['count', 'عدد المتدربين', 'count', 'مثال: 10', true],
         ['method', 'طريقة التدريب', 'select', 'مثال: حضوري', true, ['حضوري', 'أونلاين']],
         ['city', 'مكان التدريب', 'select', 'اختر المدينة', true, ['الرياض', 'جدة', 'مكة المكرمة', 'المدينة المنورة', 'الدمام', 'الخبر', 'الظهران', 'الأحساء', 'الجبيل', 'الطائف', 'بريدة', 'تبوك', 'حائل', 'أبها', 'خميس مشيط', 'نجران', 'جازان', 'ينبع']],
@@ -21,7 +21,7 @@
       <div class="cd-modal-head">
         <span class="cd-modal-ico"><img src="{{ $di }}/building.svg" alt="" aria-hidden="true" /></span>
         <div class="cd-modal-titles">
-          <small>تدريب مخصص للمنشآت</small>
+          <small>تدريب مخصص للشركات</small>
           <h2 id="cd-corp-title">اطلب عرض سعر لجهتك</h2>
           <p>شاركنا احتياج فريقك وسيتواصل معك فريقنا.</p>
         </div>
@@ -32,11 +32,10 @@
         <div class="cd-fields">
           @foreach ($fields as $f)
             @php [$fName, $fLabel, $fType, $fHint, $fReq] = $f; @endphp
-            @if ($fName === 'method')<div class="cd-pair">@endif
-            <div class="cd-field {{ in_array($fType, ['date', 'textarea']) ? 'cd-field--full' : '' }} {{ $fName === 'city' ? 'cd-field--city is-collapsed' : '' }}" @if ($fName === 'city') id="cd-field-city" aria-hidden="true" @endif>
+            <div class="cd-field {{ in_array($fType, ['date', 'textarea']) ? 'cd-field--full' : '' }}">
               <label for="cd-f-{{ $fName }}">{{ $fLabel }}@if ($fReq)<img src="{{ $di }}/asterisk.svg" alt="" aria-hidden="true" />@endif</label>
               @if ($fType === 'select')
-                <select id="cd-f-{{ $fName }}" name="{{ $fName }}" class="cd-input cd-select" @if ($fReq) required @endif @if ($fName === 'method') aria-controls="cd-field-city" @endif @if ($fName === 'city') disabled @endif>
+                <select id="cd-f-{{ $fName }}" name="{{ $fName }}" class="cd-input cd-select" @if ($fReq) required @endif>
                   <option value="" selected disabled hidden>{{ $fHint }}</option>
                   @foreach ($f[5] as $opt)<option>{{ $opt }}</option>@endforeach
                 </select>
@@ -53,7 +52,6 @@
                 <input id="cd-f-{{ $fName }}" name="{{ $fName }}" class="cd-input" type="text" @if ($fType === 'count') inputmode="numeric" data-kind="count" @endif placeholder="{{ $fHint }}" @if ($fReq) required @endif />
               @endif
             </div>
-            @if ($fName === 'city')</div>@endif
           @endforeach
         </div>
 

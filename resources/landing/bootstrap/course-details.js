@@ -1,7 +1,7 @@
 // Course details page — accordions, collapsible section, reviews slider and share button (no backend)
 import $ from 'jquery';
 import './course-details.css';
-import './course-details-modal.css';
+import './corp-modal.js';
 
 $(function () {
   // ---- accordions (plan days + FAQ): every item opens/closes on its own ----
@@ -81,52 +81,5 @@ $(function () {
         setTimeout(function () { $b.removeAttr('title'); }, 1500);
       });
     }
-  });
-
-  // ---- corporate quote dialog (Bootstrap modal): client-side validation only, nothing is sent ----
-  var $form = $('#cd-corp-form');
-  var modalEl = document.getElementById('cd-corp-modal');
-
-  function markInvalid($el, bad) {
-    ($el.closest('.cd-phone').length ? $el.closest('.cd-phone') : $el).toggleClass('is-invalid', bad);
-  }
-
-  $form.on('input change', '.cd-input', function () {
-    markInvalid($(this), false);
-    if (this.type === 'date') { $(this).toggleClass('has-value', !!this.value); }
-  });
-
-  // training place: shown only for on-site / hybrid training, hidden + cleared + not required for online
-  var $city = $('#cd-field-city');
-  var $citySelect = $('#cd-f-city');
-  $('#cd-f-method').on('change', function () {
-    var show = $(this).val() !== 'أونلاين';
-    $city.toggleClass('is-collapsed', !show).attr('aria-hidden', !show);
-    $citySelect.prop('disabled', !show);
-    if (!show) { $citySelect.val(''); markInvalid($citySelect, false); }
-  });
-
-  $form.on('submit', function (e) {
-    e.preventDefault();
-    var ok = true;
-    $form.find('.cd-input[required]:not(:disabled)').each(function () {
-      var v = $.trim($(this).val());
-      var bad = !v
-        || (this.type === 'tel' && !/^\d{8,10}$/.test(v.replace(/\s+/g, '')))
-        || ($(this).data('kind') === 'count' && !(parseInt(v, 10) > 0));
-      markInvalid($(this), bad);
-      if (bad && ok) { $(this).trigger('focus'); }
-      ok = ok && !bad;
-    });
-    if (!ok) return;
-    window.bootstrap.Modal.getInstance(modalEl).hide();
-  });
-
-  modalEl.addEventListener('hidden.bs.modal', function () {
-    $form[0].reset();
-    $form.find('.is-invalid').removeClass('is-invalid');
-    $form.find('.cd-date').removeClass('has-value');
-    $city.addClass('is-collapsed').attr('aria-hidden', true);
-    $citySelect.prop('disabled', true);
   });
 });
