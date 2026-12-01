@@ -311,19 +311,28 @@
         {{-- 05 reviews (3 visible, slides by one card) --}}
         <section class="cdv2-block" aria-label="{{ $v2['reviews']['title'] }}">
           @include('website.bootstrap.partials.course-banner-v2', ['label' => $v2['reviews']['label'], 'title' => $v2['reviews']['title'], 'titleM' => $v2['reviews']['title_m'] ?? null, 'num' => '05'])
-          <div class="cdv2-slider" id="cdv2-slider">
+          <div class="cdv2-slider{{ isset($v2['reviews']['items'][0]['initial']) ? ' cdv2-slider--n' : '' }}" id="cdv2-slider">
             <div class="cdv2-viewport">
               <div class="cdv2-track">
                 @foreach ($v2['reviews']['items'] as $r)
                   <figure class="cdv2-review">
                                         <div class="cdv2-review-in">
                       <div class="cdv2-review-top">
-                        <blockquote>{{ $r['text'] }}</blockquote>
+                        @if (isset($r['initial']))
+                          <blockquote @if (! empty($r['w'])) style="font-weight:{{ (int) $r['w'] }}" @endif><span class="cdv2-only-d">{{ $r['text'] }}</span><span class="cdv2-only-m">{{ $r['text_m'] ?? $r['text'] }}</span></blockquote>
+                        @else
+                          <blockquote>{{ $r['text'] }}</blockquote>
+                        @endif
                         <div class="cdv2-stars" role="img" aria-label="5 من 5"><span class="cdv2-quote" aria-hidden="true">&quot;</span>@foreach (range(1, 5) as $s)<img src="{{ $ic }}/r-star{{ $s }}.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />@endforeach</div>
                       </div>
                       <figcaption>
-                        <img src="{{ $im }}/r-avatar.png" alt="" width="28" height="28" loading="lazy" />
-                        <span><strong>{{ $r['name'] }}</strong><small>{{ $r['role'] }}</small></span>
+                        @if (isset($r['initial']))
+                          <span class="cdv2-av" style="background:{{ $r['color'] }}" aria-hidden="true">{{ $r['initial'] }}</span>
+                          <span><strong>{{ $r['name'] }}</strong></span>
+                        @else
+                          <img src="{{ $im }}/r-avatar.png" alt="" width="28" height="28" loading="lazy" />
+                          <span><strong>{{ $r['name'] }}</strong><small>{{ $r['role'] }}</small></span>
+                        @endif
                       </figcaption>
                     </div>
                   </figure>

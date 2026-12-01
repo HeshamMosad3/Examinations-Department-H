@@ -114,13 +114,13 @@
                   <div class="cover-details">
                     <div class="info-box">
                       <div class="info-row">
-                        <div><small>تاريخ الدورة</small><strong>{{ $c['date'] }}</strong></div>
-                        <span class="info-ico"><img src="{{ $ico }}/calendar-check.svg" alt="" aria-hidden="true" /></span>
+                        <div><small>الساعات التدريبية</small><strong>{{ $c['hours'] }}</strong></div>
+                        <span class="info-ico"><img src="{{ $ico }}/clock.svg" alt="" aria-hidden="true" /></span>
                       </div>
                       <hr />
                       <div class="info-row">
-                        <div><small>التوقيت اليومي</small><strong dir="ltr">{{ $c['time'] }}</strong></div>
-                        <span class="info-ico"><img src="{{ $ico }}/clock.svg" alt="" aria-hidden="true" /></span>
+                        <div><small>المدة الكلية</small><strong>{{ $c['days'] }}</strong></div>
+                        <span class="info-ico"><img src="{{ $ico }}/calendar-check.svg" alt="" aria-hidden="true" /></span>
                       </div>
                     </div>
 
@@ -143,10 +143,17 @@
                 <h3 class="course-title">@if (! empty($c['slug']))<a href="{{ route('courses.show', $c['slug']) }}">{{ $c['title'] }}</a>@else{{ $c['title'] }}@endif</h3>
                 <p class="course-desc">{!! nl2br(e($c['desc'])) !!}</p>
 
-                <div class="course-metrics">
-                  <div class="metric"><img src="{{ $ico }}/metric-book.svg" alt="" aria-hidden="true" /><strong>{{ $c['days'] }}</strong><small>المدة الكلية</small></div>
-                  <div class="metric"><img src="{{ $ico }}/clock-gray.svg" alt="" aria-hidden="true" /><strong>{{ $c['hours'] }}</strong><small>ساعة تدريبية</small></div>
-                  <div class="metric"><img src="{{ $ico }}/metric-moon.svg" alt="" aria-hidden="true" /><strong>مسائي</strong><small>الفترة اليومية</small></div>
+                <?php
+                    // "25–30 نوفمبر 2026" → "25 - 30 نوفمبر" + "2026"; "09:00 - 4:00" → "09:00 - 04:00" + "مساءً"
+                    preg_match('/^(\d+)\s*[–-]\s*(\d+)\s+(\S+)\s+(\d{4})$/u', trim($c['date']), $dm);
+                    $dRange = isset($dm[1]) ? $dm[1].' - '.$dm[2].' '.$dm[3] : $c['date'];
+                    $dYear = $dm[4] ?? '';
+                    $tRange = preg_replace('/(?<!\d)(\d):(\d\d)/', '0${1}:$2', $c['time']);
+                ?>
+                <div class="course-minis">
+                  <div class="course-mini course-mini--date"><span class="mini-ico"><img src="{{ $ico }}/mini-calendar.svg" alt="" aria-hidden="true" /></span><span class="mini-txt"><small>تاريخ الدورة</small><strong>{{ $dRange }}</strong><em>{{ $dYear }}</em></span></div>
+                  <div class="course-mini"><span class="mini-ico"><img src="{{ $ico }}/mini-clock.svg" alt="" aria-hidden="true" /></span><span class="mini-txt"><small>التوقيت اليومي</small><strong dir="ltr">{{ $tRange }}</strong><em>مساءً</em></span></div>
+                  <div class="course-mini"><span class="mini-ico"><img src="{{ $ico }}/mini-moon.svg" alt="" aria-hidden="true" /></span><span class="mini-txt"><small>الفترة الزمنية</small><strong>مسائي</strong><em>&nbsp;الحضور</em></span></div>
                 </div>
 
                 <a href="{{ ! empty($c['slug']) ? route('courses.show', $c['slug']) : '#' }}" class="course-register" aria-label="سجل الآن في {{ $c['title'] }}">

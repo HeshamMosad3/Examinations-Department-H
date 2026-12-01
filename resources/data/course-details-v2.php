@@ -1471,8 +1471,22 @@ $publicSpeaking = array_merge($cbp, [
     ],
 ]);
 
+// PMP only: the real trainee reviews (Figma 4169:16279 desktop / 4169:15250 phone) — coloured initial instead of a photo.
+// DOM order = right → left on the page. 'w' = font weight Figma gives that quote (the first one is Medium), 'text_m' = phone wording / line break.
+$pmpReviews = array_merge($pmp['reviews'], ['items' => [
+    ['initial' => 'ر', 'color' => '#27797E', 'name' => 'رنا عبد الرحمن',
+        'text' => 'الدورة كانت قيمة جدا ، احترافيه و سرعة بالرد مقدم الدورة محترف وذو خبره ، والفريق متعاون ومتجاوب.',
+        'text_m' => "الدورة كانت قيمة جدا ، احترافيه و سرعة بالرد
+مقدم الدورة محترف و ذو خبره ، و الفريق متعاون و متجاوب."],
+    ['initial' => 'ه', 'color' => '#204A7A', 'name' => 'هنادي أبو قناف',
+        'text' => 'مره استفدت من الدورة والدكتور ما شاء الله أخلاق  شرحه مره ممتاز يستحق المركز 5 نجوم.'],
+    ['initial' => 'س', 'color' => '#5682B3', 'name' => 'سامية عبد الله', 'w' => 500,
+        'text' => "
+ممتازة جداً الدورة استفدت كثير."],
+]]);
+
 return [
-    'pmp' => $pmp,
+    'pmp' => array_merge($pmp, ['reviews' => $pmpReviews]),
     'cbp-hr' => $cbp,
     'leadership' => $leadership,
     'kpis' => $kpis,

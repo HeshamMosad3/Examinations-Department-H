@@ -37,7 +37,11 @@ $(function () {
     var $track = $slider.find('.cdv2-track');
     var $dots = $slider.find('.cdv2-dots');
     var total = $track.children().length, cur = 0;
-    var cfg = function () { return mq.matches ? { pages: total, step: 315 + 17 } : { pages: Math.max(1, total - 2), step: 223 + 28 }; };
+    var cfg = function () { // step = card width + gap, read from the page (the PMP cards are 224.27 wide with a 26 gap)
+      var first = $track.children()[0], gap = parseFloat(getComputedStyle($track[0]).columnGap) || 0;
+      var step = first ? first.getBoundingClientRect().width + gap : 251;
+      return mq.matches ? { pages: total, step: step } : { pages: Math.max(1, total - 2), step: step };
+    };
     var mark = function () { // phones: cards before / after the centred one are drawn smaller (Figma)
       $track.children().each(function (k) { $(this).toggleClass('is-before', mq.matches && k < cur).toggleClass('is-after', mq.matches && k > cur); });
     };

@@ -263,6 +263,19 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .cdv2-review figcaption strong { font-size: 12px; line-height: 1.5; font-weight: 600; color: #204A7A; }
 .cdv2-review figcaption small { font-size: 10px; line-height: normal; font-weight: 400; color: #64748B; white-space: pre; }
 .cdv2-dots { display: flex; gap: 4px; direction: ltr; }
+/* reviews with a coloured initial (PMP, Figma 4169:16279): cards 224.27 wide, gap 26, height from the text (min 195), 25 / 14 padding, quote mark centred on the left, 12px stars, 32px initial */
+.cdv2-slider--n .cdv2-viewport { height: 210px; margin: -7px 0; } /* cards are 206–208 high, 5 above / below the 196 row in Figma */
+.cdv2-slider--n .cdv2-track { gap: 26px; align-items: center; margin-right: 1.2px; } /* Figma: 3 × 224.27 + 2 × 26 = 724.8 inside the 726 column */
+.cdv2-slider--n .cdv2-review { width: 224.27px; height: auto; min-height: 195px; padding: 25px 14px; display: flex; align-items: center; direction: ltr; }
+.cdv2-slider--n .cdv2-review-in { position: static; flex: none; width: 176.27px; margin-left: 20px; }
+.cdv2-slider--n .cdv2-review-top { gap: 16px; }
+.cdv2-slider--n .cdv2-stars { position: static; }
+.cdv2-slider--n .cdv2-quote { left: 14px; top: 50%; transform: translateY(-50%); }
+.cdv2-slider--n .cdv2-review blockquote { white-space: pre-wrap; }
+.cdv2-slider--n .cdv2-review figcaption { align-items: center; }
+.cdv2-review figcaption .cdv2-av { width: 32px; height: 32px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #fff; font-size: 12px; line-height: 1.5; font-weight: 500; }
+.cdv2-slider--n .cdv2-review figcaption span:not(.cdv2-av) { width: 111px; }
+.cdv2-slider--n .cdv2-review figcaption strong { font-weight: 500; color: #262626; }
 .cdv2-dots button { width: 8px; height: 6px; padding: 0; border: 0; border-radius: 9999px; background: #DDE4ED; cursor: pointer; transition: width .3s, background .3s; }
 .cdv2-dots button.is-active { width: 20px; background: #204A7A; }
 .cdv2-only-m { display: none; }
@@ -576,6 +589,31 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .cdv2-review figcaption span { width: 171px; }
   .cdv2-review figcaption strong { font-size: 14px; font-weight: 700; line-height: normal; }
   .cdv2-review figcaption small { font-size: 12px; font-weight: 500; color: #565656; }
+
+  /* reviews with a coloured initial (PMP, Figma 4169:15250): centred card 315 × 175, side cards 278 × 154 with the compact type (12px quote, 13.24 stars, 35.3 initial) */
+  .cdv2-slider--n .cdv2-viewport { height: auto; margin: 0 -15.75px; }
+  .cdv2-slider--n .cdv2-track { gap: 17px; align-items: stretch; }
+  .cdv2-slider--n .cdv2-review { width: 315px; min-height: 0; padding: 20px; display: block; direction: rtl; }
+  .cdv2-slider--n .cdv2-review-in { position: relative; flex: initial; width: 100%; margin-left: 0; }
+  .cdv2-slider--n .cdv2-review-top { gap: 14px; }
+  .cdv2-slider--n .cdv2-stars { position: relative; }
+  .cdv2-slider--n .cdv2-quote { left: 0; top: 0; transform: none; }
+  .cdv2-slider--n .cdv2-track { margin-right: 0; }
+  .cdv2-slider--n .cdv2-review figcaption .cdv2-av { width: 40px; height: 40px; font-size: 17px; font-weight: 600; }
+  .cdv2-slider--n .cdv2-review figcaption span:not(.cdv2-av) { width: 171px; }
+  .cdv2-slider--n .cdv2-review figcaption strong { font-size: 14px; font-weight: 500; line-height: normal; }
+  .cdv2-slider--n .cdv2-review.is-before::before { inset: 10.5px 37px 10.5px 0; }
+  .cdv2-slider--n .cdv2-review.is-after::before { inset: 10.5px 0 10.5px 37px; }
+  .cdv2-slider--n .cdv2-review.is-before .cdv2-review-in, .cdv2-slider--n .cdv2-review.is-after .cdv2-review-in { width: 238px; transform: translateY(3px); }
+  .cdv2-slider--n .cdv2-review.is-before .cdv2-review-in { margin-inline-start: 37px; }
+  .cdv2-slider--n .cdv2-review.is-before blockquote, .cdv2-slider--n .cdv2-review.is-after blockquote { font-size: 12px; color: #262626; }
+  .cdv2-slider--n .cdv2-review.is-before .cdv2-review-top, .cdv2-slider--n .cdv2-review.is-after .cdv2-review-top { height: 94px; }
+  .cdv2-slider--n .cdv2-review.is-before .cdv2-stars, .cdv2-slider--n .cdv2-review.is-after .cdv2-stars { position: absolute; top: 67px; left: 0; right: 0; height: 21.2px; gap: 3.53px; }
+  .cdv2-slider--n .cdv2-review.is-before .cdv2-stars img, .cdv2-slider--n .cdv2-review.is-after .cdv2-stars img { width: 13.24px; height: 13.24px; }
+  .cdv2-slider--n .cdv2-review.is-before .cdv2-quote, .cdv2-slider--n .cdv2-review.is-after .cdv2-quote { font-size: 34.42px; line-height: 34.42px; }
+  .cdv2-slider--n .cdv2-review.is-before figcaption, .cdv2-slider--n .cdv2-review.is-after figcaption { margin-top: 0; gap: 8px; }
+  .cdv2-slider--n .cdv2-review.is-before figcaption .cdv2-av, .cdv2-slider--n .cdv2-review.is-after figcaption .cdv2-av { width: 35.3px; height: 35.3px; font-size: 12px; }
+  .cdv2-slider--n .cdv2-review.is-before figcaption span:not(.cdv2-av), .cdv2-slider--n .cdv2-review.is-after figcaption span:not(.cdv2-av) { width: 150.9px; }
 
   /* 07 about */
   .cdv2-stats { gap: 10px; margin-bottom: 10px; }

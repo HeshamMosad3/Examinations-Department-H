@@ -107,7 +107,7 @@
 /* ---------- Course card (mobile spec: card 361 wide, cover 361×329) ---------- */
 .course-card {
   height: 100%; display: flex; flex-direction: column; gap: 13px; padding-bottom: 15px; overflow: hidden;
-  background: #fff; border: 1px solid var(--border); border-radius: 15px;
+  background: #fff; border: 1px solid rgba(226, 232, 240, .9); border-radius: 15px;
 }
 
 /* Cover */
@@ -186,15 +186,22 @@
 .course-title a::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
 .course-title a:focus-visible { outline: 0; }
 .course-title a:focus-visible::after { outline: 2px solid var(--brand); outline-offset: -2px; }
-.course-desc { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 21.9px; font-weight: 500; min-height: 44px; }
+.course-desc { margin: 0 0 18px; color: var(--muted); font-size: 12px; line-height: normal; font-weight: 500; min-height: 38px; } /* phone: Figma 4165:12184 — 12px, 19px lines */
 .course-desc br { display: none; } /* Figma's manual line breaks only apply to the desktop card width */
 
-.course-metrics { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); padding: 12px 0; border-block: 1px solid #F1F5F9; }
-.metric { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 61px; padding: 0 4px 3px; text-align: center; }
-.metric + .metric { border-inline-start: 1px solid var(--border); }
-.metric img { display: block; width: 16px; height: 16px; }
-.metric strong { color: var(--text); font-size: 12px; font-weight: 700; line-height: 19px; }
-.metric small { color: #6F6F6F; font-size: 10px; font-weight: 500; line-height: 15px; }
+/* date / daily time / period — phone: Figma 4165:12184 (109 wide each, gap 2, 1px #204A7A line on the left edge, 12px corners) */
+.course-minis { margin: auto 0 0; display: flex; gap: 2px; justify-content: center; align-items: center; }
+.course-mini { box-sizing: border-box; flex: none; width: 109px; padding: 5px 23px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-left: 1px solid #204A7A; border-radius: 12px; }
+.course-mini--date { padding-inline: 6px; }
+.course-mini--date .mini-txt { width: 97px; }
+.mini-ico { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff; }
+.mini-ico img { display: block; width: 14px; height: 14px; }
+.mini-txt { flex: none; width: 67px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+.course-mini .mini-ico { margin-bottom: 5px; }
+.mini-txt small { color: #565656; font-size: 9px; line-height: 1.5; font-weight: 500; white-space: nowrap; }
+.mini-txt strong { margin-top: 1px; color: #262626; font-size: 10px; line-height: 1.5; font-weight: 700; white-space: nowrap; }
+.course-mini--date strong { font-size: 11px; }
+.mini-txt em { font-style: normal; color: #565656; font-size: 9px; line-height: normal; font-weight: 600; white-space: pre; }
 
 .course-register {
   margin-top: 28px; height: 45px; padding: 12px 24px; display: flex; align-items: center; justify-content: center; gap: 9px;
@@ -265,11 +272,11 @@
   .course-cover-inner { padding: 16px 16px 24px; }
 
   .cover-top { height: 33px; min-height: 33px; }
-  .status-pill { gap: 6px; padding: 0 10px; font-size: 12px; line-height: 18px; }
+  .status-pill { gap: 7.3px; padding: 0 13.4px; font-size: 12px; line-height: 18px; } /* Figma 4165:17146: pill 75 × 33 */
   .status-pill i { width: 6px; height: 6px; }
   .brand-pill { gap: 8px; padding: 0 12px; border-width: 1px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-  .brand-pill-text b { font-size: 11px; line-height: 14px; }
-  .brand-pill-text small { font-size: 8px; line-height: 10px; }
+  .brand-pill-text b { font-size: 10.4px; line-height: 14px; }
+  .brand-pill-text small { font-size: 8.7px; line-height: 10px; } /* Figma: brand pill 109.3 wide (Latin line 51.3) */
   .brand-pill-logo { width: 24px; height: 24px; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
   .brand-pill-logo img { width: 15px; height: 14px; }
 
@@ -280,8 +287,10 @@
 
   .cover-details { gap: 10px; }
   .info-box, .trust-box { height: 114px; border-radius: 12px; border-width: 1px; box-shadow: 0 4px 6px -1px rgba(0,0,0,.1); }
-  .info-box { padding: 9px 10px 8px; gap: 6px; }
-  .info-row { height: 41px; }
+  .info-box { padding: 11px 10px 8px; gap: 6px; } /* Figma: icons 2px lower than before, divider +0.7, second row +2.5 */
+  .info-row { height: 41.7px; }
+  .info-row:first-child strong { margin-top: 4.5px; }
+  .info-box hr { margin-bottom: 1.5px; }
   .info-row:last-child { height: 42px; }
   .info-row small { font-size: 10px; line-height: 15px; }
   .info-row strong { font-size: 12px; line-height: 18px; margin-top: 5.5px; }
@@ -301,11 +310,34 @@
   .course-body { padding: 0 14px; }
   .course-tag { font-size: 12px; line-height: 18px; }
   .course-title { font-size: 18px; line-height: 28px; }
-  .course-desc { line-height: 22px; }
+  .course-desc { font-size: 14px; line-height: 22px; min-height: 44px; }
   .course-desc br { display: inline; }
-  .metric { height: 68px; }
-  .metric strong { font-size: 14px; line-height: 22px; }
-  .metric small { font-size: 11px; line-height: 16px; }
+  /* date / daily time / period — desktop: Figma 4165:17146 (122 / 122 / 120 wide, 96 high, gap 4) */
+  .course-minis { margin: auto -1px 0; gap: 4px; }
+  .course-mini { width: 122px; height: 96px; }
+  .course-mini--date { width: 120px; padding-inline: 11.5px; }
+  .mini-ico img { width: 16px; height: 16px; }
+  .mini-txt small, .mini-txt em { font-size: 11px; }
+  .mini-txt strong, .course-mini--date strong { font-size: 12px; }
   .course-register { height: 50px; border-radius: 15px; font-size: 18px; line-height: 27px; }
   .course-register img { width: 22px; height: 22px; }
+}
+
+/* ==========================================================================
+   Phone cards (≤ 767px) — Figma 4165:12184: card 363 wide (1px wider than the 361 column), 664 high,
+   pills and info box spacing of the 361 × 329 cover
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  .course-card { margin-inline: -1px; padding-bottom: 20px; } /* Figma card frame is 664 high: button ends 644, 664 total */
+  .status-pill { gap: 5px; padding: 0 13.7px; }
+  .brand-pill { padding: 0 9.8px; }
+  .course-cover-inner { padding-bottom: 23.7px; }
+  .info-box, .trust-box { height: 101.7px; }
+  .info-box { padding-top: 10.4px; }
+  .info-row { flex: none; height: 34.7px; }
+  .info-row strong { margin-top: 2.3px; }
+  .info-box hr { margin-bottom: 3px; }
+  .info-row:last-child { height: 28px; }
+  .info-row:last-child strong { margin-top: .9px; }
+  .trust-box { padding-top: 8.9px; }
 }
