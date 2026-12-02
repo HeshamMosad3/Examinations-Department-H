@@ -345,7 +345,14 @@
 /* Flattened Figma covers (photo + title + details in one image, so "Save image as" keeps the details).
    The box follows the image proportions instead of a fixed height, so nothing is cropped at any card width:
    desktop frame 398 × 359, phone frame 361 × 329. Courses without an image keep the HTML cover above. */
-.course-cover--img { background: #0B2440; }
+.course-cover--img { background: #0B2440; container-type: inline-size; }
+/* the status pill is drawn here, not baked into the image, so it can change per course (Figma desktop pill 75 × 33 at 16, 16 in a 398 wide cover);
+   sizes are in cqw so it scales with the card at every width, and clicks pass through to the cover link */
+.course-cover--img .status-pill {
+  position: absolute; z-index: 4; left: 4.02cqw; top: 4.02cqw; height: 8.29cqw; pointer-events: none;
+  gap: 1.83cqw; padding: 0 3.37cqw; font-size: 3.02cqw; line-height: 4.5cqw; white-space: nowrap;
+}
+.course-cover--img .status-pill i { width: 1.51cqw; height: 1.51cqw; }
 /* the image sits above the card-wide title link (z-index 2) inside its own link: a click still opens the course,
    and right-click offers "Save image as" (the title link stays the keyboard / screen-reader target) */
 .course-cover-link { position: relative; z-index: 3; display: block; width: 100%; height: 100%; }

@@ -95,7 +95,9 @@
               <div class="course-cover course-cover--img">
                 <a href="{{ route('courses.show', $c['slug']) }}" class="course-cover-link" tabindex="-1" aria-hidden="true"><img src="/{{ $coverFile }}" srcset="/{{ str_replace('.webp', '-2x.webp', $coverFile) }} 796w, /{{ $coverFile }} 1194w" sizes="(min-width: 1200px) 400px, (min-width: 768px) 50vw, 100vw"
                   width="1194" height="1077" class="course-cover-flat" loading="lazy" decoding="async"
-                  alt="{{ $c['title'] }} – دار الرؤى للتدريب، أونلاين. الساعات التدريبية: {{ $c['hours'] }}، المدة الكلية: {{ $c['days'] }}، مجانية (لا تشمل الشهادة)، معتمدة برقم اعتماد {{ $c['accr'] }}" /></a>
+                  alt="{{ $c['title'] }} – دار الرؤى للتدريب، {{ $c['status'] ?? 'أونلاين' }}. الساعات التدريبية: {{ $c['hours'] }}، المدة الكلية: {{ $c['days'] }}، مجانية (لا تشمل الشهادة)، معتمدة برقم اعتماد {{ $c['accr'] }}" /></a>
+                {{-- live status pill over the image (the image has none); a course can set 'status' in resources/data/courses.php --}}
+                <span class="status-pill"><i aria-hidden="true"></i>{{ $c['status'] ?? 'أونلاين' }}</span>
               </div>
               @else
               <div class="course-cover">
@@ -110,7 +112,7 @@
                       <span class="brand-pill-logo"><img src="/assets/website/images/logo.png" alt="" /></span>
                       <span class="brand-pill-text"><b>دار الرؤى</b><small>DAR AL-RUAA</small></span>
                     </span>
-                    <span class="status-pill"><i aria-hidden="true"></i>أونلاين</span>
+                    <span class="status-pill"><i aria-hidden="true"></i>{{ $c['status'] ?? 'أونلاين' }}</span>
                   </div>
 
                   <div class="cover-title-block">
