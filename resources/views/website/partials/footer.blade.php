@@ -33,7 +33,7 @@
       </div>
 
       <!-- Col 3: تواصل معنا (آخر عمود) -->
-      <div class="order-3 w-full max-w-[300px] lg:w-[270px] lg:max-w-none lg:shrink-0">
+      <div class="order-3 {{ ($quickLinks ?? false) ? 'lg:order-4' : '' }} w-full max-w-[300px] lg:w-[270px] lg:max-w-none lg:shrink-0">
         {!! $heading(cms('global.footer.contact_title', 'تواصل معنا')) !!}
         <ul class="flex flex-col gap-[18px] text-[17px] leading-[27px] text-[#ddd]" style="font-family: 'El Messiri', sans-serif;">
           <li class="flex items-start gap-[14px]">
@@ -67,9 +67,9 @@
         </ul>
       </div>
 
-      {{-- Quick links column (روابط سريعة): hidden, same as the courses-page footer. To restore, un-comment it.
-      
-      <div class="order-2 md:order-4 lg:order-3 w-full max-w-[300px] lg:w-[175px] lg:max-w-none lg:shrink-0 min-[1336px]:ms-[161px]">
+      {{-- Quick links column (روابط سريعة): only where the page asks for it (the home page), Figma 4195:12995 / 4195:14444 --}}
+      @if ($quickLinks ?? false)
+      <div class="order-4 lg:order-3 w-full max-w-[300px] lg:w-[175px] lg:max-w-none lg:shrink-0 min-[1336px]:ms-[161px]">
         {!! $heading(cms('global.footer.links_title', 'روابط سريعة')) !!}
         <ul class="flex flex-col gap-[18px] text-[17px] leading-[21px] text-[#ddd]" style="font-family: 'El Messiri', sans-serif;">
           <li><a href="{{ cms_url('global.footer.link_1_url', '#home') }}" data-nav="home" class="hover:text-[#E6B844] transition-colors">{{ cms('global.footer.link_1', 'الرئيسية') }}</a></li>
@@ -79,7 +79,7 @@
           <li><a href="{{ cms_url('global.footer.link_5_url', '#about') }}" data-nav="about" class="hover:text-[#E6B844] transition-colors">{{ cms('global.footer.link_5', 'عن دار الرؤى') }}</a></li>
         </ul>
       </div>
-      --}}
+      @endif
 
     </div>
 

@@ -102,7 +102,7 @@
     }
   </style>
 </head>
-<body class="bg-[#F8FAFC] text-brand-dark min-h-screen font-cairo antialiased selection:bg-brand-primary selection:text-white relative page-wide-header home-page">
+<body class="bg-[#F6F6F6] text-brand-dark min-h-screen font-cairo antialiased selection:bg-brand-primary selection:text-white relative page-wide-header home-page">
   <!-- Skip to Main Content Link for Keyboard Accessibility -->
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-[999] focus:px-5 focus:py-3 focus:bg-brand-primary focus:text-white focus:rounded-xl focus:shadow-xl focus:outline-none">
     {{ cms('global.a11y.skip_link', 'تخطي إلى المحتوى الرئيسي') }}
@@ -154,7 +154,7 @@
   </main>
 
   <!-- 10. Footer & Rights -->
-  @include('website.partials.footer')
+  @include('website.partials.footer', ['quickLinks' => true])
   @guest
     @include('website.partials.auth-dialogs')
   @endguest

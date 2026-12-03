@@ -401,8 +401,20 @@
   .home-col .hero-wheel-wrap { margin-top: 21px; margin-bottom: 13px; }
   .home-col .hero-wheel-head { gap: 12px; margin-bottom: 19px; }
   .home-col .hero-offer { max-width: 292px; height: 60px; margin-bottom: 0; }
-  .home-col .hero-ctas { max-width: 292px; margin-top: 21px; }
+  .home-col .hero-ctas { max-width: 292px; margin-top: 23.6px; }
   .home-col .hero-ctas > a { height: 37px; }
+  /* inside the offer and the buttons (Figma 4195:14014, values ÷ 0.846): "مجاني" 16.9px, subtitle 9.5, clock 25,
+     gift 62 × 57, button text 10px, 6px corners, 20px between the offer and the buttons */
+  .home-col .hero-offer { padding: 0 25.8px 0 17.6px; border-radius: 12px; }
+  .home-col .hero-offer > div:first-of-type { gap: 8px; }
+  .home-col .hero-offer > div:first-of-type > div:first-child { width: 29.6px; height: 29.6px; }
+  .home-col .hero-offer > div:first-of-type > div:last-child > span:first-child { font-size: 20px; line-height: normal; }
+  .home-col .hero-offer > div:first-of-type > div:last-child > span:last-child { font-size: 11.2px; line-height: 1.5; }
+  .home-col .hero-offer > div:last-of-type { width: 73.3px; height: 67.8px; }
+  .home-col .hero-ctas { gap: 11.8px; }
+  .home-col .hero-ctas > a { padding-inline: 4px; gap: 6.4px; border-radius: 7.1px; font-size: 11.8px; white-space: nowrap; }
+  .home-col .hero-ctas > a:last-child { border-width: .8px; }
+  .home-col .hero-ctas > a > i { font-size: 12px; }
 }
 @media (min-width: 640px) {
   .home-layout { --fc-w: 172px; --fc-gap: 12px; }
