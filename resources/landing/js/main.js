@@ -3,10 +3,13 @@ import { initQuiz } from './quiz.js';
 import { initNewLifeWheel } from './newLifeWheel.js';
 import { initNavigation } from './navigation.js';
 import { initTestimonialsSlider } from './testimonialsSlider.js';
+import { initHomeLayout, initFreeCoursesPanel } from './homeLayout.js';
 
 // Initialize navigation and slider
 initNavigation();
 initTestimonialsSlider();
+initHomeLayout();
+initFreeCoursesPanel();
 
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize New Wheel

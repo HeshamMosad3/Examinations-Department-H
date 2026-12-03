@@ -34,7 +34,7 @@
       <div class="w-full max-w-[800px] mx-auto relative flex flex-col items-center justify-center -mt-[2px] md:-mt-[15px] mb-0 md:mb-[40px] px-0">
 
         <!-- Outer Radial Wheel Graphic (Figma: Mobile 319.08x332.58, Desktop 834.43x869.75) -->
-        <div class="relative w-full min-w-[200px] sm:min-w-0 max-w-[min(460px,calc(100vw_-_16px),calc((100svh_-_415px)_*_0.96))] sm:max-w-[593px] mx-auto flex items-center justify-center overflow-visible aspect-[319.08/332.58] sm:aspect-[834.43/869.75]">
+        <div class="hero-wheel-box relative w-full min-w-[200px] sm:min-w-0 max-w-[min(460px,calc(100vw_-_16px),calc((100svh_-_415px)_*_0.96))] sm:max-w-[593px] mx-auto flex items-center justify-center overflow-visible aspect-[319.08/332.58] sm:aspect-[834.43/869.75]">
           <div id="wheel-wrap" class="w-full h-full relative z-10">
             <svg id="wheelSvg" viewBox="0 0 834.43 869.75" xmlns="http://www.w3.org/2000/svg" class="w-full h-full overflow-visible" style="overflow: visible;"></svg>
           </div>

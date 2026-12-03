@@ -12,7 +12,7 @@
   }
   @media (max-width: 1023px) {
     html {
-      scroll-padding-top: 75px;
+      scroll-padding-top: 95px;
     }
   }
   body {
@@ -346,4 +346,195 @@
   border-color: var(--c) !important;
   background-color: var(--c) !important;
   color: #ffffff !important;
+}
+
+/* ==================== Home layout + "دورتنا المجانية" panel (Figma 4195:12995 / 4195:14444) ==================== */
+/* Grid (RTL, so the first track is on the right): sections | panel.
+   .home-col and .home-rest stack in the right track and the panel spans both rows, so it runs beside every
+   section down to the footer at all sizes. */
+.home-layout {
+  --fc-w: 96px;          /* panel width */
+  --fc-gap: 3px;         /* gap between sections and panel */
+  --fc-top: 93px;        /* sticky offset: header (75px) + its top offset + breathing room */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--fc-w);
+  column-gap: var(--fc-gap);
+  width: calc(100% - 32px);
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-top: 18px;
+}
+.home-col { grid-column: 1; grid-row: 1; min-width: 0; }
+.home-rest {
+  grid-column: 1; grid-row: 2; min-width: 0;
+  display: flex; flex-direction: column;
+}
+/* mobile design order: testimonials, then certifications */
+.home-rest > #about { order: 1; }
+.home-rest > #certifications { order: 2; }
+.home-rest > #partners { order: 3; }
+.free-courses-slot { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+
+/* Below desktop the sections keep their phone/tablet layout and are scaled to the narrower column:
+   homeLayout.js sets --home-col-zoom = column width ÷ (viewport − 32px), so each section is laid out at the
+   width (and breakpoints) it was designed for. 0.73 = 264 ÷ 361, the Figma mobile ratio, until JS runs. */
+@media (max-width: 1023px) {
+  .home-col, .home-rest { zoom: var(--home-col-zoom, 0.73); }
+  /* the hero no longer fills the first screen, and the wheel follows the column, not the screen height */
+  .home-col #hero-section { min-height: 0; justify-content: flex-start; }
+  .home-col .hero-wheel-box { max-width: 460px; }
+}
+@media (min-width: 640px) {
+  .home-layout { --fc-w: 172px; --fc-gap: 12px; }
+}
+@media (min-width: 1024px) {
+  .home-layout { --fc-w: 230px; --fc-gap: 24px; --fc-top: 112px; padding-top: 32px; }
+  .home-rest > section { order: 0 !important; }
+  /* services cards share the narrower column instead of keeping their full-width minimum */
+  #courses .home-services { flex-wrap: wrap; }
+  #courses .home-services > a { flex: 1 1 240px; min-width: 0; min-height: 120px; }
+  .home-col #courses { padding-inline: 0; }
+  #courses .home-services > a > .flex-1 { margin-inline: 10px; }
+  #courses .home-services h3 { font-size: 16px; white-space: normal; }
+  #courses .home-services p { font-size: 13.5px; }
+}
+@media (min-width: 1280px) {
+  .home-layout { --fc-w: 280px; --fc-gap: 40px; }
+}
+/* tablets / small desktops: the challenge card is narrower beside the panel, so its pattern row needs the room */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .home-col #quiz-widget { padding-inline: 40px; }
+}
+
+/* Panel: every size is in em so one font-size per breakpoint scales it (mobile 8px → desktop 19px, as in Figma) */
+/* Sticky; when the panel is taller than the screen, homeLayout.js moves its `top` with the scroll so it
+   travels with the page until its bottom (scrolling down) or its top (scrolling up) is in view. No inner scrollbar. */
+.free-courses {
+  font-size: 8px;
+  position: sticky;
+  top: var(--fc-top);
+  z-index: 5;
+}
+.free-courses__card {
+  display: flex;
+  flex-direction: column;
+  background: #F6F6F6;
+  border: 0.4px solid #BAC7D6;
+  border-radius: 8px;
+  box-shadow: 0 1px 0.6px rgba(32, 74, 122, 0.1);
+  overflow: hidden;
+  font-family: 'El Messiri', sans-serif;
+}
+.free-courses__head {
+  margin: 0;
+  flex: none;
+  background: #204A7A;
+  color: #E9E9E9;
+  font-size: 1.25em;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  padding: 0.8em 0.4em;
+}
+.free-courses__list {
+  list-style: none;
+  margin: 0;
+  padding: 1.9em 1.4em 0;
+}
+.free-courses__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;   /* RTL: start = right edge, as in Figma */
+  gap: 0.25em;
+  padding-bottom: 1em;
+  margin-bottom: 1em;
+  border-bottom: 0.4px solid #DEDEDE;
+}
+.free-courses__item:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.free-courses__title {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #262626;
+}
+.free-courses__title a { color: inherit; text-decoration: none; transition: color .15s ease; }
+.free-courses__title a:hover { color: #204A7A; }
+.free-courses__title a:focus-visible { outline: 2px solid #204A7A; outline-offset: 2px; border-radius: 2px; }
+.free-courses__date {
+  margin: 0;
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #565656;
+}
+.free-courses__pill {
+  margin-top: 0.5em;
+  min-width: 3.6em;
+  padding: 0.15em 0.6em;
+  border-radius: 10em;
+  font-size: 0.75em;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  align-self: flex-end;      /* RTL: the pill sits on the left, as in Figma */
+}
+.free-courses__pill.is-running { background: #E4F9E6; color: #047857; }
+.free-courses__pill.is-upcoming { background: #E9EDF2; color: #204A7A; }
+.free-courses__pill.is-tbd { background: #FDF8EC; color: #AD8A33; }
+.free-courses__more {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2.6em 1.4em 1.4em;
+  height: 3.25em;
+  border: 0.5px solid #204A7A;
+  border-radius: 8px;
+  color: #204A7A;
+  font-size: 1.125em;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease;
+}
+.free-courses__more:hover { background: #204A7A; color: #fff; }
+.free-courses__more:focus-visible { outline: 2px solid #204A7A; outline-offset: 2px; }
+
+@media (min-width: 640px) {
+  .free-courses { font-size: 12px; }
+  .free-courses__card, .free-courses__more { border-width: 1px; border-radius: 14px; }
+}
+@media (min-width: 1024px) {
+  .free-courses { font-size: 16px; }
+  .free-courses__card { border-radius: 20px; box-shadow: 0 2.8px 1.7px rgba(32, 74, 122, 0.1); }
+  .free-courses__head { font-size: 1.4em; padding: 1em 0.5em; }
+  .free-courses__list { padding: 2.2em 2em 0; }
+  .free-courses__item { border-bottom-width: 1px; }
+  .free-courses__date { font-size: 0.8em; font-weight: 400; }
+  .free-courses__pill { font-size: 0.75em; padding: 0.3em 0.9em; }
+  .free-courses__more { margin: 2.6em 2em 2em; border-width: 1.4px; border-radius: 18px; height: 3.6em; }
+}
+@media (min-width: 1280px) {
+  .free-courses { font-size: 19px; }
+}
+
+/* ==================== Testimonials (Figma 4195:15505 desktop / 4195:14211 mobile) ==================== */
+/* Mobile sizes are the Figma mobile values ÷ 0.73, since the section is scaled into the column (see .home-col) */
+.testi-star { width: 14.6px; height: 14.6px; flex: none; }
+.testi-mark { font-size: 38px; line-height: 38px; height: 23px; overflow: visible; color: rgba(184, 147, 54, 0.2); }
+.testi-dot { display: block; height: 5.8px; width: 7.8px; border-radius: 999px; background: #DDE4ED; cursor: pointer; transition: width .3s ease, background-color .3s ease; }
+.testi-dot.is-active { width: 19.5px; background: #204A7A; }
+.testi-arrow {
+  width: 33px; height: 33px; border-radius: 999px; border: 1px solid #204A7A; color: #204A7A; background: transparent;
+  align-items: center; justify-content: center; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.testi-arrow svg { width: 20px; height: 22px; }
+.testi-arrow:hover:not(:disabled) { background: #204A7A; color: #fff; }
+.testi-arrow:disabled { border-color: #DEDEDE; color: #DEDEDE; cursor: default; }
+.testi-arrow:focus-visible { outline: 2px solid #204A7A; outline-offset: 2px; }
+@media (min-width: 1024px) {
+  .testi-star { width: 13.3px; height: 13.3px; }
+  .testi-mark { position: absolute; left: 16.6px; font-size: 47.8px; line-height: 47.8px; height: auto; }
+  .testi-dot { width: 5.3px; height: 5.3px; }
+  .testi-dot.is-active { width: 21.2px; }
 }

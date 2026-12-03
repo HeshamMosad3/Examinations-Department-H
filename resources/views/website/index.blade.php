@@ -102,7 +102,7 @@
     }
   </style>
 </head>
-<body class="bg-[#F8FAFC] text-brand-dark min-h-screen font-cairo antialiased selection:bg-brand-primary selection:text-white relative">
+<body class="bg-[#F8FAFC] text-brand-dark min-h-screen font-cairo antialiased selection:bg-brand-primary selection:text-white relative page-wide-header">
   <!-- Skip to Main Content Link for Keyboard Accessibility -->
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-[999] focus:px-5 focus:py-3 focus:bg-brand-primary focus:text-white focus:rounded-xl focus:shadow-xl focus:outline-none">
     {{ cms('global.a11y.skip_link', 'تخطي إلى المحتوى الرئيسي') }}
@@ -115,30 +115,42 @@
   @include('website.partials.navbar')
 
   <!-- Main Container -->
-  <main id="main-content" class="w-full mx-auto overflow-hidden relative">
-    <!-- 2. Hero Section & Life Wheel -->
-    @include('website.partials.hero')
+  {{-- overflow-x: clip (not hidden) so main is no scroll container and the free-courses panel can stay sticky --}}
+  <main id="main-content" class="w-full mx-auto overflow-x-clip relative">
+    {{-- Home layout (Figma 4195:12995 mobile / 4195:14444 desktop): sections on the right, sticky
+         "دورتنا المجانية" panel on the left. Phones/tablets: the panel sits beside hero → courses and the
+         later sections are full width; desktop: the panel runs beside every section down to the partners. --}}
+    <div class="home-layout">
+      <div class="home-col" data-home-col>
+        <!-- 2. Hero Section & Life Wheel -->
+        @include('website.partials.hero')
 
-    <!-- 3. Perceptual Patterns Section -->
-    @include('website.partials.perceptual-patterns')
+        <!-- 3. Perceptual Patterns Section -->
+        @include('website.partials.perceptual-patterns')
 
-    <!-- 4. Seven Personality Keys Section -->
-    @include('website.partials.personality-keys')
+        <!-- 4. Seven Personality Keys Section -->
+        @include('website.partials.personality-keys')
 
-    <!-- 5. Quick Challenge Section -->
-    @include('website.partials.quick-challenge')
+        <!-- 5. Quick Challenge Section -->
+        @include('website.partials.quick-challenge')
 
-    <!-- 6. Courses Section -->
-    @include('website.partials.courses')
+        <!-- 6. Courses Section -->
+        @include('website.partials.courses')
+      </div>
 
-    <!-- 7. Certifications Section -->
-    @include('website.partials.certifications')
+      <div class="home-rest">
+        <!-- 7. Certifications Section -->
+        @include('website.partials.certifications')
 
-    <!-- 8. Testimonials Section -->
-    @include('website.partials.testimonials')
+        <!-- 8. Testimonials Section -->
+        @include('website.partials.testimonials')
 
-    <!-- 9. Success Partners Section -->
-    @include('website.partials.partners')
+        <!-- 9. Success Partners Section -->
+        @include('website.partials.partners')
+      </div>
+
+      @include('website.partials.free-courses')
+    </div>
   </main>
 
   <!-- 10. Footer & Rights -->

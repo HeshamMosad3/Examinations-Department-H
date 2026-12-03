@@ -35,7 +35,7 @@
     </div>
 
     <!-- Cards Container (Mobile: White Card Frame #934:4565 (361px, radius 16px, padding 16px 8px) | Desktop: Flex Row #875:7020) -->
-    <div class="w-full max-w-[361px] md:max-w-[992px] lg:max-w-[1240px] mx-auto bg-white md:bg-transparent rounded-[16px] md:rounded-none shadow-[0px_3px_8.5px_rgba(0,0,0,0.12)] md:shadow-none p-[16px_8px] md:p-0 flex flex-col md:flex-row flex-wrap lg:flex-nowrap items-stretch justify-center gap-[14px] md:gap-[20px] lg:gap-[25px]">
+    <div class="home-services w-full max-w-[361px] md:max-w-[992px] lg:max-w-[1240px] mx-auto bg-white md:bg-transparent rounded-[16px] md:rounded-none shadow-[0px_3px_8.5px_rgba(0,0,0,0.12)] md:shadow-none p-[16px_8px] md:p-0 flex flex-col md:flex-row flex-wrap lg:flex-nowrap items-stretch justify-center gap-[14px] md:gap-[20px] lg:gap-[25px]">
 
       <!-- Card 1: الدورات التدريبية (Figma #934:4568 / #875:7050 - 344x100 on Mobile) -->
       <a href="{{ cms_url('home.courses.card_1_url', '/courses') }}" aria-label="{{ cms('home.courses.card_1_title', 'الدورات التدريبية') }}: {{ cms('home.courses.card_1_text', 'نقدم مجموعة من الدورات بمحتوى احترافي مميز') }}" class="group flex items-center justify-between w-full max-w-[344px] md:max-w-[317px] lg:max-w-[396px] h-auto min-h-[115px] sm:min-h-[120px] md:min-h-[140px] lg:min-h-[166px] bg-[#F2F5FA] rounded-[19px] border border-[#4F6EA5] border-r-[3px] md:border-r-[2px] hover:shadow-md transition-all duration-300 p-[10px_12px] sm:p-[13px_16px]">

@@ -2,13 +2,14 @@
 @php
   $fi = '/assets/website/images/footer';
   // عنوان العمود: اسم + خط ذهبي بنقطة على شماله
+  $phone = cms('global.footer.phone', '+966 50 623 5130'); // WhatsApp number, same as the courses-page footer
   $heading = fn (string $text) => '<div class="flex items-center gap-2 mb-[25px]"><h4 class="text-[21px] font-semibold leading-[1.5] text-white whitespace-nowrap" style="font-family: \'El Messiri\', sans-serif;">' . e($text) . '</h4><div class="flex items-center" dir="ltr"><div class="w-[6.64px] h-[6.64px] rounded-full bg-[#CFA63D] shrink-0"></div><div class="w-[52px] h-[2px] bg-[#E6B844]"></div></div></div>';
 @endphp
 <footer id="contact" role="contentinfo" class="w-full bg-[#1A3B62] text-white mt-[25px] md:mt-[51px] pt-4 lg:pt-[47px] pb-4 lg:pb-[28px] px-4 sm:px-6 lg:px-12">
   <div class="max-w-[1240px] mx-auto">
 
     <!-- Columns Container: 1 col on mobile, 2 cols on tablet (md), flex on desktop (lg) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-row lg:justify-between min-[1336px]:justify-start items-start gap-10 md:gap-x-12 md:gap-y-10 lg:gap-6 min-[1336px]:gap-0 max-w-[361px] md:max-w-[680px] lg:max-w-none min-[1336px]:max-w-[1236px] mx-auto lg:mx-0">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-row lg:justify-between items-start gap-10 md:gap-x-12 md:gap-y-10 lg:gap-6 max-w-[361px] md:max-w-[680px] lg:max-w-none mx-auto lg:mx-0">
 
       <!-- Col 1: Logo & Social -->
       <div class="order-1 flex flex-col items-start text-right w-full max-w-[247px] lg:w-[247px] lg:shrink-0">
@@ -31,8 +32,8 @@
         </div>
       </div>
 
-      <!-- Col 2: تواصل معنا (آخر عمود على الديسكتوب، وبعد «روابط سريعة» على الموبايل) -->
-      <div class="order-3 md:order-2 w-full max-w-[300px] lg:order-4 lg:w-[270px] lg:max-w-none lg:shrink-0 min-[1336px]:ms-[161px]">
+      <!-- Col 3: تواصل معنا (آخر عمود) -->
+      <div class="order-3 w-full max-w-[300px] lg:w-[270px] lg:max-w-none lg:shrink-0">
         {!! $heading(cms('global.footer.contact_title', 'تواصل معنا')) !!}
         <ul class="flex flex-col gap-[18px] text-[17px] leading-[27px] text-[#ddd]" style="font-family: 'El Messiri', sans-serif;">
           <li class="flex items-start gap-[14px]">
@@ -40,8 +41,8 @@
             <span class="whitespace-nowrap hover:text-white transition-colors">{{ cms('global.footer.address', 'الرياض - المملكة العربية السعودية') }}</span>
           </li>
           <li class="flex items-start gap-[14px]">
-            <span class="relative block h-[25px] w-[26px] shrink-0 overflow-clip" aria-hidden="true"><img src="{{ $fi }}/phone.svg" alt="" class="absolute max-w-none left-[4px] top-px size-[24px]" /></span>
-            <a href="{{ cms_url('global.footer.phone_url', 'tel:+966557595769') }}" dir="ltr" aria-label="الاتصال بالهاتف: {{ cms('global.footer.phone', '+966 55 759 5769') }}" class="hover:text-[#E6B844] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6B844] rounded">{{ cms('global.footer.phone', '+966 55 759 5769') }}</a>
+            <img src="{{ $fi }}/whatsapp.svg" alt="" class="size-[24px] shrink-0 mt-[1px]" aria-hidden="true" />
+            <a href="{{ cms_url('global.footer.phone_url', 'https://wa.me/'.preg_replace('/\D/', '', $phone)) }}" dir="ltr" target="_blank" rel="noopener" aria-label="التواصل عبر واتساب: {{ $phone }}" class="hover:text-[#E6B844] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6B844] rounded">{{ $phone }}</a>
           </li>
           <li class="flex items-center gap-[14px]">
             <img src="{{ $fi }}/email.svg" alt="" class="size-[24px] shrink-0" aria-hidden="true" />
@@ -54,8 +55,8 @@
         </ul>
       </div>
 
-      <!-- Col 3: خدماتنا (مخفي على الموبايل) -->
-      <div class="hidden md:block order-4 md:order-3 lg:order-2 w-full max-w-[300px] lg:w-[131px] lg:max-w-none lg:shrink-0 min-[1336px]:ms-[91px]">
+      <!-- Col 2: خدماتنا (مخفي على الموبايل) -->
+      <div class="hidden md:block order-2 w-full max-w-[300px] lg:w-[160px] lg:max-w-none lg:shrink-0">
         {!! $heading(cms('global.footer.services_title', 'خدماتنا')) !!}
         <ul class="flex flex-col gap-[18px] text-[17px] leading-[27px] text-[#ddd] whitespace-nowrap" style="font-family: 'El Messiri', sans-serif;">
           <li><a href="{{ cms_url('global.footer.service_1_url', '/courses') }}" class="hover:text-[#E6B844] transition-colors">{{ cms('global.footer.service_1', 'التدريب الفردي') }}</a></li>
@@ -66,7 +67,8 @@
         </ul>
       </div>
 
-      <!-- Col 4: روابط سريعة -->
+      {{-- Quick links column (روابط سريعة): hidden, same as the courses-page footer. To restore, un-comment it.
+      
       <div class="order-2 md:order-4 lg:order-3 w-full max-w-[300px] lg:w-[175px] lg:max-w-none lg:shrink-0 min-[1336px]:ms-[161px]">
         {!! $heading(cms('global.footer.links_title', 'روابط سريعة')) !!}
         <ul class="flex flex-col gap-[18px] text-[17px] leading-[21px] text-[#ddd]" style="font-family: 'El Messiri', sans-serif;">
@@ -77,6 +79,7 @@
           <li><a href="{{ cms_url('global.footer.link_5_url', '#about') }}" data-nav="about" class="hover:text-[#E6B844] transition-colors">{{ cms('global.footer.link_5', 'عن دار الرؤى') }}</a></li>
         </ul>
       </div>
+      --}}
 
     </div>
 
