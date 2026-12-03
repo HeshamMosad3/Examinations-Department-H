@@ -125,7 +125,7 @@
 
       <!-- Heading (#898:3897) -->
       <div class="text-center mb-[12px] md:mb-[56px] px-3 sm:px-4 flex flex-col items-center gap-[10px] md:gap-[20px] w-full max-w-[361px] sm:max-w-none mx-auto">
-        <p class="text-[14px] max-[339px]:text-[12.5px] md:text-[24px] font-medium text-brand-dark font-messiri leading-normal text-center w-full whitespace-nowrap">
+        <p class="hero-wheel-intro text-[14px] max-[339px]:text-[12.5px] md:text-[24px] font-medium text-brand-dark font-messiri leading-normal text-center w-full whitespace-nowrap">
           {{ cms('home.keys.intro', 'اكتشف سمات شخصيتك وطريقة تعاملك باستخدام') }}
         </p>
         <h2 id="personality-keys-title" class="text-[18px] sm:text-[27px] md:text-[34px] font-bold text-brand-primary font-messiri leading-[27px] sm:leading-tight text-center">
@@ -137,7 +137,7 @@
       </div>
 
       <!-- CTA Offer Card (#951:4239 Desktop / #951:4463 Mobile) -->
-      <div class="w-full max-w-[330px] sm:max-w-[510px] h-[63px] sm:h-[111px] bg-[#F5F8FC] border-[0.4px] sm:border-[1px] border-[#BAC7D6] rounded-[15px] sm:rounded-[18px] px-[14px] sm:px-[38px] lg:px-[43px] flex flex-row items-center justify-between shadow-sm mb-[16px] md:mb-[35px] overflow-visible select-none">
+      <div class="hero-offer w-full max-w-[330px] sm:max-w-[510px] h-[63px] sm:h-[111px] bg-[#F5F8FC] border-[0.4px] sm:border-[1px] border-[#BAC7D6] rounded-[15px] sm:rounded-[18px] px-[14px] sm:px-[38px] lg:px-[43px] flex flex-row items-center justify-between shadow-sm mb-[16px] md:mb-[35px] overflow-visible select-none">
 
         <!-- Right Promotional Text & Alarm Clock (First child in RTL) -->
         <div class="flex items-center gap-[10px] sm:gap-[21px] min-w-0">
@@ -158,7 +158,7 @@
       </div>
 
       <!-- Action Buttons (#875:6213) — mobile: 330x40 hug, gap 10px -->
-      <div class="flex flex-row items-stretch justify-center gap-[10px] sm:gap-[56px] mt-0 mb-0 w-full max-w-[330px] sm:max-w-[510px] px-0">
+      <div class="hero-ctas flex flex-row items-stretch justify-center gap-[10px] sm:gap-[56px] mt-0 mb-0 w-full max-w-[330px] sm:max-w-[510px] px-0">
         <!-- Start Evaluation Button -->
         <a 
           href="@auth{{ cms_url('home.keys.start_url', '/personality-keys-test.html') }}@else{{ route('login', ['next' => '/' . ltrim(cms_url('home.keys.start_url', '/personality-keys-test.html'), '/')]) }}@endauth" @guest data-auth-gate="/{{ ltrim(cms_url('home.keys.start_url', '/personality-keys-test.html'), '/') }}" @endguest

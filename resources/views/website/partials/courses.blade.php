@@ -28,7 +28,7 @@
       </div>
 
       <!-- Subtitle from Figma (Single line on mobile matching Figma) -->
-      <p class="text-[12px] min-[360px]:text-[13px] min-[390px]:text-[14px] md:text-[19px] font-medium text-[#334155] text-center max-w-[361px] md:max-w-none mx-auto font-messiri whitespace-nowrap">
+      <p class="home-services-sub text-[12px] min-[360px]:text-[13px] min-[390px]:text-[14px] md:text-[19px] font-medium text-[#334155] text-center max-w-[361px] md:max-w-none mx-auto font-messiri whitespace-nowrap">
         <span class="md:hidden">{{ cms('home.courses.subtitle_mobile', 'اختر من خدماتنا المتنوعة لدعم رحلتك نحو التطوير والنمو.') }}</span>
         <span class="hidden md:inline">{{ cms('home.courses.subtitle', 'اختر من بين خدماتنا المتنوعة، لتساعدك في رحلتك نحو التطوير والنمو.') }}</span>
       </p>

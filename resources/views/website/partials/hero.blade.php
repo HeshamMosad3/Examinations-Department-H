@@ -31,7 +31,7 @@
 
       <!-- ==================== THE WHEEL OF LIFE (عجلة الحياة) ==================== -->
       @include('website.partials.life-wheel-influence-config')
-      <div class="w-full max-w-[800px] mx-auto relative flex flex-col items-center justify-center -mt-[2px] md:-mt-[15px] mb-0 md:mb-[40px] px-0">
+      <div class="hero-wheel-wrap w-full max-w-[800px] mx-auto relative flex flex-col items-center justify-center -mt-[2px] md:-mt-[15px] mb-0 md:mb-[40px] px-0">
 
         <!-- Outer Radial Wheel Graphic (Figma: Mobile 319.08x332.58, Desktop 834.43x869.75) -->
         <div class="hero-wheel-box relative w-full min-w-[200px] sm:min-w-0 max-w-[min(460px,calc(100vw_-_16px),calc((100svh_-_415px)_*_0.96))] sm:max-w-[593px] mx-auto flex items-center justify-center overflow-visible aspect-[319.08/332.58] sm:aspect-[834.43/869.75]">
@@ -44,9 +44,9 @@
       </div>
 
       <!-- Heading CTA (#875:7304 Desktop / #942:4138 Mobile) -->
-      <div class="text-center mb-[12px] md:mb-[40px] px-3 sm:px-4 flex flex-col items-center gap-[10px] md:gap-[20px] w-full max-w-[800px] mx-auto">
-        <p class="text-[14px] max-[339px]:text-[12.5px] md:text-[24px] font-medium text-black font-messiri leading-normal text-center w-full mx-auto whitespace-nowrap">
-          {{ cms('home.hero.wheel_intro', 'اكتشف مستوى التوازن فى اهم جوانب حياتك باستخدام') }}
+      <div class="hero-wheel-head text-center mb-[12px] md:mb-[40px] px-3 sm:px-4 flex flex-col items-center gap-[10px] md:gap-[20px] w-full max-w-[800px] mx-auto">
+        <p class="hero-wheel-intro text-[14px] max-[339px]:text-[12.5px] md:text-[24px] font-medium text-black font-messiri leading-normal text-center w-full mx-auto whitespace-nowrap">
+          {{ cms('home.hero.wheel_intro', 'اكتشف مستوى التوازن فى جوانب حياتك باستخدام') }}
         </p>
         <h2 class="text-[16.5px] min-[390px]:text-[17.5px] md:text-[34px] font-bold md:font-semibold text-[#1D436E] font-messiri leading-[23px] sm:leading-[22px] md:leading-[1.5] text-center whitespace-nowrap">
           {{ cms('home.hero.wheel_title', 'اختبار عجلة الحياة') }}
@@ -54,7 +54,7 @@
       </div>
 
       <!-- CTA Offer Card (#951:4239 Desktop / #951:4463 Mobile) -->
-      <div class="w-full max-w-[330px] sm:max-w-[510px] h-[63px] sm:h-[111px] bg-[#F5F8FC] border-[0.4px] sm:border-[1px] border-[#BAC7D6] rounded-[15px] sm:rounded-[18px] px-[14px] sm:px-[38px] lg:px-[43px] flex flex-row items-center justify-between shadow-sm mb-[16px] md:mb-[35px] overflow-visible select-none z-10 relative">
+      <div class="hero-offer w-full max-w-[330px] sm:max-w-[510px] h-[63px] sm:h-[111px] bg-[#F5F8FC] border-[0.4px] sm:border-[1px] border-[#BAC7D6] rounded-[15px] sm:rounded-[18px] px-[14px] sm:px-[38px] lg:px-[43px] flex flex-row items-center justify-between shadow-sm mb-[16px] md:mb-[35px] overflow-visible select-none z-10 relative">
 
         <!-- Right Promotional Text & Alarm Clock (First child in RTL) -->
         <div class="flex items-center gap-[10px] sm:gap-[21px] min-w-0">
@@ -75,7 +75,7 @@
       </div>
 
       <!-- Action Buttons (#875:6123) — mobile: 330x40 hug, gap 10px -->
-      <div class="flex flex-row items-stretch justify-center gap-[10px] sm:gap-[56px] mb-0 w-full max-w-[330px] sm:max-w-[510px] px-0">
+      <div class="hero-ctas flex flex-row items-stretch justify-center gap-[10px] sm:gap-[56px] mb-0 w-full max-w-[330px] sm:max-w-[510px] px-0">
         <!-- Start Evaluation Button (Figma: Outline Button/Default, 111x21 Hug body, 4px gap) -->
         <a 
           href="{{ route('life-wheel.assessment') }}" @guest data-auth-gate="life-wheel-assessment" @endguest

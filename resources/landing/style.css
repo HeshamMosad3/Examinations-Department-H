@@ -380,9 +380,29 @@
    width (and breakpoints) it was designed for. 0.73 = 264 ÷ 361, the Figma mobile ratio, until JS runs. */
 @media (max-width: 1023px) {
   .home-col, .home-rest { zoom: var(--home-col-zoom, 0.73); }
+  /* Figma mobile: the header is 16px from the top of the page */
+  body.home-page { padding-top: 16px; }
+  body.home-page #main-header { margin-top: 0; }
   /* the hero no longer fills the first screen, and the wheel follows the column, not the screen height */
   .home-col #hero-section { min-height: 0; justify-content: flex-start; }
   .home-col .hero-wheel-box { max-width: 460px; }
+}
+@media (max-width: 639px) {
+  .home-col, .home-rest { zoom: var(--home-col-zoom, 0.846); }   /* 264 ÷ 312, see homeLayout.js */
+  /* Figma: the panel starts 25px below the top of the content, a little under the hero title */
+  .free-courses-slot { padding-top: 25px; }
+  /* Figma 11px lines in the 264px column = 13px at the 312px layout width */
+  .home-col .hero-wheel-intro { font-size: 13px; font-weight: 600; }
+  .home-col .home-services-sub { font-size: 13px; }
+  /* Figma: the wheel labels span 9px → 256px of the 264px column, so the wheel keeps clear of the panel */
+  .home-col .hero-wheel-box { max-width: 92%; margin-inline: auto; }
+  /* Figma vertical rhythm (in 312px-layout px): 19px more above the wheel, the offer 245×50 and the buttons
+     118×31 in a 245px row, 10px / 16px / 20px between the intro, title, offer and buttons */
+  .home-col .hero-wheel-wrap { margin-top: 21px; margin-bottom: 13px; }
+  .home-col .hero-wheel-head { gap: 12px; margin-bottom: 19px; }
+  .home-col .hero-offer { max-width: 292px; height: 60px; margin-bottom: 0; }
+  .home-col .hero-ctas { max-width: 292px; margin-top: 21px; }
+  .home-col .hero-ctas > a { height: 37px; }
 }
 @media (min-width: 640px) {
   .home-layout { --fc-w: 172px; --fc-gap: 12px; }
@@ -500,6 +520,16 @@
 .free-courses__more:hover { background: #204A7A; color: #fff; }
 .free-courses__more:focus-visible { outline: 2px solid #204A7A; outline-offset: 2px; }
 
+/* Phones/tablets: spacing from Figma 4195:14309 (8px = 1em): header 34px, 14px between courses, 8px above each
+   divider, 4px above the pill (29×12), 28px above the 26px "عرض المزيد" button and 18px below it */
+@media (max-width: 1023px) {
+  .free-courses__head { padding: 0.95em 0.4em; }
+  .free-courses__list { padding: 1.875em 1.375em 0; }
+  .free-courses__item { gap: 0; padding-bottom: 1em; margin-bottom: 1.75em; }
+  .free-courses__date { margin-top: 0.333em; font-weight: 500; }
+  .free-courses__pill { margin-top: 0.667em; min-width: 4.833em; padding: 0.25em 0.667em; }
+  .free-courses__more { margin: 3.111em 1.222em 2em; height: 2.889em; }
+}
 @media (min-width: 640px) {
   .free-courses { font-size: 12px; }
   .free-courses__card, .free-courses__more { border-width: 1px; border-radius: 14px; }

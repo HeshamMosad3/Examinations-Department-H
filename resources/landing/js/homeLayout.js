@@ -1,6 +1,9 @@
 // Home page: below desktop the sections column is narrower than the screen (the free-courses panel sits
 // beside it). Each section keeps the layout it has at full width and is scaled to fit with CSS zoom:
 // zoom = column width ÷ (viewport width − 32px), the width the sections are laid out at without the panel.
+// Phones (< 640px): Figma 4195:12995 draws the sections natively in the 264px column (hero title 16px where the
+// full-width layout has 19px), so they are laid out at MOBILE_W = 264 × 19 / 16 ≈ 312px and scaled to the column.
+const MOBILE_W = 312;
 export function initHomeLayout() {
   const col = document.querySelector('[data-home-col]');
   if (!col) return;
@@ -16,7 +19,8 @@ export function initHomeLayout() {
     const panel = parseFloat(styles.getPropertyValue('--fc-w')) || 96;
     const gap = parseFloat(styles.columnGap) || 0;
     const full = layout.clientWidth;               // viewport − 32px
-    const zoom = Math.min(1, (full - panel - gap) / full);
+    const column = full - panel - gap;
+    const zoom = Math.min(1, column / (window.innerWidth < 640 ? MOBILE_W : full));
     layout.style.setProperty('--home-col-zoom', zoom.toFixed(4));   // inherited by .home-col and .home-rest
   };
 
