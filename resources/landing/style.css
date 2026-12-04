@@ -415,6 +415,22 @@
   .home-col .hero-ctas > a { padding-inline: 4px; gap: 6.4px; border-radius: 7.1px; font-size: 11.8px; white-space: nowrap; }
   .home-col .hero-ctas > a:last-child { border-width: .8px; }
   .home-col .hero-ctas > a > i { font-size: 12px; }
+  /* The wheel section fills the first screen, so nothing of the next section shows before scrolling.
+     --hero-fit = screen height below the hero's top (16px + 75px header + 18px) in the zoomed column's px;
+     spare height is shared between the gaps, and on short screens the wheel shrinks (395px = everything
+     in the hero except the wheel). svh = the screen with the browser bars showing. */
+  .home-col #hero-section {
+    --hero-fit: calc((100svh - 109px) / var(--home-col-zoom, 0.846));
+    min-height: var(--hero-fit);
+  }
+  /* spare height: equally above the wheel, below it and above the offer, a little under the buttons;
+     the offer and the buttons stay together */
+  .home-col .hero-wheel-wrap { flex-grow: 2; }
+  .home-col #hero-section::before { content: ''; flex-grow: 1; order: 1; }
+  .home-col .hero-offer { order: 2; flex-shrink: 0; }
+  .home-col .hero-ctas { order: 3; }
+  .home-col #hero-section::after { content: ''; flex-grow: 0.6; order: 4; }
+  .home-col .hero-wheel-box { max-width: min(92%, max(180px, (var(--hero-fit) - 395px) * 0.96)); }
 }
 @media (min-width: 640px) {
   .home-layout { --fc-w: 172px; --fc-gap: 12px; }
@@ -509,7 +525,7 @@
   font-weight: 500;
   line-height: 1.5;
   text-align: center;
-  align-self: flex-end;      /* RTL: the pill sits on the left, as in Figma */
+  align-self: flex-start;    /* RTL: the pill sits on the right, under the date, as in Figma */
 }
 .free-courses__pill.is-running { background: #E4F9E6; color: #047857; }
 .free-courses__pill.is-upcoming { background: #E9EDF2; color: #204A7A; }
