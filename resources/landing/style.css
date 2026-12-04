@@ -415,9 +415,12 @@
   .home-col .hero-ctas > a { padding-inline: 4px; gap: 6.4px; border-radius: 7.1px; font-size: 11.8px; white-space: nowrap; }
   .home-col .hero-ctas > a:last-child { border-width: .8px; }
   .home-col .hero-ctas > a > i { font-size: 12px; }
-  /* The wheel section fills the first screen, so nothing of the next section shows before scrolling.
-     --hero-fit = screen height below the hero's top (16px + 75px header + 18px) in the zoomed column's px;
-     spare height is shared between the gaps, and on short screens the wheel shrinks (395px = everything
+}
+/* Phones up to 710px tall: the wheel section fills the first screen, so nothing of the next section shows before
+   scrolling. Taller phones keep the normal spacing, and the next section starts right under the buttons. */
+@media (max-width: 639px) and (max-height: 710px) {
+  /* --hero-fit = screen height below the hero's top (16px + 75px header + 18px) in the zoomed column's px;
+     spare height is shared between the gaps, and the wheel shrinks when needed (395px = everything
      in the hero except the wheel). svh = the screen with the browser bars showing. */
   .home-col #hero-section {
     --hero-fit: calc((100svh - 109px) / var(--home-col-zoom, 0.846));
@@ -434,6 +437,12 @@
 }
 @media (min-width: 640px) {
   .home-layout { --fc-w: 172px; --fc-gap: 12px; }
+  /* the panel starts level with the top of the hero title: hero top padding (48px) + the space above the
+     letters in the title's line, scaled like the column below desktop */
+  .free-courses-slot { padding-top: calc(53px * var(--home-col-zoom, 1)); }
+}
+@media (min-width: 768px) {
+  .free-courses-slot { padding-top: calc(70px * var(--home-col-zoom, 1)); }   /* hero top padding 64px */
 }
 @media (min-width: 1024px) {
   .home-layout { --fc-w: 230px; --fc-gap: 24px; --fc-top: 112px; padding-top: 32px; }
