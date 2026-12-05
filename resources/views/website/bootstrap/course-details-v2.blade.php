@@ -359,6 +359,9 @@
           </div>
         </section>
 
+        {{-- corporate training banner → quote dialog (Figma 4169:12832), placed above the accreditations section --}}
+        @include('website.bootstrap.partials.course-corp-banner-v2')
+
         {{-- 07 about the centre --}}
         @php $ab = $v2['about']; @endphp
         <section class="cdv2-block" aria-label="{{ $ab['title'] }}">
@@ -405,9 +408,6 @@
             </div>
           </div>
         </section>
-
-        {{-- corporate training banner → quote dialog (Figma 4169:12832); takes the place of the old closing countdown banner --}}
-        @include('website.bootstrap.partials.course-corp-banner-v2')
       </div>
 
     </div>
