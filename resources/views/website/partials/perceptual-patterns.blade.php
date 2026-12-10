@@ -1,8 +1,9 @@
 <!-- ==================== 3. SECTION: أنماط الإدراك (#943:4129) ==================== -->
-    <section id="assessments" aria-labelledby="perceptual-title" class="pt-[19px] md:pt-[64px] pb-[25px] md:pb-[64px] px-0 sm:px-6 md:px-12 flex flex-col items-center w-full overflow-hidden">
+    <section id="assessments" aria-labelledby="perceptual-title" class="home-test flex flex-col items-center w-full">
+      <h2 id="perceptual-title" class="sr-only">{{ cms('home.perceptual.title', 'اختبار أنماط الإدراك') }}</h2>
 
       <!-- Perception orbital diagram matching reference image (Figma #875:6216 & Mobile Frame #943:4129) -->
-      <div class="relative w-full max-w-[393px] sm:max-w-[593px] mx-auto mb-[16px] md:mb-[40px] select-none aspect-[393/346] sm:aspect-[926/832] max-sm:scale-[0.82] max-sm:origin-top max-sm:-mb-[44px]">
+      <div class="home-orbit relative w-full max-w-[393px] sm:max-w-[926px] mx-auto select-none aspect-[393/346] sm:aspect-[926/832]">
         
         <!-- Mobile Vector Orbit Background (Figma: 393 x 346) -->
         <svg viewBox="0 0 393 346" class="absolute inset-0 w-full h-full pointer-events-none sm:hidden" fill="none" aria-hidden="true">
@@ -118,16 +119,6 @@
           </p>
         </div>
 
-      </div>
-
-      <!-- Heading CTA (#875:7315 Desktop / #942:4140 Mobile) -->
-      <div class="text-center mb-[12px] md:mb-[40px] px-3 sm:px-4 flex flex-col items-center gap-[10px] md:gap-[20px] w-full max-w-[361px] md:max-w-none mx-auto">
-        <p class="hero-wheel-intro text-[14px] max-[339px]:text-[12.5px] md:text-[24px] font-medium text-black font-messiri leading-normal text-center w-full mx-auto whitespace-nowrap">
-          {{ cms('home.perceptual.intro', 'اكتشف طريقتك في فهم العالم من حولك باستخدام') }}
-        </p>
-        <h2 id="perceptual-title" class="text-[18px] md:text-[34px] font-bold md:font-semibold text-[#1D436E] font-messiri leading-[27px] md:leading-[1.5] text-center whitespace-nowrap">
-          {{ cms('home.perceptual.title', 'اختبار أنماط الإدراك') }}
-        </h2>
       </div>
 
       <!-- CTA Offer Card (#951:4239 Desktop / #951:4463 Mobile) -->

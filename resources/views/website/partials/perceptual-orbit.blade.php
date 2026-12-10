@@ -13,6 +13,12 @@
             'kin_w' => 89, 'aud_w' => 109, 'aud_cap' => 77, 'vis' => ['w' => 98, 'h' => 82, 'bl' => 6.5, 'lx' => 50.5, 'ly' => 6.5, 'cx' => 44.4, 'cy' => 72.5, 'cw' => 100, 'rowh' => 40],
             'shadow' => [12, 4, 8], 'dot' => 6],
   ];
+  // من غير حبّة النسبة (التصميم الجديد): الحسي أنزل شوية على الديسكتوب، ووصف البصري على الموبايل بيطلع لفوق
+  if (! $percents) {
+    $devices['d']['kin_dt'] = -7;
+    $devices['m']['vis_cap_y'] = 50;
+    $devices['m']['aud_col'] = 9; // وصف السمعي تحت خط الدائرة، مش عليه
+  }
   $labels = [
     'kin' => [cms('perceptual_result.orbit.kinesthetic_label', 'حسي'), cms('perceptual_result.orbit.kinesthetic_text', 'تشعر وتتفاعل مع ما حولك.')],
     'aud' => [cms('perceptual_result.orbit.auditory_label', 'سمعي'), cms('perceptual_result.orbit.auditory_text', 'تسمع وتفهم الأصوات.')],
@@ -68,7 +74,7 @@
       </div>
 
       <!-- Kinesthetic (حسي) -->
-      <div class="absolute flex flex-col items-center" style="left:{{ $u($c['kin']['l']) }};top:{{ $u($c['kin']['t'] + $s['kin_dt']) }};gap:{{ $u($s['kin_col']) }}">
+      <div class="absolute flex flex-col items-center" style="z-index:12;left:{{ $u($c['kin']['l']) }};top:{{ $u($c['kin']['t'] + $s['kin_dt']) }};gap:{{ $u($s['kin_col']) }}">
         <div class="flex items-center w-full" style="gap:{{ $u($s['gap']) }}">
           <div class="relative flex items-center justify-center rounded-full shrink-0" style="{{ $badge('kin') }}">
             <img src="{{ $badgeStyle['kin']['icon'] }}" alt="" style="width:{{ $u($s['icon']) }};height:{{ $u($s['icon']) }}" />
@@ -76,11 +82,11 @@
           <p class="{{ $labelCls }}" style="color:{{ $badgeStyle['kin']['text'] }};font-size:{{ $u($s['label']) }}">{{ $labels['kin'][0] }}</p>
         </div>
         {!! $pill('kin') !!}
-        <p class="{{ $captionCls }}" style="position:relative;z-index:10;font-size:{{ $u($s['caption']) }};width:{{ $u($s['kin_w']) }}">{{ $labels['kin'][1] }}</p>
+        <p dir="rtl" class="{{ $captionCls }}" style="position:relative;z-index:10;font-size:{{ $u($s['caption']) }};width:{{ $u($s['kin_w']) }}">{{ $labels['kin'][1] }}</p>
       </div>
 
       <!-- Auditory (سمعي) -->
-      <div class="absolute flex flex-col items-center" style="left:calc(50% + {{ $u($c['aud']['cx'] + $s['aud_dcx']) }});top:{{ $u($c['aud']['t'] + $s['aud_dt']) }};width:{{ $u($s['aud_w']) }};gap:{{ $u($s['aud_col']) }};transform:translateX(-50%)">
+      <div class="absolute flex flex-col items-center" style="z-index:12;left:calc(50% + {{ $u($c['aud']['cx'] + $s['aud_dcx']) }});top:{{ $u($c['aud']['t'] + $s['aud_dt']) }};width:{{ $u($s['aud_w']) }};gap:{{ $u($s['aud_col']) }};transform:translateX(-50%)">
         <div class="flex items-center justify-center w-full" style="gap:{{ $u($s['gap']) }}">
           <div class="relative flex items-center justify-center rounded-full shrink-0" style="{{ $badge('aud') }}">
             <img src="{{ $badgeStyle['aud']['icon'] }}" alt="" style="width:{{ $u($s['icon']) }};height:{{ $u($s['icon']) }}" />
@@ -88,7 +94,7 @@
           <p class="{{ $labelCls }}" style="color:{{ $badgeStyle['aud']['text'] }};font-size:{{ $u($s['label']) }}">{{ $labels['aud'][0] }}</p>
         </div>
         {!! $pill('aud') !!}
-        <p class="{{ $captionCls }}" style="position:relative;z-index:10;font-size:{{ $u($s['caption']) }};width:{{ $u($s['aud_cap']) }}">{{ $labels['aud'][1] }}</p>
+        <p dir="rtl" class="{{ $captionCls }}" style="position:relative;z-index:10;font-size:{{ $u($s['caption']) }};width:{{ $u($s['aud_cap']) }}">{{ $labels['aud'][1] }}</p>
       </div>
 
       <!-- Dots on the orbit -->
@@ -109,7 +115,7 @@
       </div>
 
       <!-- Visual (بصري) -->
-      <div class="absolute" style="left:{{ $u($c['vis']['l']) }};top:{{ $u($c['vis']['t'] + $s['vis_dt']) }};width:{{ $u($s['vis']['w']) }};height:{{ $u($s['vis']['h']) }}">
+      <div class="absolute" style="z-index:12;left:{{ $u($c['vis']['l']) }};top:{{ $u($c['vis']['t'] + $s['vis_dt']) }};width:{{ $u($s['vis']['w']) }};height:{{ $u($s['vis']['h']) }}">
         <div class="absolute inset-x-0 top-0" style="height:{{ $u($s['vis']['rowh']) }}">
           <div class="absolute flex items-center justify-center rounded-full" style="left:{{ $u($s['vis']['bl']) }};top:0;{{ $badge('vis') }}">
             <img src="{{ $badgeStyle['vis']['icon'] }}" alt="" style="width:{{ $u($s['icon']) }};height:{{ $u($s['icon']) }}" />
@@ -119,7 +125,7 @@
         @if ($percents && isset($percents['vis']))
           <div class="absolute flex" style="z-index:10;left:{{ $u($s['vis_pill_x']) }};top:{{ $u($s['vis_pill_y']) }}">{!! $pill('vis') !!}</div>
         @endif
-        <p class="absolute {{ $captionCls }}" style="left:{{ $u($s['vis']['cx']) }};top:{{ $u($s['vis']['cy']) }};width:{{ $u($s['vis']['cw']) }};z-index:10;font-size:{{ $u($s['caption']) }};transform:translateX(-50%)">{{ $labels['vis'][1] }}</p>
+        <p dir="rtl" class="absolute {{ $captionCls }}" style="left:{{ $u($s['vis']['cx']) }};top:{{ $u($s['vis']['cy']) }};width:{{ $u($s['vis']['cw']) }};z-index:10;font-size:{{ $u($s['caption']) }};transform:translateX(-50%)">{{ $labels['vis'][1] }}</p>
       </div>
     </div>
   </div>

@@ -76,11 +76,11 @@
       <!-- Controls (Figma «Switch Button»): arrows on desktop only, dots everywhere -->
       <div class="flex items-center justify-center gap-[13.3px] mt-[14px] lg:mt-[28px]" dir="rtl">
         <!-- RTL: the right button moves on to the next reviews (blue at the start), the left one goes back (Figma) -->
-        <button id="testi-next" type="button" aria-label="عرض آراء المتدربين التالية" class="testi-arrow hidden lg:flex">
+        <button id="testi-next" type="button" aria-label="عرض آراء المتدربين التالية" class="testi-arrow flex">
           <svg viewBox="0 0 20 22" fill="none" aria-hidden="true"><path d="M7.999 16.0003L13.332 10.6674L7.999 5.33438" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div id="testi-dots" role="tablist" aria-label="مؤشرات التمرير بين آراء المتدربين" class="flex items-center gap-[3.9px] lg:gap-[5.3px] select-none" dir="rtl"></div>
-        <button id="testi-prev" type="button" aria-label="عرض آراء المتدربين السابقة" class="testi-arrow hidden lg:flex">
+        <button id="testi-prev" type="button" aria-label="عرض آراء المتدربين السابقة" class="testi-arrow flex">
           <svg viewBox="0 0 20 22" fill="none" aria-hidden="true"><path d="M12.001 16.0003L6.66797 10.6674L12.001 5.33438" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>

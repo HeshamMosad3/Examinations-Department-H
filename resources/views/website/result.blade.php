@@ -74,11 +74,8 @@
     <!-- Hidden Accessible Page Title for screen readers & SEO -->
     <h1 class="sr-only">{{ cms('wheel_result.header.sr_title', 'تقرير نتيجة تقييم عجلة الحياة') }}</h1>
 
-    <!-- Mobile header (Figma #3418:6296): العنوان في المنتصف وزر الرجوع يمين، ثم مسافة 32px -->
+    <!-- Mobile header (Figma #3418:6296): العنوان في المنتصف، ثم مسافة 32px -->
     <div class="md:hidden relative h-[32px] flex items-center justify-center mb-8 max-w-[480px] mx-auto">
-      <a href="/life-wheel-assessment.html" class="absolute right-0 top-0 size-[32px] p-[8px] rounded-full bg-[#e9edf2] flex items-center justify-center hover:bg-[#d8e0ea] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary" aria-label="العودة لاختبار عجلة الحياة">
-        <img src="/assets/website/icons/result/back-mobile.svg" alt="" width="18" height="18" class="size-[18px] -scale-x-100" aria-hidden="true" />
-      </a>
       <h2 class="text-[21px] font-bold text-[#204a7a] leading-[28px] tracking-[-0.5px] text-center">{{ cms('wheel_result.header.title', 'نتيجة التقييم') }}</h2>
     </div>
 

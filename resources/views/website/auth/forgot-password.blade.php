@@ -5,7 +5,7 @@
 @section('content')
 <div class="w-full max-w-[580px]">
     <!-- Top Back Arrow -->
-    <div class="w-full flex justify-end mb-1">
+    <div class="w-full hidden md:flex justify-end mb-1">
         <a href="{{ route('login') }}" class="p-2 text-[#204A7A] hover:bg-[#204A7A]/10 rounded-full transition-colors flex items-center justify-center" aria-label="{{ cms('auth.forgot.back_link', 'العودة إلى تسجيل الدخول') }}">
             <i class="fa-solid fa-arrow-right text-[20px]"></i>
         </a>

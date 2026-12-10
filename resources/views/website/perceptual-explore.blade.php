@@ -86,11 +86,8 @@
       <!-- ===== Hero ===== -->
       <section class="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-[48px] lg:gap-0" aria-labelledby="pe-title">
         <div class="flex flex-col items-center lg:items-start lg:w-[520px] lg:pt-[5px] gap-[24px] lg:gap-[55px]">
-          <!-- Mobile header: back + title -->
-          <div class="flex items-center justify-start gap-[49px] w-full max-w-[361px] lg:max-w-none">
-            <a href="/#assessments" class="md:hidden size-[32px] p-[8px] rounded-full bg-[#e9edf2] flex items-center justify-center text-brand-primary shrink-0" aria-label="الرجوع للرئيسية">
-              <i class="fa-solid fa-arrow-right text-[14px]" aria-hidden="true"></i>
-            </a>
+          <!-- Title -->
+          <div class="flex items-center justify-center lg:justify-start w-full max-w-[361px] lg:max-w-none">
             <h1 id="pe-title" class="font-bold text-[21px] lg:text-[36px] leading-normal text-[#1d436e]">{{ cms('perceptual_explore.hero.title', 'ما هي أنماط الإدراك؟') }}</h1>
           </div>
           <div class="flex flex-col items-center lg:items-start gap-[33px] lg:gap-[74px] w-full max-w-[361px] lg:max-w-none lg:-mt-[4px]">

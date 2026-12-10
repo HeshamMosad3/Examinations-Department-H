@@ -18,7 +18,7 @@
     [
       'key' => 'growth', 'expandable' => true, 'bg' => '#fffdf3', 'edge' => '#f59e0b', 'ring' => '#edd0c1', 'ring_m' => '#f3dbc9',
       'badge' => cms('perceptual_result.sections.development_badge', 'فرص نمو'), 'badge_bg' => '#fef5d0', 'badge_border' => 'rgba(234,220,163,0.8)', 'color' => '#92400e',
-      'title' => cms('perceptual_result.sections.development_title', 'جوانب يمكنك تطويرها'), 'icon_bg' => '#faf0c7', 'icon_border' => 'rgba(234,220,163,0.6)',
+      'title' => cms('perceptual_result.sections.development_title', 'جوانب يمكن تطويرها'), 'icon_bg' => '#faf0c7', 'icon_border' => 'rgba(234,220,163,0.6)',
       'icon' => 'bulb.svg', 'btn_bg' => '#fffffe', 'btn_border' => 'rgba(234,220,163,0.8)', 'chevron' => 'chevron-amber.svg', 'text' => $report['development_text'],
     ],
     [
@@ -35,7 +35,7 @@
   ];
 
   $infoItems = [
-    ['icon' => 'user-check.svg', 'label' => cms('perceptual_result.info.beneficiary', 'المستفيد'), 'mlabel' => cms('perceptual_result.info.beneficiary_mobile', 'المستخدم'), 'value' => $beneficiary, 'w' => 'lg:w-[119px]', 'mw' => 'flex-1 min-w-[113px]', 'wrap' => true],
+    ['icon' => 'user-check.svg', 'label' => cms('perceptual_result.info.beneficiary', 'المستفيد'), 'mlabel' => cms('perceptual_result.info.beneficiary_mobile', 'المستخدم'), 'value' => $beneficiary, 'w' => 'lg:w-[119px]', 'mw' => 'flex-1 min-w-[113px] lg:flex-none', 'wrap' => true],
     ['icon' => 'date.svg', 'label' => cms('perceptual_result.info.date', 'تاريخ التنفيذ'), 'mlabel' => cms('perceptual_result.info.date', 'تاريخ التنفيذ'), 'value' => now()->format('d M Y'), 'w' => 'lg:w-[130px]', 'mw' => 'w-[99px]'],
     ['icon' => 'report.svg', 'label' => cms('perceptual_result.info.report_code', 'رقم التقرير المعتمد'), 'mlabel' => cms('perceptual_result.info.report_code', 'رقم التقرير المعتمد'), 'value' => $reportCode, 'w' => 'lg:w-[241px]', 'mw' => 'w-[122px]'],
   ];
@@ -68,7 +68,7 @@
     @include('website.partials.pdf-head')
   @endif
 </head>
-<!-- Figma: Desktop #3509:8526 (+ عرض المزيد #3509:8442 / #3509:8403 / #3509:8481) / Mobile #3509:6488 -->
+<!-- Figma: Desktop 4248:14747 / Mobile 4248:14590 (عرض المزيد: 3509:8442 / 3509:8403 / 3509:8481) -->
 <body class="pt-0 bg-white lg:bg-[#f6f6f6] text-[#262626] min-h-screen font-messiri antialiased {{ $pdf ? 'pdf-mode' : '' }}">
 @if ($pdf)
   @include('website.partials.pdf-bar', ['back' => request()->fullUrlWithoutQuery(['pdf', 'print']), 'backLabel' => 'رجوع للنتيجة'])
@@ -106,118 +106,41 @@
         @endforeach
       </section>
 
-      <!-- Chart + highlights + insight (Figma Desktop #3644:7944 / Mobile #3644:7795) -->
+      @include('website.partials.perceptual-overview')
+
+      <!-- درجاتك في الاختبار (Figma 4248:14859 / 4248:14706): درجات المستخدم الفعلية من قاعدة البيانات -->
       @php
-        $pctOf = fn ($code) => ($row = $styles->firstWhere('key', $code)) && $row['max'] ? (int) round($row['score'] / $row['max'] * 100) : 0;
-        $percents = ['vis' => $pctOf('visual'), 'aud' => $pctOf('auditory'), 'kin' => $pctOf('kinesthetic')];
-        // ألوان كارت «النمط الأكثر حضورًا» حسب النمط الأعلى في نتيجة المستخدم
-        $palettes = [
-          'visual' => ['short' => 'vis', 'name' => cms('perceptual_result.highlights.visual_name', 'النمط البصري'), 'icon' => $res . '/eye.svg', 'border' => '#3664e1', 'label' => '#224fcb', 'pct' => '#1e5af9', 'icon_bg' => '#ddebfe', 'from' => '#fcfdfe', 'via' => '#f1f6fe', 'to' => '#ecf1ff'],
-          'auditory' => ['short' => 'aud', 'name' => cms('perceptual_result.highlights.auditory_name', 'النمط السمعي'), 'icon' => $res . '/headphones.svg', 'border' => '#7c3aed', 'label' => '#6d2fd1', 'pct' => '#7c3aed', 'icon_bg' => '#f0e6ff', 'from' => '#fdfcff', 'via' => '#f7f3ff', 'to' => '#f1eaff'],
-          'kinesthetic' => ['short' => 'kin', 'name' => cms('perceptual_result.highlights.kinesthetic_name', 'النمط الحسي'), 'icon' => $res . '/heart.svg', 'border' => '#ec4899', 'label' => '#c2347e', 'pct' => '#db2777', 'icon_bg' => '#fdf2f8', 'from' => '#fffcfe', 'via' => '#fff5fa', 'to' => '#fdecf4'],
+        $names = [
+          'visual' => cms('perceptual_result.orbit.visual_label', 'بصري'),
+          'auditory' => cms('perceptual_result.orbit.auditory_label', 'سمعي'),
+          'kinesthetic' => cms('perceptual_result.orbit.kinesthetic_label', 'حسي'),
         ];
-        $pal = $palettes[$top['key'] ?? 'visual'] ?? $palettes['visual'];
-        // ماذا تعني هذه النتيجة؟ = «ملخص نتيجتك» المخزن للمستوى في قاعدة البيانات
-        $insightText = trim((string) ($report['summary_text'] ?: $report['summary']));
+        $balanced = count($report['active_styles']) > 2;
+        $topScore = $styles->max('score');
       @endphp
-      <div class="w-full flex flex-col lg:flex-row lg:items-start gap-6 lg:gap-[27px]">
-
-        <!-- توزيع الأنماط الإدراكية الثلاثة -->
-        <section class="relative bg-white overflow-clip border border-[#d6e6f8] lg:border-0 rounded-[20px] lg:rounded-[30px] shadow-[0px_0.8px_0px_rgba(91,89,89,0.25)] lg:shadow-[0px_5px_11.8px_rgba(0,0,0,0.03)] w-full max-w-[361px] lg:max-w-none lg:w-[630px] h-[455px] lg:h-[699px] shrink-0 self-center lg:self-auto" aria-labelledby="pr-chart">
-          <div class="absolute left-1/2 -translate-x-1/2 top-[19px] lg:top-[24px] w-[320px] lg:w-[582px] max-w-[calc(100%-24px)] h-[33px] lg:h-[48px] flex items-center justify-between border-b border-[#f1f5f9] pb-[13px]">
-            <h2 id="pr-chart" class="flex items-center gap-[6px] lg:gap-[8px] font-semibold lg:font-bold text-[14px] lg:text-[21px] leading-[1.5] lg:leading-[normal] text-[#262626]">
-              <img src="{{ $res }}/file-chart.svg" alt="" class="size-[16px] lg:size-[24px]" />
-              <span class="lg:hidden">{{ cms('perceptual_result.chart.title_mobile', 'توزيع أنماطك الإدراكية الثلاثة') }}</span>
-              <span class="hidden lg:inline">{{ cms('perceptual_result.chart.title', 'توزيع الأنماط الإدراكية الثلاثة') }}</span>
-            </h2>
-            <span class="rounded-full bg-[#f1f5f9] px-[12px] py-[4px] font-medium text-[12px] lg:text-[14px] leading-[1.5] lg:leading-[normal] text-[#565656] whitespace-nowrap">{{ cms('perceptual_result.chart.badge', '3 أنماط إدراك') }}</span>
-          </div>
-
-          <div class="absolute top-[82px] left-[8px] right-[4.3px] lg:top-[101px] lg:left-[29px] lg:right-[29px]">
-            @include('website.partials.perceptual-orbit', ['theme' => $report['theme'], 'percents' => $percents])
-          </div>
-
-          <p class="absolute left-0 right-0 text-center font-normal text-[11px] lg:text-[20px] leading-[normal] text-[#565656] top-[425.5px] -translate-y-1/2 lg:top-auto lg:translate-y-0 lg:bottom-[30px]">{{ cms('perceptual_result.chart.note', 'تكامل أنماطك يرسم بصمتك الخاصة في الفهم والتعلّم.') }}</p>
-        </section>
-
-        <div class="flex flex-col gap-6 lg:gap-[57px] w-full max-w-[361px] lg:max-w-none lg:w-[581px] lg:shrink-0 lg:min-h-[699px] self-center lg:self-auto">
-
-          <!-- أبرز أنماط إدراكك -->
-          <section class="bg-white border border-[#e2e8f0] rounded-[16px] shadow-[0px_2px_8px_-2px_rgba(15,23,42,0.04)] lg:shadow-none p-[17px] lg:p-[30px] min-h-[198px] lg:min-h-[336px] flex flex-col gap-[30px] lg:gap-[39px]" aria-labelledby="pr-highlight">
-            <div class="flex items-center gap-[5px] lg:gap-[16px]">
-              <span class="flex size-[28px] lg:size-[32px] shrink-0 items-center justify-center rounded-[8px] lg:rounded-[7.429px] bg-[#eff6ff]"><img src="{{ $res }}/brain-outline.svg" alt="" class="size-[18px] lg:size-[24px]" /></span>
-              <h2 id="pr-highlight" class="font-semibold lg:font-bold text-[17px] lg:text-[21px] leading-[1.5] lg:leading-[normal] text-[#262626]">{{ cms('perceptual_result.highlights.title', 'أبرز أنماط إدراكك') }}</h2>
-            </div>
-
-            @php
-              // الأنماط اللي بتظهر في الكارت: النمط الغالب لوحده، أو النمطين في المستويات المزدوجة، أو الثلاثة في المتوازن (مرتّبين بنسبتهم)
-              $shown = $styles->filter(fn ($row) => in_array($row['key'], $report['active_styles'], true))->values();
-              if ($shown->isEmpty()) { $shown = $styles->take(1)->values(); }
-              $count = $shown->count();
-              $isBalanced = $count > 2;
-              $rankLabels = [
-                cms('perceptual_result.highlights.top_label', 'النمط الأكثر حضوراً لديك'),
-                cms('perceptual_result.highlights.second_label', 'النمط الثاني حضوراً لديك'),
-                cms('perceptual_result.highlights.third_label', 'النمط الثالث حضوراً لديك'),
-              ];
-              $balancedLabel = cms('perceptual_result.highlights.balanced_label', 'حضور متوازن');
-            @endphp
-
-            {{-- الموبايل (وكل الأحجام لو نمط واحد): كارت لكل نمط تحت بعض بنفس تصميم فيجما --}}
-            <div class="flex flex-col gap-3 lg:gap-4 {{ $count > 1 ? 'lg:hidden' : '' }}">
-              @foreach ($shown as $i => $row)
-                @php $pl = $palettes[$row['key']] ?? $palettes['visual']; $label = $isBalanced ? $balancedLabel : ($rankLabels[$i] ?? $rankLabels[0]); @endphp
-                <div class="rounded-[12px] border border-r-[5px] lg:border-r-[8px] h-[101px] lg:h-[172px] px-[12px] py-[14px] lg:px-[14px] lg:py-[11px] flex flex-col justify-center" style="border-color:{{ $pl['border'] }};background-image:linear-gradient(to right, {{ $pl['from'] }}, {{ $pl['via'] }} 37.572%, {{ $pl['to'] }})">
-                  <div class="flex flex-col gap-[5px] lg:gap-[21px] w-full">
-                    <div class="flex items-start justify-between w-full">
-                      <div class="flex flex-col items-start gap-[11px] lg:gap-[35px]">
-                        <span class="font-semibold text-[12px] lg:text-[21px] leading-[1.5] whitespace-nowrap" style="color:{{ $pl['label'] }}">{{ $label }}</span>
-                        <span class="font-bold lg:font-semibold text-[14px] lg:text-[25px] leading-[normal] lg:leading-[1.5] text-[#262626] whitespace-nowrap lg:h-[26px] lg:flex lg:items-center">{{ $pl['name'] }}</span>
-                      </div>
-                      <span class="flex h-[30px] w-[32px] lg:size-[36px] shrink-0 items-center justify-center rounded-[12px] lg:rounded-[7.429px]" style="background:{{ $pl['icon_bg'] }}"><img src="{{ $pl['icon'] }}" alt="" class="size-[20px] lg:size-[24px]" /></span>
-                    </div>
-                    <span class="flex items-center justify-start h-[24px] font-bold lg:font-semibold text-[21px] lg:text-[30px] leading-[normal] lg:leading-[1.5]" dir="ltr" style="color:{{ $pl['pct'] }}">{{ $percents[$pl['short']] }}%</span>
-                  </div>
-                </div>
-              @endforeach
-            </div>
-
-            {{-- الديسكتوب لو أكتر من نمط: الكروت جنب بعض بنفس الارتفاع (172) فالكارت الخارجي ما يطولش --}}
-            @if ($count > 1)
-              <div class="hidden lg:flex gap-[16px]">
-                @foreach ($shown as $i => $row)
-                  @php $pl = $palettes[$row['key']] ?? $palettes['visual']; $label = $isBalanced ? $balancedLabel : ($rankLabels[$i] ?? $rankLabels[0]); @endphp
-                  <div class="min-w-0 flex-1 rounded-[12px] border border-r-[8px] h-[172px] {{ $isBalanced ? 'px-[10px] py-[12px]' : 'px-[14px] py-[12px]' }} flex flex-col justify-between" style="border-color:{{ $pl['border'] }};background-image:linear-gradient(to right, {{ $pl['from'] }}, {{ $pl['via'] }} 37.572%, {{ $pl['to'] }})">
-                    <div class="flex flex-col gap-[10px] items-start">
-                      <span class="flex size-[36px] shrink-0 items-center justify-center rounded-[7.429px]" style="background:{{ $pl['icon_bg'] }}"><img src="{{ $pl['icon'] }}" alt="" class="size-[24px]" /></span>
-                      <div class="flex flex-col items-start gap-[2px]">
-                        <span class="font-semibold leading-[1.5] whitespace-nowrap {{ $isBalanced ? 'text-[13px]' : 'text-[16px]' }}" style="color:{{ $pl['label'] }}">{{ $label }}</span>
-                        <span class="font-semibold leading-[1.5] text-[#262626] whitespace-nowrap {{ $isBalanced ? 'text-[19px]' : 'text-[22px]' }}">{{ $pl['name'] }}</span>
-                      </div>
-                    </div>
-                    <span class="flex items-center justify-start h-[32px] font-semibold text-[28px] leading-[1.5]" dir="ltr" style="color:{{ $pl['pct'] }}">{{ $percents[$pl['short']] }}%</span>
-                  </div>
-                @endforeach
-              </div>
-            @endif
-          </section>
-
-          <!-- ماذا تعني هذه النتيجة؟ -->
-          <section class="rounded-[16px] lg:rounded-[20px] border border-[#a3c0e2] px-[15px] py-[19px] lg:px-[18px] lg:pt-[40px] lg:pb-[30px] lg:min-h-[306px] lg:flex-1 flex items-start gap-[8px] lg:gap-[12px]" style="background-image:linear-gradient(79deg, #fff 1%, #d2dfef 99%)" aria-labelledby="pr-insight">
-            <span class="flex size-[41px] lg:size-[56px] shrink-0 items-center justify-center rounded-[12px] bg-[#204a7a]"><img src="{{ $res }}/lightbulb-on.svg" alt="" class="size-[22px] lg:size-[32px]" /></span>
-            <div class="flex min-w-0 flex-1 flex-col gap-[10px] lg:gap-[40px]">
-              <div class="flex items-center justify-between w-full">
-                <h2 id="pr-insight" class="font-bold text-[14px] lg:text-[25px] leading-[normal] text-[#172554] whitespace-nowrap">{{ cms('perceptual_result.insight.title', 'ماذا تعني هذه النتيجة؟') }}</h2>
-                <span class="flex items-center gap-[4px] rounded-full bg-white lg:bg-[#e9edf2] px-[12px] py-[4px] font-medium lg:font-semibold text-[10px] lg:text-[14px] leading-[16px] text-[#204a7a] h-[22px] lg:h-[33px] shrink-0">
-                  <span>{{ cms('perceptual_result.insight.badge', 'تحليل ذكي') }}</span>
-                  <img src="{{ $res }}/sparkle-ai.svg" alt="" class="size-[11px] lg:size-[13px]" />
-                </span>
-              </div>
-              <p class="w-full font-medium text-[11px] lg:text-[20px] leading-[17.88px] lg:leading-[1.5] text-[#565656] text-right">{{ $insightText }}</p>
-            </div>
-          </section>
-        </div>
-      </div>
+      <section class="w-full max-w-[361px] xl:max-w-none -mt-6 xl:mt-0 bg-white border-[1.5px] border-[#bac7d6] rounded-[16px] p-[16px] xl:p-[24px] flex flex-col gap-[16px] xl:gap-[20px]" aria-labelledby="pr-scores">
+        <h2 id="pr-scores" class="font-bold text-[17px] xl:text-[24px] leading-[26px] xl:leading-[36px] text-[#204a7a]">{{ cms('perceptual_result.scores.title', 'درجاتك في الاختبار') }}</h2>
+        <table class="w-full table-fixed border-separate border-spacing-y-[8px] xl:border-spacing-y-[10px] -my-[8px] xl:-my-[10px]">
+          <thead>
+            <tr class="h-[40px] xl:h-[55px] text-[12px] xl:text-[16px] text-[#262626] font-medium">
+              <th scope="col" class="bg-[#e9edf2] rounded-r-[8px] text-right font-medium px-[12px] xl:px-[20px]">{{ cms('perceptual_result.scores.style', 'النمط الإدراكي') }}</th>
+              <th scope="col" class="bg-[#e9edf2] w-[76px] xl:w-[280px] text-center font-medium">{{ cms('perceptual_result.scores.mine', 'درجتك') }}</th>
+              <th scope="col" class="bg-[#e9edf2] rounded-l-[8px] w-[82px] xl:w-[300px] text-center font-medium pl-[12px] xl:pl-[20px]">{{ cms('perceptual_result.scores.total', 'الدرجة الكلية') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach ($styles as $row)
+              @php $isTop = ! $balanced && $row['score'] === $topScore; $cell = $isTop ? 'bg-[#204a7a] text-white' : 'bg-[#e9edf2]'; @endphp
+              <tr class="h-[60px] xl:h-[70px]">
+                <th scope="row" class="{{ $cell }} rounded-r-[10px] text-right px-[12px] xl:px-[20px] text-[14px] xl:text-[20px] {{ $isTop ? 'font-bold' : 'font-medium text-[#262626]' }}">{{ $names[$row['key']] ?? $row['name'] }}@if ($isTop) · {{ cms('perceptual_result.scores.highest', 'الأعلى') }}@endif</th>
+                <td class="{{ $cell }} text-center font-bold text-[24px] xl:text-[28px] leading-[32px] {{ $isTop ? '' : 'text-[#204a7a]' }}">{{ $row['score'] }}</td>
+                <td class="{{ $cell }} rounded-l-[10px] text-center text-[14px] xl:text-[20px] pl-[12px] xl:pl-[20px] {{ $isTop ? '' : 'text-[#18385c]' }}">{{ $row['max'] }}</td>
+              </tr>
+            @endforeach
+          </tbody>
+        </table>
+        <p class="bg-[#e9edf2] rounded-[8px] p-[10px] xl:px-[16px] xl:py-[12px] text-[12px] xl:text-[16px] leading-[20px] xl:leading-[24px] text-[#262626]">{{ str_replace(':max', (string) $styles->max('max'), cms('perceptual_result.scores.note', 'تعرض الدرجات نتائجك الفعلية في كل نمط من أصل :max.')) }}</p>
+      </section>
 
       <!-- Four cards (Figma #3509:8645 / #3509:6619) -->
       <div class="w-full max-w-[361px] lg:max-w-none flex flex-col lg:grid lg:grid-cols-2 gap-6 lg:gap-x-[46px] lg:gap-y-16 items-start lg:items-stretch -mt-6 lg:mt-0">

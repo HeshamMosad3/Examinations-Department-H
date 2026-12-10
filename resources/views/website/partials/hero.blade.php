@@ -1,32 +1,9 @@
-<!-- Ambient Glow effect in Hero section -->
-    <div class="absolute top-[40px] sm:top-[64px] left-1/2 -translate-x-1/2 w-[90%] max-w-[720px] h-[320px] sm:h-[371px] rounded-full bg-gradient-to-b from-[#D6DFEA]/50 to-[#D6DFEA]/20 blur-[60px] sm:blur-[72px] pointer-events-none -z-10"></div>
+<!-- ==================== SECTION: اختبار عجلة الحياة (Figma 4248:13365 / 4248:15416) ==================== -->
+    <section id="hero-section" aria-labelledby="hero-title" class="home-test relative flex flex-col items-center">
 
-    <!-- ==================== 2. HERO SECTION: اختبار عجلة الحياة (#937:4162) ==================== -->
-    <section id="hero-section" aria-labelledby="hero-title" class="max-sm:min-h-[calc(100svh_-_74px)] max-sm:justify-between pt-8 sm:pt-12 md:pt-16 pb-[25px] md:pb-[64px] px-0 sm:px-6 md:px-12 relative flex flex-col items-center">
-
-      <!-- Main Section Header (Figma Mobile: 312x32 Title, 240x44 Subtitle, Gap 10-12px) -->
-      <div class="text-center w-full max-w-[340px] sm:max-w-none mx-auto mb-0 relative flex flex-col items-center gap-2 px-4 sm:px-0">
-        
-        <!-- Heading: (Figma: 318px x 88px Hug Container, 312px Hug Title) with Sparkle Star on the left -->
-        <div class="relative inline-flex items-center justify-center">
-          <h1 id="hero-title" class="text-[17.5px] min-[360px]:text-[18px] min-[390px]:text-[19px] sm:text-[27px] md:text-[34px] font-bold text-[#1D436E] leading-tight font-messiri text-center whitespace-nowrap">
-            {{ cms('home.hero.title', 'اكتشف نفسك ... وابدأ رحلة تطورك') }}
-          </h1>
-          <img src="/assets/website/images/icons/sparkle.svg" alt="" aria-hidden="true" class="absolute -top-1 -left-4 sm:-left-7 w-[17px] h-[17px] sm:w-[22px] sm:h-[22px] shrink-0 pointer-events-none" />
-        </div>
-
-        <!-- Subtitle: (Figma: 240px x 44px Hug, El Messiri Medium 14px, Line height 100%) with 4-point Star on the right -->
-        <div class="w-full max-w-[285px] sm:max-w-none mx-auto flex items-center justify-center">
-          <p class="text-[13px] min-[390px]:text-[13.5px] sm:text-[15px] md:text-[20px] font-medium text-[#262626] leading-[19px] min-[390px]:leading-[20px] sm:leading-normal font-messiri text-center sm:whitespace-nowrap">
-            <svg class="w-[14px] h-[14px] sm:w-[16px] sm:h-[16px] text-[#204A7A] inline-block align-middle ml-1.5 sm:ml-2 pointer-events-none mb-[2px] sm:mb-[4px]" style="transform: rotate(12.47deg);" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 0C12 6.627 6.627 12 0 12C6.627 12 12 17.373 12 24C12 17.373 17.373 12 24 12C17.373 12 12 6.627 12 0Z"/>
-            </svg>
-            <span class="align-middle">{{ cms('home.hero.subtitle_1', 'قياسات ذكية لفهم ذاتك، شخصيتك،') }}</span>
-            <br class="sm:hidden"/>
-            <span class="align-middle">{{ cms('home.hero.subtitle_2', 'وتوازنك في الحياة.') }}</span>
-          </p>
-        </div>
-
+      <div class="home-test__head">
+        <h2 id="hero-title" class="home-test__badge">{{ cms('home.hero.wheel_title', 'اختبار عجلة الحياة') }}</h2>
+        <p class="home-test__sub">{{ cms('home.hero.wheel_subtitle', 'قيّم مدى توازنك بين جوانب حياتك المختلفة.') }}</p>
       </div>
 
       <!-- ==================== THE WHEEL OF LIFE (عجلة الحياة) ==================== -->
@@ -41,16 +18,6 @@
         </div>
 
         @include('website.partials.life-wheel-admin-controls')
-      </div>
-
-      <!-- Heading CTA (#875:7304 Desktop / #942:4138 Mobile) -->
-      <div class="hero-wheel-head text-center mb-[12px] md:mb-[40px] px-3 sm:px-4 flex flex-col items-center gap-[10px] md:gap-[20px] w-full max-w-[800px] mx-auto">
-        <p class="hero-wheel-intro text-[14px] max-[339px]:text-[12.5px] md:text-[24px] font-medium text-black font-messiri leading-normal text-center w-full mx-auto whitespace-nowrap">
-          {{ cms('home.hero.wheel_intro', 'اكتشف مستوى التوازن فى جوانب حياتك باستخدام') }}
-        </p>
-        <h2 class="text-[16.5px] min-[390px]:text-[17.5px] md:text-[34px] font-bold md:font-semibold text-[#1D436E] font-messiri leading-[23px] sm:leading-[22px] md:leading-[1.5] text-center whitespace-nowrap">
-          {{ cms('home.hero.wheel_title', 'اختبار عجلة الحياة') }}
-        </h2>
       </div>
 
       <!-- CTA Offer Card (#951:4239 Desktop / #951:4463 Mobile) -->

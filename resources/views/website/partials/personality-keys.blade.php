@@ -1,8 +1,13 @@
 <!-- ==================== 4. SECTION: الشخصية السبعة (#943:4127) ==================== -->
-    <section id="personality-keys" aria-labelledby="personality-keys-title" class="pt-[25px] md:pt-[64px] pb-[25px] md:pb-[64px] px-0 sm:px-6 md:px-12 relative flex flex-col items-center w-full overflow-hidden">
+    <section id="personality-keys" aria-labelledby="personality-keys-title" class="home-test relative flex flex-col items-center w-full">
+
+      <div class="home-test__head">
+        <h2 id="personality-keys-title" class="home-test__badge">{{ cms('home.keys.heading', 'اختبار أنماط الشخصية السبعة') }}</h2>
+        <p class="home-test__sub">{{ cms('home.keys.lead', 'اكتشف نمط الشخصية الأقرب إليك') }}</p>
+      </div>
 
       <!-- Seven Personality Keys radial diagram matching reference design (Figma Mobile Frame #934:4992: 392x340) -->
-      <div class="relative w-full max-w-[393px] sm:max-w-[666px] mx-auto mb-[16px] md:mb-[40px] aspect-[393/340] sm:aspect-[950/804] origin-center">
+      <div class="home-keys relative w-full max-w-[393px] sm:max-w-[950px] mx-auto aspect-[393/340] sm:aspect-[950/804]">
 
         <!-- Mobile SVG Connector Lines, Concentric Rings, and Colored Pin Nodes (Figma Mobile Frame #934:4992: 392 x 340) -->
         <svg class="absolute inset-0 w-full h-full pointer-events-none z-0 sm:hidden" viewBox="0 0 392 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -121,19 +126,6 @@
             @endif
           </div>
         @endforeach
-      </div>
-
-      <!-- Heading (#898:3897) -->
-      <div class="text-center mb-[12px] md:mb-[56px] px-3 sm:px-4 flex flex-col items-center gap-[10px] md:gap-[20px] w-full max-w-[361px] sm:max-w-none mx-auto">
-        <p class="hero-wheel-intro text-[14px] max-[339px]:text-[12.5px] md:text-[24px] font-medium text-brand-dark font-messiri leading-normal text-center w-full whitespace-nowrap">
-          {{ cms('home.keys.intro', 'اكتشف سمات شخصيتك وطريقة تعاملك باستخدام') }}
-        </p>
-        <h2 id="personality-keys-title" class="text-[18px] sm:text-[27px] md:text-[34px] font-bold text-brand-primary font-messiri leading-[27px] sm:leading-tight text-center">
-          {{ cms('home.keys.title', 'اختبار مفاتيح الشخصية السبعة') }}
-        </h2>
-        <p class="text-[12px] sm:text-[16px] md:text-[21px] leading-tight font-medium text-[#1D436E] font-messiri text-center">
-          {{ cms('home.keys.subtitle', '(Seven Personality Keys · 7PK)') }}
-        </p>
       </div>
 
       <!-- CTA Offer Card (#951:4239 Desktop / #951:4463 Mobile) -->

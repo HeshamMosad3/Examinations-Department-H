@@ -71,11 +71,8 @@
     <!-- Hidden Accessible Primary Heading for SEO and Screen Readers -->
     <h1 class="sr-only">{{ cms('wheel_test.header.sr_title', 'اختبار عجلة الحياة - دار الرؤى للتدريب') }}</h1>
 
-    <!-- Mobile header: back button + title -->
+    <!-- Mobile header: title -->
     <div id="lw-mobile-header" class="md:hidden relative h-[32px] flex items-center justify-center mb-5 font-messiri">
-      <a href="/#home" class="absolute right-0 top-0 size-[32px] p-[8px] rounded-full bg-[#e9edf2] flex items-center justify-center text-brand-primary hover:bg-[#d8e0ea] transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary" aria-label="الرجوع للرئيسية">
-        <i class="fa-solid fa-arrow-right text-[14px]" aria-hidden="true"></i>
-      </a>
       <h1 class="text-[19px] font-bold text-[#204a7a] leading-[28px] tracking-[-0.5px] text-center">{{ cms('wheel_test.header.title', 'اختبار عجلة الحياة') }}</h1>
     </div>
 

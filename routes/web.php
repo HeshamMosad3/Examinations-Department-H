@@ -37,6 +37,8 @@ Route::get('/result.html', [LandingController::class, 'lifeWheelResult'])->name(
 
 Route::get('/perceptual-explore.html', [LandingController::class, 'perceptualExplore'])->name('perceptual.explore');
 Route::get('/perceptual-test.html', [LandingController::class, 'perceptualTest'])->name('perceptual.test');
+Route::get('/perceptual-summary.html', [LandingController::class, 'perceptualSummary'])->middleware('auth')->name('perceptual.summary');
+// التقرير المفصّل: بعد اكتمال الملف الشخصي (من زرار «عرض تفاصيل التقرير»)
 Route::get('/perceptual-result.html', [LandingController::class, 'perceptualResult'])->middleware(['auth', 'profile.complete'])->name('perceptual.result');
 
 // مقياس مفاتيح الشخصية السبعة: الصفحة نفسها للمسجلين بس (الزائر بيروح لتسجيل الدخول ويرجع لها)، والنتيجة بتتحفظ للمستخدم

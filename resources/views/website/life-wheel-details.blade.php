@@ -38,11 +38,8 @@
   <main id="main-content" data-save-url="{{ route('life-wheel.results.store') }}" data-user-id="{{ auth()->id() }}" class="w-full max-w-[1242px] mx-auto px-[15px] sm:px-6 xl:px-0 pt-4 sm:pt-8 xl:pt-[48px] pb-[39px] sm:pb-16 xl:pb-[128px] flex-1">
     <h1 class="sr-only">{{ cms('wheel_details.page.sr_title', 'تفاصيل جوانب عجلة الحياة') }}</h1>
 
-    <!-- Mobile header: back button + title -->
+    <!-- Mobile header: title -->
     <div class="md:hidden relative h-[32px] flex items-center justify-center mb-[48px] font-messiri">
-      <a href="{{ route('life-wheel.result') }}" class="absolute right-0 top-0 size-[32px] p-[8px] rounded-full bg-[#e9edf2] flex items-center justify-center text-brand-primary hover:bg-[#d8e0ea] transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary" aria-label="العودة لنتيجة التقييم">
-        <i class="fa-solid fa-arrow-right text-[14px]" aria-hidden="true"></i>
-      </a>
       <h1 class="text-[21px] font-bold text-[#204a7a] leading-[28px] tracking-[-0.5px] text-center">{{ cms('wheel_details.page.title', 'تفاصيل الجوانب') }}</h1>
     </div>
 

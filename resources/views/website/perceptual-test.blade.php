@@ -38,11 +38,8 @@
   <!-- Figma: Desktop #3083:14974 / Mobile #3080:12206 -->
   <main id="main-content" class="w-full max-w-[1240px] mx-auto px-[15.5px] sm:px-6 lg:px-0 pt-4 md:pt-[48px] pb-[64px] md:pb-[128px] font-messiri">
 
-    <!-- Mobile header: back button + title (#3080:12217) -->
-    <div id="pt-head" class="md:hidden flex items-center justify-start gap-[61px] mb-[24px]">
-      <a href="/#assessments" class="size-[32px] p-[8px] rounded-full bg-[#e9edf2] flex items-center justify-center text-brand-primary shrink-0 hover:bg-[#d8e0ea] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary" aria-label="الرجوع للرئيسية">
-        <i class="fa-solid fa-arrow-right text-[14px]" aria-hidden="true"></i>
-      </a>
+    <!-- Mobile header: title (#3080:12217) -->
+    <div id="pt-head" class="md:hidden flex items-center justify-center h-[32px] mb-[24px]">
       <h1 class="text-[21px] font-bold text-[#204a7a] leading-[28px] tracking-[-0.5px]">{{ cms('perceptual_test.header.title', 'اختبار أنماط الإدراك') }}</h1>
     </div>
 
@@ -111,7 +108,7 @@
 
   <script>
     window.PERCEPTUAL_QUESTIONS = {!! json_encode($questions ?? [], JSON_UNESCAPED_UNICODE) !!};
-    window.PERCEPTUAL_RESULT_URL = @json(route('perceptual.result'));
+    window.PERCEPTUAL_RESULT_URL = @json(route('perceptual.summary'));
   </script>
 </body>
 </html>

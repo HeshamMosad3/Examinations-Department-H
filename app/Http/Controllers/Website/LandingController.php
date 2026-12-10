@@ -92,8 +92,27 @@ class LandingController extends Controller
         return view('website.perceptual-test', compact('questions'));
     }
 
-    /** التقرير: الإجابات جاية في الرابط (ترتيب الاختيار لكل سؤال) والدرجات بتتحسب من قاعدة البيانات */
+    /** نتيجة التقييم (أول شاشة بعد الاختبار): الرسمة والنمط الغالب، ومنها «عرض تفاصيل التقرير» */
+    public function perceptualSummary(Request $request, ScoringService $scoring, PerceptualReportBuilder $builder): View
+    {
+        return view('website.perceptual-summary', $this->scorePerceptual($request, $scoring, $builder) + [
+            'reportUrl' => route('perceptual.result', ['answers' => (string) $request->query('answers')]),
+        ]);
+    }
+
     public function perceptualResult(Request $request, ScoringService $scoring, PerceptualReportBuilder $builder): View
+    {
+        $scored = $this->scorePerceptual($request, $scoring, $builder);
+
+        return view('website.perceptual-result', $scored + [
+            'reportCode' => $this->perceptual()->assessment->report_code,
+            'beneficiary' => auth()->user()?->name ?? 'زائر',
+            'pdf' => $request->boolean('pdf'),
+        ]);
+    }
+
+    /** الإجابات جاية في الرابط، والدرجات والمستوى بيتحسبوا من قاعدة البيانات */
+    private function scorePerceptual(Request $request, ScoringService $scoring, PerceptualReportBuilder $builder): array
     {
         $data = $this->perceptual();
         $answers = explode(',', (string) $request->query('answers'));
@@ -113,13 +132,7 @@ class LandingController extends Controller
             ->map(fn ($d) => ['key' => $d['code'], 'name' => $d['name'], 'score' => $d['score'], 'max' => $d['max']])
             ->sortByDesc('score')->values();
 
-        return view('website.perceptual-result', [
-            'report' => $builder->build($result['level']),
-            'styles' => $styles,
-            'reportCode' => $data->assessment->report_code,
-            'beneficiary' => auth()->user()?->name ?? 'زائر',
-            'pdf' => $request->boolean('pdf'),
-        ]);
+        return ['report' => $builder->build($result['level']), 'styles' => $styles];
     }
 
     private function perceptual(): AssessmentData

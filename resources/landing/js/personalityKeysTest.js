@@ -46,7 +46,6 @@ if (app) {
   const sections = [...app.querySelectorAll('[data-pk-key]')];
   const steps = [...app.querySelectorAll('[data-pk-step]')];
   const bar = document.getElementById('pk-bar');
-  const back = document.getElementById('pk-back');
   const prevBtn = document.getElementById('pk-prev');
   const nextBtn = document.getElementById('pk-next');
   const nextLabel = document.getElementById('pk-next-label');
@@ -110,7 +109,6 @@ if (app) {
     });
     requestAnimationFrame(updateStepperLine);
 
-    back.classList.toggle('hidden', index !== 0);
     prevBtn.classList.toggle('hidden', index === 0);
 
     const last = index === total - 1;

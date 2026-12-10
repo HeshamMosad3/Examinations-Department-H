@@ -102,7 +102,7 @@
     }
   </style>
 </head>
-<body class="bg-[#F6F6F6] text-brand-dark min-h-screen font-cairo antialiased selection:bg-brand-primary selection:text-white relative page-wide-header home-page">
+<body class="bg-white text-brand-dark min-h-screen font-cairo antialiased selection:bg-brand-primary selection:text-white relative page-wide-header home-page">
   <!-- Skip to Main Content Link for Keyboard Accessibility -->
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-[999] focus:px-5 focus:py-3 focus:bg-brand-primary focus:text-white focus:rounded-xl focus:shadow-xl focus:outline-none">
     {{ cms('global.a11y.skip_link', 'تخطي إلى المحتوى الرئيسي') }}
@@ -120,13 +120,15 @@
     {{-- Home layout (Figma 4195:12995 mobile / 4195:14444 desktop): sections on the right, sticky
          "دورتنا المجانية" panel on the left. Phones/tablets: the panel sits beside hero → courses and the
          later sections are full width; desktop: the panel runs beside every section down to the partners. --}}
+    @include('website.partials.home-hero')
+
     <div class="home-layout">
       <div class="home-col" data-home-col>
-        <!-- 2. Hero Section & Life Wheel -->
-        @include('website.partials.hero')
-
-        <!-- 3. Perceptual Patterns Section -->
+        <!-- 2. Perceptual Patterns Section -->
         @include('website.partials.perceptual-patterns')
+
+        <!-- 3. Life Wheel Section -->
+        @include('website.partials.hero')
 
         <!-- 4. Seven Personality Keys Section -->
         @include('website.partials.personality-keys')

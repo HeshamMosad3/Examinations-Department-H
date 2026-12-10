@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1441" height="180" viewBox="0 0 1441 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Wave background">
+<path id="Pale blue wave surface" d="M0 15C153.22 6.42857 237.127 0 368.458 0C561.808 0 678.547 21.4286 846.359 21.4286C1068.89 21.4286 1258.59 10.7143 1441 4.28571V165C1309.67 173.571 1211.17 180 1057.95 180C857.304 180 729.62 158.571 550.863 158.571C350.218 158.571 200.646 171.429 0 175.714V15Z" fill="url(#paint0_linear_0_10)"/>
+<path id="Left flowing accent" d="M0 51.4286C102.147 62.1429 167.813 90 251.719 107.143C353.866 128.571 437.772 130.714 550.863 124.286C437.772 139.286 328.329 152.143 237.127 152.143C134.98 152.143 62.0177 145.714 0 137.143V51.4286Z" fill="url(#paint1_linear_0_10)"/>
+<path id="Right flowing accent" d="M908.377 51.4286C1021.47 38.5714 1098.08 30 1185.63 30C1287.78 30 1368.04 40.7143 1441 49.2857V128.571C1360.74 117.857 1298.72 96.4286 1225.76 79.2857C1127.26 55.7143 1039.71 45 908.377 51.4286Z" fill="url(#paint2_linear_0_10)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_10" x1="0" y1="90" x2="1441" y2="90" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DFECF9"/>
+<stop offset="0.42" stop-color="#EEF6FC"/>
+<stop offset="0.61" stop-color="#EDF5FC"/>
+<stop offset="1" stop-color="#DFECF9"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_10" x1="0" y1="101.786" x2="550.863" y2="101.786" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BDD8F1" stop-opacity="0.7"/>
+<stop offset="0.56" stop-color="#CEE3F6" stop-opacity="0.46"/>
+<stop offset="1" stop-color="#DEEDF9" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_10" x1="908.377" y1="79.2857" x2="1441" y2="79.2857" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DEEDF9" stop-opacity="0"/>
+<stop offset="0.48" stop-color="#CEE3F6" stop-opacity="0.48"/>
+<stop offset="1" stop-color="#BED9F1" stop-opacity="0.7"/>
+</linearGradient>
+</defs>
+</svg>

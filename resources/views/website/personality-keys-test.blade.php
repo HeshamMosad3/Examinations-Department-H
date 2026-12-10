@@ -43,15 +43,12 @@
          data-next-label="{{ cms('keys_test.buttons.next', 'المفتاح التالي') }}"
          data-error="{{ cms('keys_test.error', 'تعذّر حفظ إجاباتك، يرجى المحاولة مرة أخرى.') }}">
 
-      {{-- مسار التنقل (ديسكتوب) / زر الرجوع (موبايل، في أول مفتاح) --}}
+      {{-- مسار التنقل (ديسكتوب) --}}
       <nav class="hidden lg:flex items-center" aria-label="مسار التنقل">
         <a href="{{ route('home') }}" class="font-normal text-[21px] leading-[1.5] text-[#6f6f6f] hover:text-brand-primary transition-colors">{{ cms('keys_test.breadcrumb_home', 'الرئيسية') }}</a>
         <span class="flex size-[18px] items-center justify-center mx-1" aria-hidden="true"><img src="{{ $dir }}/chevron.svg" alt="" class="block w-[7px] h-[13px]" /></span>
         <span class="font-medium text-[21px] text-[#204a7a]" aria-current="page">{{ $title }}</span>
       </nav>
-      <a id="pk-back" href="{{ route('home') }}#assessments" class="lg:hidden flex size-[32px] items-center justify-center rounded-full bg-[#e9edf2] text-brand-primary" aria-label="الرجوع للرئيسية">
-        <i class="fa-solid fa-arrow-right text-[14px]" aria-hidden="true"></i>
-      </a>
 
       <div id="pk-top" class="flex flex-col gap-8 lg:gap-[64px] scroll-mt-[90px]">
         {{-- ===== الخطوات K1 ← K7 ===== --}}

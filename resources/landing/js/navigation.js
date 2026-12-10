@@ -10,8 +10,8 @@ export function initNavigation() {
       if (!drawer || !backdrop) return;
       backdrop.classList.remove('opacity-0', 'pointer-events-none');
       backdrop.classList.add('opacity-100', 'pointer-events-auto');
-      drawer.classList.remove('translate-x-full');
-      drawer.classList.add('translate-x-0');
+      drawer.classList.remove('-translate-y-full');
+      drawer.classList.add('translate-y-0');
       document.body.classList.add('overflow-hidden');
       drawerBtn?.setAttribute('aria-expanded', 'true');
     };
@@ -20,8 +20,8 @@ export function initNavigation() {
       if (!drawer || !backdrop) return;
       backdrop.classList.remove('opacity-100', 'pointer-events-auto');
       backdrop.classList.add('opacity-0', 'pointer-events-none');
-      drawer.classList.remove('translate-x-0');
-      drawer.classList.add('translate-x-full');
+      drawer.classList.remove('translate-y-0');
+      drawer.classList.add('-translate-y-full');
       document.body.classList.remove('overflow-hidden');
       drawerBtn?.setAttribute('aria-expanded', 'false');
     };
@@ -63,14 +63,7 @@ export function initNavigation() {
       });
 
       mobileItems.forEach(item => {
-        const nav = item.getAttribute('data-nav');
-        if (nav === targetNav) {
-          item.classList.remove('font-normal');
-          item.classList.add('text-white', 'font-bold');
-        } else {
-          item.classList.remove('font-bold');
-          item.classList.add('text-white', 'font-normal');
-        }
+        item.classList.toggle('is-active', item.getAttribute('data-nav') === targetNav);
       });
     }
 
@@ -94,7 +87,8 @@ export function initNavigation() {
         clearTimeout(clickTimeout);
         clickTimeout = setTimeout(() => { isClickScrolling = false; }, 800);
 
-        const headerOffset = window.innerWidth >= 1024 ? 90 : 70;
+        const header = document.getElementById('main-header');
+        const headerOffset = header ? header.offsetHeight + 10 : 80;
         const elementPosition = targetEl.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
