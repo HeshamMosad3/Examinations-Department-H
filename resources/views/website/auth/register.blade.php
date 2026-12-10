@@ -6,6 +6,7 @@
 @section('wrapper_class', 'lg:h-auto')
 @section('grid_class', 'lg:items-start')
 @section('aside_class', 'lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)]')
+@section('main_class', 'max-sm:!px-1') {{-- Figma phone: the form is 361 wide (16px sides) --}}
 
 @php
     // الحقول وترتيبها وقواعدها من لوحة الإدارة (App\Services\Website\Auth\RegisterForm)
@@ -122,10 +123,10 @@
             {{ cms('auth.register.submit', 'إنشاء حساب جديد') }}
         </button>
 
-        <!-- Login Link -->
-        <div class="text-center mt-4">
-            <span class="text-[#515151] font-normal text-[17px]">{{ cms('auth.register.have_account', 'هل لديك حساب؟') }} </span>
-            <a href="{{ route('login', request()->only('next')) }}" class="text-[#204A7A] hover:underline font-semibold text-[17px] border-b border-[#204A7A] pb-[1px]">
+        <!-- Login Link (phones: Figma 4248:16893 — 14px, 4px apart, no underline) -->
+        <div class="text-center mt-4 max-sm:mt-3 max-sm:flex max-sm:items-center max-sm:justify-center max-sm:gap-[4px] max-sm:min-h-[26px] max-sm:leading-[1.2]">
+            <span class="text-[#515151] font-normal text-[17px] max-sm:text-[14px]">{{ cms('auth.register.have_account', 'هل لديك حساب؟') }} </span>
+            <a href="{{ route('login', request()->only('next')) }}" class="text-[#204A7A] hover:underline font-semibold text-[17px] border-b border-[#204A7A] pb-[1px] max-sm:text-[14px] max-sm:border-b-0 max-sm:pb-0">
                 {{ cms('auth.register.login_link', 'تسجيل دخول') }}
             </a>
         </div>

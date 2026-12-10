@@ -158,7 +158,7 @@ $pmp = [
             ],
             'accreditation' => ['منصة معتمدة', 'رقم الاعتماد: ', '189311873'],
             // Figma 'Official Representatives' (3931:15148), left → right: first set, then the second set (the repeated NELC logo of the design is left out)
-            'logos' => ['ibta', 'manar', 'tvtc', 'nelc', 'hrdf', 'certiport', 'oxford'],
+            'logos' => ['ibta', 'manar', 'tvtc', 'nelc', 'hrdf', 'certiport', 'oxford', 'scheele', 'buzan'],
         ],
 
         // demo only: a phone typed exactly like this opens the "already registered" modal (replace with the backend check)

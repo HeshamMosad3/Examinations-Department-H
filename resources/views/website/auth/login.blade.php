@@ -2,6 +2,8 @@
 
 @section('title', cms('auth.login.page_title', 'تسجيل الدخول — دار الرؤى'))
 
+@section('main_class', 'max-sm:!px-1') {{-- Figma phone: the form is 361 wide (16px sides) --}}
+
 @section('content')
 <div class="w-full max-w-[580px]">
     <!-- Header: Logo, Title, Subtitle -->
@@ -122,11 +124,12 @@
             {{ cms('auth.login.submit', 'تسجيل الدخول') }}
         </button>
 
-        <!-- Register Link -->
-        <div class="text-center mt-3">
-            <span class="text-[#515151] font-normal text-[17px]">{{ cms('auth.login.no_account', 'إذا لم يكن لديك حساب،') }} </span>
-            <a href="{{ route('register', request()->only('next')) }}" class="text-[#204A7A] hover:underline font-semibold text-[17px] border-b border-[#204A7A] pb-[1px]">
-                <span class="sm:hidden">{{ cms('auth.login.register_link_mobile', 'أنشئ حساباً الآن') }}</span>
+        <!-- Register Link (phones: Figma 4248:16923 — 14px, 4px apart, no underline) -->
+        <div class="text-center mt-3 max-sm:flex max-sm:items-center max-sm:justify-center max-sm:gap-[4px] max-sm:min-h-[26px] max-sm:leading-[1.2]">
+            <span class="text-[#515151] font-normal text-[17px] max-sm:hidden">{{ cms('auth.login.no_account', 'إذا لم يكن لديك حساب،') }} </span>
+            <span class="text-[#515151] font-normal text-[14px] sm:hidden">{{ cms('auth.login.no_account_mobile', 'ليس لديك حساب؟') }}</span>
+            <a href="{{ route('register', request()->only('next')) }}" class="text-[#204A7A] hover:underline font-semibold text-[17px] border-b border-[#204A7A] pb-[1px] max-sm:text-[14px] max-sm:border-b-0 max-sm:pb-0">
+                <span class="sm:hidden">{{ cms('auth.login.register_link_mobile', 'إنشاء حساب جديد') }}</span>
                 <span class="hidden sm:inline">{{ cms('auth.login.register_link', 'أنشئ حساباً سريعاً الآن') }}</span>
             </a>
         </div>

@@ -122,7 +122,7 @@ class RegisterForm
             'phone' => [
                 'type' => 'digits',
                 'label' => cms('auth.field_phone.label', 'رقم الجوال'),
-                'placeholder' => cms('auth.field_phone.placeholder', '0500000000'),
+                'placeholder' => cms('auth.field_phone.placeholder', '5XXXXXXXX'),
                 'enabled' => cms_flag('auth.field_phone.enabled', '1'),
                 'required' => cms_flag('auth.field_phone.required', '1'),
                 'min' => cms_number('auth.field_phone.min', '9'),

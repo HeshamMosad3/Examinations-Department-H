@@ -28,7 +28,7 @@
 
   @include('website.partials.cms-script'){{ (clone app(\Illuminate\Foundation\Vite::class))->useHotFile(public_path('landing.hot'))->useBuildDirectory('assets/website/build')->withEntryPoints(['resources/landing/style.css', 'resources/landing/js/perceptualTest.js']) }}
 </head>
-<body class="bg-brand-bg text-brand-dark min-h-screen font-cairo antialiased selection:bg-brand-primary selection:text-white relative page-wide-header">
+<body class="bg-brand-bg text-brand-dark min-h-screen font-cairo antialiased selection:bg-brand-primary selection:text-white relative page-wide-header pt-page">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-[999] focus:px-5 focus:py-3 focus:bg-brand-primary focus:text-white focus:rounded-xl focus:shadow-xl focus:outline-none">
     {{ cms('global.a11y.skip_link', 'تخطي إلى المحتوى الرئيسي') }}
   </a>
@@ -39,7 +39,7 @@
   <main id="main-content" class="w-full max-w-[1240px] mx-auto px-[15.5px] sm:px-6 lg:px-0 pt-4 md:pt-[48px] pb-[64px] md:pb-[128px] font-messiri">
 
     <!-- Mobile header: back button + title (#3080:12217) -->
-    <div class="md:hidden flex items-center justify-start gap-[61px] mb-[24px]">
+    <div id="pt-head" class="md:hidden flex items-center justify-start gap-[61px] mb-[24px]">
       <a href="/#assessments" class="size-[32px] p-[8px] rounded-full bg-[#e9edf2] flex items-center justify-center text-brand-primary shrink-0 hover:bg-[#d8e0ea] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary" aria-label="الرجوع للرئيسية">
         <i class="fa-solid fa-arrow-right text-[14px]" aria-hidden="true"></i>
       </a>
@@ -71,7 +71,7 @@
     </div>
 
     <!-- Progress (#3083:15007 / #3080:12235) -->
-    <div class="flex items-center gap-3 md:gap-4 h-[16px] md:h-[20px] mb-[16px] md:mb-[48px]">
+    <div id="pt-progress-row" class="flex items-center gap-3 md:gap-4 h-[16px] md:h-[20px] mb-[16px] md:mb-[48px]">
       <span id="pt-progress-text" dir="ltr" class="shrink-0 font-cairo md:font-messiri font-bold md:font-semibold text-[12px] md:text-[17px] leading-[16px] md:leading-[1.5] text-[#2b5788] whitespace-nowrap" aria-live="polite"></span>
       <div class="flex-1 h-[8px] bg-[#e5e7eb] rounded-full overflow-hidden" role="progressbar" aria-label="تقدم الاختبار" aria-valuemin="0" id="pt-progress-bar">
         <div id="pt-progress-fill" class="h-full bg-[#2b5788] rounded-full transition-[width] duration-300 mr-0 ml-auto" style="width:0"></div>
@@ -80,12 +80,12 @@
 
     <!-- Quiz (#1429:4088 / #1509:49305) -->
     <div id="pt-quiz" class="flex flex-col gap-[48px] md:gap-[64px]">
-      <div class="bg-white rounded-[16px] shadow-[0px_0px_3.2px_0px_rgba(32,74,122,0.2)] md:shadow-none px-[12px] py-[30px] md:px-[60px] lg:px-[144px] md:py-[100px]">
-        <div class="flex flex-col items-center gap-[30px] md:gap-[67px] max-w-[952px] mx-auto">
+      <div id="pt-card" class="bg-white rounded-[16px] shadow-[0px_0px_3.2px_0px_rgba(32,74,122,0.2)] md:shadow-none px-[12px] py-[30px] md:px-[60px] lg:px-[144px] md:py-[100px]">
+        <div id="pt-card-in" class="flex flex-col items-center gap-[30px] md:gap-[67px] max-w-[952px] mx-auto">
 
           <!-- Question box: border with a gap on top for the icon -->
           <div class="relative w-full max-w-[307px] md:max-w-[913px] pt-[8px] md:pt-[16px]">
-            <div class="border border-[#bac7d6] rounded-[15px] min-h-[97px] md:min-h-[234px] flex items-center justify-center px-[8px] md:px-[40px] pt-[22px] pb-[14px] md:py-[40px]">
+            <div id="pt-qbox" class="border border-[#bac7d6] rounded-[15px] min-h-[97px] md:min-h-[234px] flex items-center justify-center px-[8px] md:px-[40px] pt-[22px] pb-[14px] md:py-[40px]">
               <p class="text-center max-w-[291px] md:max-w-[780px] leading-[1.5] md:leading-normal">
                 <span id="pt-question-number" class="font-bold md:font-medium text-[21px] md:text-[30px] text-[#204a7a] inline-block ms-1.5 md:ms-2.5"></span>
                 <span id="pt-question-text" class="font-medium text-[17px] md:text-[30px] text-[#262626]"></span>

@@ -38,6 +38,8 @@
             border-color: #E53935 !important;
             box-shadow: 0 0 0 4px rgba(229, 57, 53, 0.12) !important;
         }
+        /* phones: an empty (hidden) error line takes no room, so a field is label 20 + 14 + box 56 = 90 as in Figma */
+        @@media (max-width: 639px) { .field-error-msg.hidden { display: none; } }
         .field-error-msg {
             color: #E53935;
             font-size: 13px;

@@ -605,3 +605,27 @@
   .testi-dot { width: 5.3px; height: 5.3px; }
   .testi-dot.is-active { width: 21.2px; }
 }
+
+/* Perceptual patterns test on phones (Figma 4248:16754): "السؤال التالي" is on the first screen without scrolling.
+   Every vertical size slides between a compact value (screens ~515px) and the Figma value (screens 850px and up):
+   --e = how much taller than 515px the visible screen is (svh = with the browser bars showing). */
+@media (max-width: 767.98px) {
+  body.pt-page { --e: max(0px, 100vh - 515px); padding-top: 6px; }
+  @supports (height: 100svh) { body.pt-page { --e: max(0px, 100svh - 515px); } }
+  body.pt-page #main-header { height: 57px; }   /* 16px from the top, as in Figma */
+  body.pt-page #main-content { padding-top: min(16px, 8px + var(--e) * 0.0239); }
+  #pt-head { margin-bottom: min(24px, 8px + var(--e) * 0.0478); }
+  #pt-reminder { min-height: min(76px, 52px + var(--e) * 0.0716); margin-bottom: min(32px, 8px + var(--e) * 0.0716);
+    padding: min(16px, 7px + var(--e) * 0.027) min(16px, 10px + var(--e) * 0.018); align-items: center; }
+  #pt-reminder p:last-child { font-size: min(12px, 10.5px + var(--e) * 0.0045); }
+  #pt-progress-row { margin-bottom: min(16px, 8px + var(--e) * 0.0239); }
+  #pt-quiz { gap: min(48px, 10px + var(--e) * 0.1134); }
+  #pt-card { padding-block: min(30px, 8px + var(--e) * 0.0657); }
+  #pt-card-in { gap: min(30px, 8px + var(--e) * 0.0657); }
+  #pt-qbox { min-height: min(97px, 56px + var(--e) * 0.1224); padding-block: min(22px, 12px + var(--e) * 0.03) min(14px, 6px + var(--e) * 0.024); }
+  #pt-question-text { font-size: min(17px, 14px + var(--e) * 0.009); }
+  #pt-question-number { font-size: min(21px, 17px + var(--e) * 0.012); }
+  #pt-options { gap: min(22px, 8px + var(--e) * 0.0418); }
+  #pt-options .pt-option { height: min(73.2px, 43px + var(--e) * 0.0902); }
+  #pt-options .pt-option span { font-size: min(17px, 15px + var(--e) * 0.006); }
+}

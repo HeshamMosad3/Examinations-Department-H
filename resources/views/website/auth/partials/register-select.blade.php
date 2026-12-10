@@ -3,10 +3,10 @@
     $name = $field['name'];
     $selectedLabel = $field['options'][$value] ?? null;
 @endphp
-<div class="flex flex-col gap-1.5 relative" id="group-{{ $name }}" data-dropdown>
-    <label id="label-{{ $name }}" class="text-[#262626] font-medium text-[16px] flex items-center gap-1">
+<div class="flex flex-col gap-1.5 max-sm:gap-[14px] relative" id="group-{{ $name }}" data-dropdown>
+    <label id="label-{{ $name }}" class="text-[#262626] font-medium text-[16px] flex items-center gap-1 max-sm:items-start max-sm:text-[14px] max-sm:leading-[20px]">
         {{ $field['label'] }}
-        @if ($field['required'])<span class="text-[#E53935] font-bold text-xs">*</span>@endif
+        @if ($field['required'])<span class="text-[#E53935] font-bold text-xs max-sm:hidden">*</span><img src="/images/auth/quick/asterisk.svg" alt="" aria-hidden="true" width="10" height="10" class="sm:hidden" />@endif
     </label>
 
     <input type="hidden" name="{{ $name }}" id="{{ $name }}" value="{{ $value }}" data-dropdown-input>

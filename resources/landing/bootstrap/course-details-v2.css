@@ -310,7 +310,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .cdv2-accr-text p span { line-height: 1.5; font-weight: 500; color: #64748B; }
 .cdv2-accr-text p b { line-height: normal; font-weight: 700; color: #475569; }
 .cdv2-logos { margin-top: 48px; width: 726px; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent); }
-.cdv2-logos-track { display: flex; width: max-content; animation: cdv2Marquee 22s linear infinite; will-change: transform; } /* same speed / direction as the home page partners strip */
+.cdv2-logos-track { display: flex; width: max-content; animation: cdv2Marquee 28s linear infinite; will-change: transform; } /* same speed / direction as the home page partners strip */
 .cdv2-logos:hover .cdv2-logos-track { animation-play-state: paused; }
 .cdv2-logos-set { display: flex; flex: none; gap: 26px; padding-right: 26px; margin: 0; }
 @keyframes cdv2Marquee { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-100% / 3)); } } /* right → left */
@@ -333,6 +333,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .cdv2-lg--certiport span img { height: 319.15%; left: -1.93%; top: -112.77%; width: 105.08%; }
 .cdv2-lg--oxford span { left: 44.53px; top: 39.45px; width: 75.71px; height: 88.43px; }
 .cdv2-lg--oxford span img { height: 98.03%; left: 0; top: 2.06%; width: 100%; }
+.cdv2-lg--scheele span { left: 37.5px; top: 37px; width: 84px; height: 85px; }
+.cdv2-lg--buzan span { left: 27.5px; top: 58px; width: 104px; height: 42px; }
+.cdv2-lg--scheele span img, .cdv2-lg--buzan span img { left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
 
 /* ---------- closing countdown banner — 726 × 120 ---------- */
 .cdv2-closing { position: relative; width: 726px; height: 120px; background: #17355A; border-radius: 16px; overflow: hidden; }

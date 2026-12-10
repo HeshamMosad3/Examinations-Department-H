@@ -29,7 +29,7 @@
 
           <!-- Partners (#875:7146) — real partner logos exported from Figma -->
           <div class="w-full overflow-hidden relative py-4" dir="ltr" style="-webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);">
-            <div class="flex items-center gap-[60px] sm:gap-[96px] md:gap-[141px] w-max animate-marquee-right hover:[animation-play-state:paused]">
+            <div class="flex items-center gap-[60px] sm:gap-[96px] md:gap-[141px] w-max animate-marquee-right hover:[animation-play-state:paused]" style="animation-duration: 48s"> {{-- 12 logos: same speed as 10 had at 40s --}}
 
               <!-- Set 1 (Primary for Screen Readers) -->
               <div class="flex items-center gap-[60px] sm:gap-[96px] md:gap-[141px] shrink-0">
@@ -42,7 +42,9 @@
                 <img src="{{ cms_image('home.partners.logo_7', '/assets/website/images/logos/partners/alrajhi-bank.png') }}" alt="شعار مصرف الراجحي" loading="lazy" decoding="async" class="h-6 sm:h-14 w-auto object-contain shrink-0" />
                 <img src="{{ cms_image('home.partners.logo_8', '/assets/website/images/logos/partners/saudi-aramco.png') }}" alt="شعار أرامكو السعودية" loading="lazy" decoding="async" class="h-[50px] sm:h-[96px] w-auto object-contain shrink-0" />
                 <img src="{{ cms_image('home.partners.logo_9', '/assets/website/images/logos/partners/hrdf.png') }}" alt="شعار صندوق تنمية الموارد البشرية هدف" loading="lazy" decoding="async" class="h-[50px] sm:h-[96px] w-auto object-contain shrink-0" />
-                <img src="{{ cms_image('home.partners.logo_10', '/assets/website/images/logos/partners/bank-partner.png') }}" alt="شعار بنك شريك" loading="lazy" decoding="async" class="h-7 sm:h-16 w-auto object-contain shrink-0" />
+                <img src="{{ cms_image('home.partners.logo_10', '/assets/website/images/logos/partners/riyad-bank.png') }}" alt="شعار بنك الرياض" loading="lazy" decoding="async" class="h-7 sm:h-16 w-auto object-contain shrink-0" />
+                <img src="{{ cms_image('home.partners.logo_11', '/assets/website/images/logos/partners/saudia.png') }}" alt="شعار الخطوط السعودية" loading="lazy" decoding="async" class="h-7 sm:h-16 w-auto object-contain shrink-0" />
+                <img src="{{ cms_image('home.partners.logo_12', '/assets/website/images/logos/partners/arriyadh-development.png') }}" alt="شعار شركة الرياض للتعمير" loading="lazy" decoding="async" class="h-[58px] sm:h-[112px] w-auto object-contain shrink-0" />
               </div>
 
               <!-- Set 2 (Decorative Marquee Duplicate) -->
@@ -56,7 +58,9 @@
                 <img src="{{ cms_image('home.partners.logo_7', '/assets/website/images/logos/partners/alrajhi-bank.png') }}" alt="" loading="lazy" decoding="async" class="h-6 sm:h-14 w-auto object-contain shrink-0" />
                 <img src="{{ cms_image('home.partners.logo_8', '/assets/website/images/logos/partners/saudi-aramco.png') }}" alt="" loading="lazy" decoding="async" class="h-[50px] sm:h-[96px] w-auto object-contain shrink-0" />
                 <img src="{{ cms_image('home.partners.logo_9', '/assets/website/images/logos/partners/hrdf.png') }}" alt="" loading="lazy" decoding="async" class="h-[50px] sm:h-[96px] w-auto object-contain shrink-0" />
-                <img src="{{ cms_image('home.partners.logo_10', '/assets/website/images/logos/partners/bank-partner.png') }}" alt="" loading="lazy" decoding="async" class="h-7 sm:h-16 w-auto object-contain shrink-0" />
+                <img src="{{ cms_image('home.partners.logo_10', '/assets/website/images/logos/partners/riyad-bank.png') }}" alt="" loading="lazy" decoding="async" class="h-7 sm:h-16 w-auto object-contain shrink-0" />
+                <img src="{{ cms_image('home.partners.logo_11', '/assets/website/images/logos/partners/saudia.png') }}" alt="" loading="lazy" decoding="async" class="h-7 sm:h-16 w-auto object-contain shrink-0" />
+                <img src="{{ cms_image('home.partners.logo_12', '/assets/website/images/logos/partners/arriyadh-development.png') }}" alt="" loading="lazy" decoding="async" class="h-[58px] sm:h-[112px] w-auto object-contain shrink-0" />
               </div>
 
               <!-- Set 3 -->
@@ -70,7 +74,9 @@
                 <img src="{{ cms_image('home.partners.logo_7', '/assets/website/images/logos/partners/alrajhi-bank.png') }}" alt="Al Rajhi Bank" loading="lazy" decoding="async" class="h-6 sm:h-14 w-auto object-contain shrink-0" />
                 <img src="{{ cms_image('home.partners.logo_8', '/assets/website/images/logos/partners/saudi-aramco.png') }}" alt="Saudi Aramco" loading="lazy" decoding="async" class="h-[50px] sm:h-[96px] w-auto object-contain shrink-0" />
                 <img src="{{ cms_image('home.partners.logo_9', '/assets/website/images/logos/partners/hrdf.png') }}" alt="HRDF" loading="lazy" decoding="async" class="h-[50px] sm:h-[96px] w-auto object-contain shrink-0" />
-                <img src="{{ cms_image('home.partners.logo_10', '/assets/website/images/logos/partners/bank-partner.png') }}" alt="Bank" loading="lazy" decoding="async" class="h-7 sm:h-16 w-auto object-contain shrink-0" />
+                <img src="{{ cms_image('home.partners.logo_10', '/assets/website/images/logos/partners/riyad-bank.png') }}" alt="Riyad Bank" loading="lazy" decoding="async" class="h-7 sm:h-16 w-auto object-contain shrink-0" />
+                <img src="{{ cms_image('home.partners.logo_11', '/assets/website/images/logos/partners/saudia.png') }}" alt="Saudia" loading="lazy" decoding="async" class="h-7 sm:h-16 w-auto object-contain shrink-0" />
+                <img src="{{ cms_image('home.partners.logo_12', '/assets/website/images/logos/partners/arriyadh-development.png') }}" alt="Arriyadh Development" loading="lazy" decoding="async" class="h-[58px] sm:h-[112px] w-auto object-contain shrink-0" />
               </div>
 
             </div>

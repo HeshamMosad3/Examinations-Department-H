@@ -398,6 +398,8 @@
                               'hrdf' => ['l-Hrdf', 'صندوق تنمية الموارد البشرية هدف'],
                               'certiport' => ['l-Certiport', 'Certiport'],
                               'oxford' => ['l-Oxford', 'Oxford Training Academy'],
+                              'scheele' => ['l-Scheele', 'Paul Scheele Institute'],
+                              'buzan' => ['l-Buzan', 'Buzan'],
                           ];
                       @endphp
                       <li class="cdv2-lg cdv2-lg--{{ $lg }}"><img src="{{ $ic }}/l-Ellipse4.svg" alt="" class="cdv2-lg-ring" aria-hidden="true" loading="lazy" decoding="async" /><span><img src="{{ $im }}/{{ $lgMap[$lg][0] }}.png" alt="{{ $set === 0 ? $lgMap[$lg][1] : '' }}" loading="lazy" /></span></li>
