@@ -19,13 +19,13 @@
 <div class="w-full max-w-[680px] py-2 lg:py-4">
     <!-- Header: Logo, Title, Subtitle -->
     <div class="flex flex-col items-center text-center mb-8">
-        <a href="{{ route('home') }}" class="inline-block mb-4 transition-transform hover:scale-105">
-            <img src="{{ cms_image('auth.common.logo', '/images/auth/auth-logo.png') }}" alt="{{ cms('auth.common.logo_alt', 'دار الرؤى') }}" class="w-[85px] h-[85px] object-contain" />
+        <a href="{{ route('home') }}" class="relative block overflow-hidden w-[98px] h-[98px] shrink-0 mb-4 sm:mb-6 transition-transform hover:scale-105">
+            <img src="{{ cms_image('auth.common.logo', '/images/auth/auth-logo-form.png') }}" alt="{{ cms('auth.common.logo_alt', 'دار الرؤى') }}" class="absolute max-w-none object-contain" style="width:124.76%;height:119.09%;left:-12.38%;top:-11.82%" />
         </a>
-        <h1 class="text-[#204A7A] font-bold text-[28px] sm:text-[32px] leading-tight mb-2">
+        <h1 class="text-[#204A7A] font-bold text-[28px] sm:text-[25px] leading-tight sm:leading-[35px] mb-2">
             {{ cms('auth.register.title', 'إنشاء حساب جديد') }}
         </h1>
-        <p class="text-[#565656] font-medium text-[16px] sm:text-[18px]">
+        <p class="text-[#565656] font-medium text-[16px] sm:text-[17px]">
             {{ cms('auth.register.subtitle', 'أهلًا بك! أنشئ حسابك وابدأ رحلتك مع دار الرؤى.') }}
         </p>
         <div class="w-full h-[1px] bg-[#E9E9E9] mt-6"></div>
@@ -123,10 +123,10 @@
             {{ cms('auth.register.submit', 'إنشاء حساب جديد') }}
         </button>
 
-        <!-- Login Link (phones: Figma 4248:16893 — 14px, 4px apart, no underline) -->
-        <div class="text-center mt-4 max-sm:mt-3 max-sm:flex max-sm:items-center max-sm:justify-center max-sm:gap-[4px] max-sm:min-h-[26px] max-sm:leading-[1.2]">
-            <span class="text-[#515151] font-normal text-[17px] max-sm:text-[14px]">{{ cms('auth.register.have_account', 'هل لديك حساب؟') }} </span>
-            <a href="{{ route('login', request()->only('next')) }}" class="text-[#204A7A] hover:underline font-semibold text-[17px] border-b border-[#204A7A] pb-[1px] max-sm:text-[14px] max-sm:border-b-0 max-sm:pb-0">
+        <!-- Login Link (phones: Figma 4248:16893 — 14px; desktop: Figma 3362:4985 — 18px, link #2963C1, 6px apart) -->
+        <div class="mt-4 max-sm:mt-3 flex items-center justify-center gap-[4px] sm:gap-[6px] min-h-[26px] sm:min-h-[31px] leading-[1.2]">
+            <span class="text-[#515151] font-normal text-[14px] sm:text-[18px]">{{ cms('auth.register.have_account', 'هل لديك حساب؟') }}</span>
+            <a href="{{ route('login', request()->only('next')) }}" class="text-[#204A7A] sm:text-[#2963C1] hover:underline font-semibold text-[14px] sm:text-[18px]">
                 {{ cms('auth.register.login_link', 'تسجيل دخول') }}
             </a>
         </div>

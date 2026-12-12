@@ -510,6 +510,25 @@ body:has(#main-header) { padding-top: 0; }
   .free-courses-slot { padding-top: 36px; }
   .home-col .home-orbit { max-width: 810.6px; margin: 2px auto 48px; }   /* 0.8754 × the old 926 drawing */
   .home-col .home-keys { max-width: 818px; margin-inline: auto; }
+  /* perception orbit labels at the Figma size (4267:13784): badge 84, title 35.8, text 25.3 */
+  .home-orbit > div.pointer-events-auto { width: auto !important; right: auto !important; transform: none !important; align-items: center; }
+  .home-orbit > div.pointer-events-auto:nth-of-type(2) { left: 37.43% !important; top: 1.44% !important; }
+  .home-orbit > div.pointer-events-auto:nth-of-type(3) { left: 78.6% !important; top: 47.55% !important; }
+  .home-orbit > div.pointer-events-auto:nth-of-type(4) { left: 5.96% !important; top: 45.07% !important; }
+  .home-orbit > div.pointer-events-auto > div { gap: 12.6px !important; }
+  .home-orbit > div.pointer-events-auto .rounded-full { width: 84.2px !important; height: 84.2px !important; border-width: 2.1px !important; }
+  .home-orbit > div.pointer-events-auto .rounded-full img { width: 42.1px !important; height: 42.1px !important; }
+  .home-orbit > div.pointer-events-auto h4 { font-size: 35.78px !important; line-height: 1.56 !important; }
+  .home-orbit > div.pointer-events-auto p { font-size: 25.26px !important; line-height: 1.54 !important; margin-top: 8.4px !important; }
+  /* seven keys at the Figma size (4267:13946): pentagons 196.7 wide frames = 31.2% of the 818 drawing, centres per key */
+  .home-keys > div:nth-child(n+4) { width: 31.2%; }
+  .home-keys > div:nth-child(4) { top: 19.65%; }
+  .home-keys > div:nth-child(5) { top: 31.92%; }
+  .home-keys > div:nth-child(6) { top: 61.1%; }
+  .home-keys > div:nth-child(7) { top: 85.95%; }
+  .home-keys > div:nth-child(8) { top: 85.95%; }
+  .home-keys > div:nth-child(9) { top: 61.8%; }
+  .home-keys > div:nth-child(10) { top: 32.5%; }
 
   /* wheel: head 120px, 39px to the drawing, 53px to the offer */
   #hero-section .home-test__head { margin-bottom: 39px; }
@@ -543,14 +562,32 @@ body:has(#main-header) { padding-top: 0; }
   #courses .home-services-sub { line-height: 47.4px; }
   #courses .home-services { padding-inline: 22px; gap: 14px; flex-wrap: nowrap; }
   #courses .home-services > a { flex: 1 1 0; max-width: 269px; height: 125px; min-height: 0; padding-block: 8px; }
-  #courses .home-services h3 { font-size: 13px; margin-bottom: 3.6px; white-space: nowrap; }
+  #courses .home-services > a { padding-inline: 10px; }
+  #courses .home-services > a > div:first-child { width: 31.7px; height: 31.7px; border-radius: 9px; }
+  #courses .home-services > a > div:first-child svg { width: 18px; height: 18px; }
+  #courses .home-services > a > div:nth-child(2) { margin-inline: 8px 0; }
+  #courses .home-services > a > div:last-child { width: 32px; height: 32px; }
+  #courses .home-services h3 { font-size: 13px; font-weight: 700; margin-bottom: 3.6px; white-space: nowrap; }
   #courses .home-services p { font-size: 12px; line-height: 1.5; }
 
   /* accreditations: heading 54px, 48px to the logos (169px circles) */
   #certifications > div > div:first-child { margin-bottom: 48px; }
   #certifications-title { line-height: 54px !important; }
   #certifications > div > div:nth-child(2) { padding-block: 0; }
-  #certifications .animate-marquee-right .rounded-full { width: 168.6px; height: 168.6px; }
+  #certifications .animate-marquee-right, #certifications .animate-marquee-right > div { gap: 52.6px; }
+  #certifications .animate-marquee-right .rounded-full { width: 168.6px; height: 168.6px; border: 0; box-shadow: none; background: url('/assets/website/images/headings/logo-ring.svg') center / 100% 100% no-repeat; }
+  #certifications .animate-marquee-right .rounded-full img { width: 80%; height: 62%; }
+
+  /* section headings: the wedge-shaped lines of the Figma (4267:14761), 78 x 8 and 18px from the title */
+  :is(#courses, #certifications, #about, #partners) h2[id$="-title"] { margin-inline: -9px; }
+  :is(#courses, #certifications, #about, #partners) div:has(+ h2[id$="-title"]),
+  :is(#courses, #certifications, #about, #partners) h2[id$="-title"] + div {
+    width: 78.2px; height: 8.08px; flex: none; margin: 0; background: center / 100% 100% no-repeat;
+  }
+  :is(#courses, #certifications, #about, #partners) div:has(+ h2[id$="-title"]) > *,
+  :is(#courses, #certifications, #about, #partners) h2[id$="-title"] + div > * { display: none; }
+  :is(#courses, #certifications, #about, #partners) div:has(+ h2[id$="-title"]) { background-image: url('/assets/website/images/headings/mark-right.svg'); }
+  :is(#courses, #certifications, #about, #partners) h2[id$="-title"] + div { background-image: url('/assets/website/images/headings/mark-left.svg'); transform: rotate(180deg); }
 
   /* reviews: heading 36px, 48px to the cards (270 × 236, 15px apart), 28px to the arrows */
   #about > div { max-width: 840px; }
@@ -558,7 +595,7 @@ body:has(#main-header) { padding-top: 0; }
   #testimonials-title { line-height: 36px !important; }
   #testimonials-slider { padding-block: 2.5px; gap: 15px; }
   #testimonials-slider .testimonial-card { width: calc((100% - 30px) / 3); max-width: none; }
-  #testimonials-slider .testimonial-card > div { height: 235px; min-height: 235px; padding: 28px 14px 19px 48px; }
+  #testimonials-slider .testimonial-card > div { height: 235px; min-height: 235px; padding: 28px 14px 19px 48px; border: 0.5px solid #afcaea; border-radius: 16px; }
   #about .testi-arrows, #about .testi-arrow { margin-top: 0; }
 
   /* partners: heading 45px, 48px to the logos (88px) */
@@ -570,16 +607,16 @@ body:has(#main-header) { padding-top: 0; }
 @media (min-width: 1280px) {
   .home-layout { --fc-w: 281px; --fc-gap: 0px; max-width: 1244px; }
   /* panel (Figma 4267:13731) */
-  .free-courses { font-size: 17px; }
-  .free-courses__card { background: #fff; border: 1px solid #bac7d6; border-radius: 16px; box-shadow: 0 2.844px 1.706px rgba(32, 74, 122, 0.1); }
-  .free-courses__head { height: 97px; padding: 26px 8px; font-size: 30px; line-height: 45px; box-sizing: border-box; }
-  .free-courses__list { padding: 42px 39px 0 30px; }
-  .free-courses__item { gap: 8px; padding-bottom: 21px; margin-bottom: 40px; }
-  .free-courses__item:last-child { padding-bottom: 0; margin-bottom: 0; }
-  .free-courses__title { font-size: 22px; line-height: 33px; }
-  .free-courses__date { margin: 0; font-size: 17px; font-weight: 500; line-height: 25.5px; }
-  .free-courses__pill { margin-top: 6px; width: 83px; min-width: 0; height: 34px; padding: 0; font-size: 17px; line-height: 34px; border-radius: 28px; }
-  .free-courses__more { margin: 56px 39px 36px 30px; height: 56px; font-size: 21px; border-width: 1.42px; border-radius: 10px; }
+  .home-layout .free-courses { font-size: 17px; }
+  .home-layout .free-courses__card { background: #fff; border: 1px solid #bac7d6; border-radius: 16px; box-shadow: 0 2.844px 1.706px rgba(32, 74, 122, 0.1); }
+  .home-layout .free-courses__head { height: 97px; padding: 26px 8px; font-size: 30px; line-height: 45px; box-sizing: border-box; }
+  .home-layout .free-courses__list { padding: 42px 39px 0 30px; }
+  .home-layout .free-courses__item { gap: 8px; padding-bottom: 21px; margin-bottom: 40px; }
+  .home-layout .free-courses__item:last-child { padding-bottom: 0; margin-bottom: 0; }
+  .home-layout .free-courses__title { font-size: 22px; line-height: 33px; }
+  .home-layout .free-courses__date { margin: 0; font-size: 17px; font-weight: 500; line-height: 25.5px; }
+  .home-layout .free-courses__pill { margin-top: 6px; width: 83px; min-width: 0; height: 34px; padding: 0; font-size: 17px; line-height: 34px; border-radius: 28px; }
+  .home-layout .free-courses__more { margin: 56px 39px 36px 30px; height: 56px; font-size: 21px; border-width: 1.42px; border-radius: 10px; }
 }
 
 @media (max-width: 639px) {
@@ -799,4 +836,16 @@ body:has(#main-header) { padding-top: 0; }
   #pt-options { gap: min(22px, 8px + var(--e) * 0.0418); }
   #pt-options .pt-option { height: min(73.2px, 43px + var(--e) * 0.0902); }
   #pt-options .pt-option span { font-size: min(17px, 15px + var(--e) * 0.006); }
+}
+
+/* header nav at the Figma widths (4267:13675): 20px gaps, fixed item boxes, text centred in each */
+@media (min-width: 1280px) {
+  #main-nav { gap: 20px; }
+  #main-nav .nav-item { display: flex; justify-content: center; }
+  #main-nav [data-nav="home"] { width: 74px; }
+  #main-nav [data-nav="courses"] { width: 61px; }
+  #main-nav [data-nav="certifications"] { width: 168px; }
+  #main-nav [data-nav="assessments"] { width: 84px; }
+  #main-nav [data-nav="about"] { width: 105px; }
+  #main-nav [data-nav="contact"] { width: 100px; }
 }

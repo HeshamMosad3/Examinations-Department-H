@@ -3,7 +3,7 @@
 @section('title', cms('auth.otp.page_title', 'إدخال رمز التحقق — دار الرؤى'))
 
 @section('content')
-<div class="w-full max-w-[620px]">
+<div class="w-full max-w-[686px]">
     <!-- Top Back Arrow -->
     <div class="w-full hidden md:flex justify-end mb-2">
         <a href="{{ route('password.request') }}" class="p-2 text-[#204A7A] hover:bg-[#204A7A]/10 rounded-full transition-colors flex items-center justify-center" aria-label="الرجوع">
@@ -12,18 +12,18 @@
     </div>
 
     <!-- Header: Mail Icon, Title, Subtitle -->
-    <div class="flex flex-col items-center text-center mb-8">
-        <div class="w-[90px] h-[90px] rounded-[16px] bg-[#E9EDF2] border border-[#204A7A] flex items-center justify-center mb-5 shadow-sm">
-            <img src="{{ cms_image('auth.otp.icon', '/images/auth/mail-icon.svg') }}" alt="" aria-hidden="true" class="w-[50px] h-[50px] object-contain" />
+    <div class="flex flex-col items-center text-center mb-8 sm:mb-[64px]">
+        <div class="w-[90px] h-[90px] rounded-[16px] bg-[#FEFEFE] sm:bg-[#FEFEFE] border border-[#204A7A] flex items-center justify-center mb-5 sm:mb-6">
+            <img src="{{ cms_image('auth.otp.icon', '/images/auth/mail-icon.svg') }}" alt="" aria-hidden="true" class="w-[50px] h-[50px] sm:w-[55px] sm:h-[55px] object-contain" />
         </div>
 
-        <h1 class="text-[#204A7A] font-bold text-[28px] sm:text-[32px] leading-tight mb-2">
+        <h1 class="text-[#204A7A] font-bold text-[28px] sm:text-[25px] leading-tight sm:leading-[35px] mb-2 sm:mb-1">
             {{ cms('auth.otp.title', 'إدخال رمز التحقق') }}
         </h1>
-        <p class="text-[#565656] font-medium text-[16px] sm:text-[18px]">
-            {{ cms('auth.otp.subtitle', 'لقد قمنا بإرسال رمز التأكيد إلى') }} <span class="font-bold text-[#204A7A]">{{ $maskedEmail }}</span>
+        <p class="text-[#565656] font-medium text-[16px] sm:text-[17px] sm:leading-[1.5]">
+            {{ cms('auth.otp.subtitle', 'لقد قمنا بإرسال رمز التأكيد إلى') }} <span dir="ltr" class="font-bold sm:font-medium text-[#204A7A] sm:text-[#565656]">{{ $maskedEmail }}</span>
         </p>
-        <div class="w-full h-[1px] bg-[#E9E9E9] mt-6"></div>
+        <div class="w-full h-[1px] bg-[#E9E9E9] mt-6 sm:mt-[14px] sm:max-w-[590px]"></div>
     </div>
 
     @if(session('dev_otp'))
@@ -40,11 +40,11 @@
     @endif
 
     <!-- OTP Form -->
-    <form method="POST" action="{{ route('password.verify-otp.post') }}" id="otp-form" class="flex flex-col gap-6">
+    <form method="POST" action="{{ route('password.verify-otp.post') }}" id="otp-form" class="flex flex-col gap-6 sm:gap-0">
         @csrf
 
         <!-- 4 Digit Inputs (codes read left-to-right, so the first digit goes in the left box) -->
-        <div class="flex items-center justify-center gap-3 sm:gap-6 my-2" dir="ltr">
+        <div class="flex items-center justify-center gap-3 sm:gap-[40px] my-2 sm:my-0" dir="ltr">
             @for($i = 0; $i < 4; $i++)
                 <input 
                     type="text" 
@@ -55,33 +55,30 @@
                     required
                     autocomplete="one-time-code"
                     aria-label="{{ cms('auth.otp.digit_label', 'رقم من رمز التحقق') }} {{ $i + 1 }}"
-                    class="otp-box w-[60px] h-[60px] sm:w-[85px] sm:h-[85px] text-center text-[26px] sm:text-[32px] font-bold text-[#204A7A] rounded-[10px] sm:rounded-[12px] border border-[#DADADA] bg-white focus:outline-none focus:border-[#204A7A] focus:ring-1 focus:ring-[#204A7A] transition-all shadow-sm font-sans"
+                    class="otp-box w-[60px] h-[60px] sm:w-[100px] sm:h-[100px] text-center text-[26px] sm:text-[36px] font-bold text-[#204A7A] rounded-[10px] sm:rounded-[8px] border border-[#DADADA] sm:border-[#BAC7D6] bg-white sm:bg-transparent focus:outline-none focus:border-[#204A7A] focus:ring-1 focus:ring-[#204A7A] transition-all sm:shadow-none shadow-sm font-sans"
                     data-index="{{ $i }}"
                 />
             @endfor
         </div>
 
         <!-- Timer / Resend Block -->
-        <div class="text-center min-h-[30px] flex items-center justify-center">
-            <div id="timer-container" class="text-[#565656] text-[16px]">
+        <div class="text-center min-h-[30px] sm:mt-6 flex items-center justify-center">
+            <div id="timer-container" class="text-[#565656] text-[16px] sm:text-[17px] sm:font-medium">
                 {{ cms('auth.otp.resend_wait_before', 'لم يصلك الرمز؟ إعادة الإرسال خلال') }} <span id="countdown" class="font-bold text-[#204A7A]">{{ cms_number('auth.otp.resend_seconds', '30') }}</span> {{ cms('auth.otp.resend_wait_after', 'ثانية') }}
             </div>
-            <button 
-                type="button" 
-                id="resend-btn" 
-                onclick="resendOtpCode()" 
-                class="hidden text-[#204A7A] hover:underline font-bold text-[16px] transition-all"
-            >
-                {{ cms('auth.otp.resend_button', 'إرسال رمز جديد') }}
-            </button>
         </div>
 
         <!-- Submit Button -->
         <button 
             type="submit" 
-            class="w-full h-[56px] rounded-[10px] bg-[#204A7A] hover:bg-[#163558] text-[#F6F6F6] font-semibold text-[18px] sm:text-[20px] transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center mt-2"
+            class="w-full h-[56px] rounded-[10px] bg-[#204A7A] hover:bg-[#163558] text-[#F6F6F6] font-semibold text-[18px] sm:text-[21px] transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center mt-2 sm:mt-[96px]"
         >
             {{ cms('auth.otp.submit', 'تحقق من الرمز') }}
+        </button>
+
+        <!-- Resend link (Figma 3362:5415): always shown under the button, active once the countdown ends -->
+        <button type="button" id="resend-btn" onclick="resendOtpCode()" disabled class="mt-6 sm:mt-8 mx-auto text-[#204A7A] underline underline-offset-[4px] decoration-[1.5px] font-medium text-[16px] sm:text-[17px] opacity-60 enabled:opacity-100 enabled:hover:text-[#163558] transition-all">
+            {{ cms('auth.otp.resend_button', 'إرسال رمز جديد') }}
         </button>
     </form>
 </div>
@@ -134,7 +131,7 @@
         if (timeLeft <= 0) {
             clearInterval(timer);
             if (timerContainer) timerContainer.classList.add('hidden');
-            if (resendBtn) resendBtn.classList.remove('hidden');
+            if (resendBtn) resendBtn.disabled = false;
         }
     }, 1000);
 

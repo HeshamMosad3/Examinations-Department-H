@@ -8,8 +8,8 @@
         [cms('global.footer.service_4', 'الشهادات الدولية'), cms_url('global.footer.service_4_url', url('/#certifications'))],
         [cms('global.footer.service_5', 'المقاييس والتقييم'), cms_url('global.footer.service_5_url', url('/#assessments'))],
     ];
-    // Quick links column is hidden for now (see the commented block below). Restore this array together with it:
-    /*
+    // Quick links column (روابط سريعة): shown on every page except the course details pages, which pass quickLinks => false
+    $showLinks = $quickLinks ?? true;
     $links = [
         [cms('global.footer.link_1', 'الرئيسية'), cms_url('global.footer.link_1_url', url('/'))],
         [cms('global.footer.link_2', 'الدورات'), cms_url('global.footer.link_2_url', url('/courses'))],
@@ -17,7 +17,6 @@
         [cms('global.footer.link_4', 'المقاييس'), cms_url('global.footer.link_4_url', url('/#assessments'))],
         [cms('global.footer.link_5', 'عن دار الرؤى'), cms_url('global.footer.link_5_url', url('/#about'))],
     ];
-    */
     $phone = cms('global.footer.phone', '+966 50 623 5130'); // Figma: WhatsApp number
     $email = cms('global.footer.email', 'info@alruaa.com');
 @endphp
@@ -25,7 +24,7 @@
 <footer id="contact" class="bs-footer" role="contentinfo">
   <div class="bs-footer-inner">
 
-    <div class="bs-footer-cols">
+    <div class="bs-footer-cols {{ $showLinks ? 'bs-footer-cols--4' : '' }}">
       {{-- Logo & social --}}
       <div class="bs-fcol bs-fcol-brand">
         <img src="{{ cms_image('global.footer.logo', '/assets/website/images/footer-logo.png') }}" alt="شعار دار الرؤى للتدريب" class="bs-footer-logo" />
@@ -47,8 +46,8 @@
         </ul>
       </div>
 
-      {{-- Quick links column (روابط سريعة): hidden on request, kept here so it can come back. To restore: un-comment this block and the $links array above,
-           then switch the footer layout rules in theme.css back to 4 columns (see the "4 columns" notes there).
+      {{-- Quick links (روابط سريعة) --}}
+      @if ($showLinks)
       <div class="bs-fcol bs-fcol-links">
         <div class="bs-fhead"><h4>{{ cms('global.footer.links_title', 'روابط سريعة') }}</h4><span class="bs-fhead-mark" dir="ltr"><i></i><b></b></span></div>
         <ul class="bs-flist">
@@ -57,7 +56,7 @@
           @endforeach
         </ul>
       </div>
-      --}}
+      @endif
 
       {{-- Contact --}}
       <div class="bs-fcol bs-fcol-contact">

@@ -58,7 +58,7 @@
           </defs>
 
           <!-- Outer Orbital Circle (passes cleanly behind the badges) -->
-          <circle cx="463" cy="457" r="367.91" stroke="url(#orbitGradient)" stroke-opacity="0.2" stroke-width="2.4" />
+          <circle cx="463" cy="457" r="367.91" stroke="url(#orbitGradient)" stroke-opacity="0.4" stroke-width="2.4" />
 
           <!-- Inner Orbital Circle (wraps close around the head) -->
           <ellipse cx="467" cy="457" rx="276.53" ry="274.125" stroke="#4F46E5" stroke-opacity="0.06" stroke-width="2.4" />

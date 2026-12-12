@@ -200,7 +200,8 @@ body.bs-page {
   /* tablet: brand on its own row, services + contact side by side underneath
      4 columns: .bs-footer-cols { grid-template-columns: 1fr 1fr; } order brand 1, services 2, contact 3, links 4 (no full-width brand) */
   .bs-footer-cols { grid-template-columns: 1fr 1fr; max-width: 680px; column-gap: 48px; row-gap: 40px; }
-  .bs-fcol-brand { order: 1; grid-column: 1 / -1; } .bs-fcol-services { order: 2; } .bs-fcol-contact { order: 3; } .bs-fcol-links { order: 4; }
+  .bs-fcol-brand { order: 1; grid-column: 1 / -1; } .bs-fcol-services { order: 2; } .bs-fcol-contact { order: 3; } .bs-fcol-links { order: 3; }
+  .bs-footer-cols--4 .bs-fcol-contact { order: 4; }
   .bs-fcol-brand .bs-footer-tagline { max-width: 360px; }
   .bs-footer-divider, .bs-footer-rights { max-width: none; }
   .bs-footer-rights { flex-direction: row; justify-content: space-between; gap: 0; min-height: 26px; }
@@ -226,6 +227,10 @@ body.bs-page {
   .bs-fcol-services { width: 131px; }
   .bs-fcol-links { width: 175px; }
   .bs-fcol-contact { width: 270px; }
+  /* with the quick links: the four Figma columns (247 / 131 / 175 / 270) with gaps 91 / 161 / 161 */
+  .bs-footer-cols--4 { justify-content: flex-start; }
+  .bs-footer-cols--4 .bs-fcol-services { margin-inline-start: 91px; }
+  .bs-footer-cols--4 .bs-fcol-links, .bs-footer-cols--4 .bs-fcol-contact { margin-inline-start: 161px; }
 }
 
 /* ---------- Header: logged-in user menu (same behaviour as the main site) ---------- */

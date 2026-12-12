@@ -27,6 +27,6 @@
     @yield('content')
   </main>
 
-  @include('website.bootstrap.partials.footer')
+  @include('website.bootstrap.partials.footer', ['quickLinks' => $quickLinks ?? true])
 </body>
 </html>

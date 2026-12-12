@@ -92,16 +92,16 @@
                 <div class="h-4"></div>
 
                 <!-- Center Logo & Slogan (Figma: 169x171px logo, 36px bold title, 21px medium subtitle) -->
-                <div class="flex flex-col items-center my-auto z-10 max-w-[450px] px-2">
-                    <div class="w-[140px] h-[140px] xl:w-[165px] xl:h-[165px] max-w-[169px] max-h-[171px] mb-6 flex items-center justify-center overflow-hidden">
-                        <img src="{{ cms_image('auth.common.panel_logo', '/images/auth/auth-logo.png') }}" alt="{{ cms('auth.common.site_title', 'دار الرؤى للتدريب') }}" class="w-full h-full object-contain filter drop-shadow-md" />
+                <div class="flex flex-col items-center my-auto z-10 max-w-[450px] xl:max-w-[467px] px-2">
+                    <div class="w-[140px] h-[140px] xl:w-[169px] xl:h-[171px] max-w-[169px] max-h-[171px] mb-6 xl:mb-[56px] flex items-center justify-center overflow-hidden">
+                        <img src="{{ cms_image('auth.common.panel_logo', '/images/auth/auth-logo.png') }}" alt="{{ cms('auth.common.site_title', 'دار الرؤى للتدريب') }}" class="w-full h-full object-contain object-bottom" />
                     </div>
                     
-                    <h2 class="text-white font-bold text-[30px] xl:text-[36px] leading-[1.3] mb-3">
+                    <h2 class="text-white font-bold text-[30px] xl:text-[36px] leading-[1.3] xl:leading-[1.2] mb-3 xl:mb-[18px]">
                         {{ cms('auth.common.panel_title', 'تعلّم اليوم، لتصنع غدك!') }}
                     </h2>
                     
-                    <p class="text-[#DDDDDD] font-medium text-[18px] xl:text-[21px] leading-[1.6]">
+                    <p class="text-[#DDDDDD] font-medium text-[18px] xl:text-[21px] leading-[1.6] xl:max-w-[433px] mx-auto">
                         {{ cms('auth.common.panel_text', 'مع دار الرؤى للتدريب... نصنع مستقبلك بخبرات علمية ومهارات عملية.') }}
                     </p>
                 </div>

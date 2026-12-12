@@ -10,7 +10,7 @@
 
     <!-- Columns Container: 1 col on mobile, 2 cols on tablet (md), flex on desktop (lg) with equal gaps.
          4 columns (quick links) from 1360px: the Figma gaps 91 / 161 / 161 (columns 247 / 131 / 175 / 270 = 1236px) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-row lg:justify-between {{ ($quickLinks ?? false) ? 'min-[1360px]:justify-start min-[1360px]:gap-0' : '' }} items-start gap-10 md:gap-x-12 md:gap-y-10 lg:gap-6 max-w-[361px] md:max-w-[680px] lg:max-w-none mx-auto lg:mx-0">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-row lg:justify-between {{ ($quickLinks ?? true) ? 'min-[1360px]:justify-start min-[1360px]:gap-0' : '' }} items-start gap-10 md:gap-x-12 md:gap-y-10 lg:gap-6 max-w-[361px] md:max-w-[680px] lg:max-w-none mx-auto lg:mx-0">
 
       <!-- Col 1: Logo & Social -->
       <div class="order-1 flex flex-col items-start text-right w-full max-w-[247px] lg:w-[247px] lg:shrink-0">
@@ -34,7 +34,7 @@
       </div>
 
       <!-- Col 3: تواصل معنا (آخر عمود) -->
-      <div class="order-3 {{ ($quickLinks ?? false) ? 'lg:order-4 min-[1360px]:ms-[161px]' : '' }} w-full max-w-[300px] lg:w-[270px] lg:max-w-none lg:shrink-0">
+      <div class="{{ ($quickLinks ?? true) ? 'order-4 lg:order-4 min-[1360px]:ms-[161px]' : 'order-3' }} w-full max-w-[300px] lg:w-[270px] lg:max-w-none lg:shrink-0">
         {!! $heading(cms('global.footer.contact_title', 'تواصل معنا')) !!}
         <ul class="flex flex-col gap-[18px] text-[17px] leading-[27px] text-[#ddd]" style="font-family: 'El Messiri', sans-serif;">
           <li class="flex items-start gap-[14px]">
@@ -57,7 +57,7 @@
       </div>
 
       <!-- Col 2: خدماتنا (مخفي على الموبايل) -->
-      <div class="hidden md:block order-2 {{ ($quickLinks ?? false) ? 'min-[1360px]:ms-[91px]' : '' }} w-full max-w-[300px] lg:w-[131px] lg:max-w-none lg:shrink-0">
+      <div class="hidden md:block order-2 {{ ($quickLinks ?? true) ? 'min-[1360px]:ms-[91px]' : '' }} w-full max-w-[300px] lg:w-[131px] lg:max-w-none lg:shrink-0">
         {!! $heading(cms('global.footer.services_title', 'خدماتنا')) !!}
         <ul class="flex flex-col gap-[18px] text-[17px] leading-[27px] text-[#ddd] whitespace-nowrap" style="font-family: 'El Messiri', sans-serif;">
           <li><a href="{{ cms_url('global.footer.service_1_url', '/courses') }}" class="hover:text-[#E6B844] transition-colors">{{ cms('global.footer.service_1', 'التدريب الفردي') }}</a></li>
@@ -69,8 +69,8 @@
       </div>
 
       {{-- Quick links column (روابط سريعة): only where the page asks for it (the home page), Figma 4195:12995 / 4195:14444 --}}
-      @if ($quickLinks ?? false)
-      <div class="order-4 lg:order-3 w-full max-w-[300px] lg:w-[175px] lg:max-w-none lg:shrink-0 min-[1360px]:ms-[161px]">
+      @if ($quickLinks ?? true)
+      <div class="order-3 w-full max-w-[300px] lg:w-[175px] lg:max-w-none lg:shrink-0 min-[1360px]:ms-[161px]">
         {!! $heading(cms('global.footer.links_title', 'روابط سريعة')) !!}
         <ul class="flex flex-col gap-[18px] text-[17px] leading-[21px] text-[#ddd]" style="font-family: 'El Messiri', sans-serif;">
           <li><a href="{{ cms_url('global.footer.link_1_url', '#home') }}" data-nav="home" class="hover:text-[#E6B844] transition-colors">{{ cms('global.footer.link_1', 'الرئيسية') }}</a></li>

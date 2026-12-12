@@ -316,7 +316,7 @@ function getMetrics() {
   if (isHomeDesign) {
     // Figma: El Messiri Bold 26px وتحته الأيقونة بمسافة 6px، وبنكبرهم على الموبايل عشان العجلة بتصغر
     return {
-      effectiveFontSize: isMobile ? 34 : 26,
+      effectiveFontSize: isMobile ? 34 : 27.6,
       iconScale: isMobile ? 1.25 : 1,
       labelGap: 6,
       // الموبايل: مسافة ثابتة بين حافة العجلة وأقرب نقطة في الاسم/الأيقونة (بدل مركز ثابت)، فالكلمات الطويلة ما تدخلش على العجلة

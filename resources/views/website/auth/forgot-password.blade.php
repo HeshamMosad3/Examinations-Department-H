@@ -13,10 +13,10 @@
 
     <!-- Header: Logo, Title, Subtitle -->
     <div class="flex flex-col items-center text-center mb-6">
-        <a href="{{ route('home') }}" class="inline-block mb-3 transition-transform hover:scale-105">
-            <img src="{{ cms_image('auth.common.logo', '/images/auth/auth-logo.png') }}" alt="{{ cms('auth.common.logo_alt', 'دار الرؤى') }}" class="w-[80px] h-[80px] object-contain" />
+        <a href="{{ route('home') }}" class="relative block overflow-hidden w-[98px] h-[98px] shrink-0 mb-3 sm:mb-6 transition-transform hover:scale-105">
+            <img src="{{ cms_image('auth.common.logo', '/images/auth/auth-logo-form.png') }}" alt="{{ cms('auth.common.logo_alt', 'دار الرؤى') }}" class="absolute max-w-none object-contain" style="width:124.76%;height:119.09%;left:-12.38%;top:-11.82%" />
         </a>
-        <h1 class="text-[#204A7A] font-bold text-[28px] sm:text-[32px] leading-tight mb-1.5">
+        <h1 class="text-[#204A7A] font-bold text-[28px] sm:text-[25px] leading-tight sm:leading-[35px] mb-1.5">
             {{ cms('auth.forgot.title', 'إعادة تعيين كلمة المرور') }}
         </h1>
         <p class="text-[#565656] font-medium text-[16px] sm:text-[17px]">

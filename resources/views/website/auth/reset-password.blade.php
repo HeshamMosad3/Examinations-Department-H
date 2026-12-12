@@ -18,13 +18,13 @@
 
     <!-- Header: Logo, Title, Subtitle -->
     <div class="flex flex-col items-center text-center mb-8">
-        <a href="{{ route('home') }}" class="inline-block mb-4 transition-transform hover:scale-105">
-            <img src="{{ cms_image('auth.common.logo', '/images/auth/auth-logo.png') }}" alt="{{ cms('auth.common.logo_alt', 'دار الرؤى') }}" class="w-[90px] h-[90px] object-contain" />
+        <a href="{{ route('home') }}" class="relative block overflow-hidden w-[98px] h-[98px] shrink-0 mb-4 sm:mb-6 transition-transform hover:scale-105">
+            <img src="{{ cms_image('auth.common.logo', '/images/auth/auth-logo-form.png') }}" alt="{{ cms('auth.common.logo_alt', 'دار الرؤى') }}" class="absolute max-w-none object-contain" style="width:124.76%;height:119.09%;left:-12.38%;top:-11.82%" />
         </a>
-        <h1 class="text-[#204A7A] font-bold text-[28px] sm:text-[32px] leading-tight mb-2">
+        <h1 class="text-[#204A7A] font-bold text-[28px] sm:text-[25px] leading-tight sm:leading-[35px] mb-2">
             {{ cms('auth.reset.title', 'إدخال كلمة المرور الجديدة') }}
         </h1>
-        <p class="text-[#565656] font-medium text-[16px] sm:text-[18px]">
+        <p class="text-[#565656] font-medium text-[16px] sm:text-[17px]">
             {{ str_replace(':min', $passwordMin, cms('auth.reset.subtitle', 'يجب أن تكون كلمة المرور الجديدة مكونة من :min خانات على الأقل.')) }}
         </p>
         <div class="w-full h-[1px] bg-[#E9E9E9] mt-6"></div>

@@ -1,4 +1,4 @@
-@extends('website.bootstrap.layouts.app', ['active' => 'courses'])
+@extends('website.bootstrap.layouts.app', ['active' => 'courses', 'quickLinks' => false])
 
 @section('title', trim($course['title'].' '.$course['title_en']).' | دار الرؤى للتدريب')
 @section('description', $course['lead'])
