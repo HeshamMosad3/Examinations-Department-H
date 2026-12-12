@@ -8,34 +8,32 @@
     $activeNav = $isHome ? 'home' : (request()->is('courses*') ? 'courses' : '');
     $loginUrl = route('login', ['next' => request()->getRequestUri()]);
 @endphp
-  {{-- Home (Figma 4248:13216 / 15279): a full-width white bar; other pages: the floating pill --}}
-  <header id="main-header" class="{{ $isHome
-      ? 'home-header sticky top-0 z-40 w-full h-[72px] lg:h-[134px] bg-white lg:bg-white/90 lg:backdrop-blur-xl border-b border-[#dee4eb] lg:border-[#cdd5e5] lg:shadow-[0_4px_4px_rgba(205,213,229,0.8)] px-[16px] lg:px-[max(24px,calc((100%_-_1240px)/2))] flex items-center justify-between gap-0 lg:gap-[24px] xl:gap-[40px]'
-      : 'sticky top-[6px] min-[390px]:top-[10px] mt-[6px] min-[390px]:mt-[10px] lg:mt-4 lg:top-4 z-40 w-[calc(100%-32px)] lg:max-w-[1024px] mx-auto h-[75px] lg:h-[80px] rounded-[109px] lg:rounded-[38px] bg-white/65 lg:bg-white/66 backdrop-blur-md lg:backdrop-blur-xl border border-[#E2E8F0]/80 shadow-[0_6px_25px_rgba(0,0,0,0.06)] px-[16px] lg:px-[24px] flex items-center justify-between transition-all duration-300' }}">
+  {{-- Same header on every page (Figma 4267:13669 desktop / 4288:13662 phone): a full-width white bar --}}
+  <header id="main-header" class="home-header sticky top-0 z-40 w-full h-[72px] lg:h-[120px] bg-white lg:bg-white/90 lg:backdrop-blur-xl border-b border-[#dee4eb] lg:border-[#cdd5e5] lg:shadow-[0_4px_4px_rgba(205,213,229,0.8)] px-[16px] lg:pl-[max(24px,calc((100%_-_1240px)/2))] lg:pr-[max(24px,calc((100%_-_1240px)/2_+_10px))] flex items-center justify-between gap-0 lg:gap-[24px] xl:gap-[40px]">
 
     <!-- RIGHT SIDE IN RTL: Logo & Mobile Hamburger Menu (#934:5756 / #656:3820) -->
-    <div class="flex items-center gap-[3px] lg:gap-3 {{ $isHome ? 'max-lg:w-full max-lg:justify-between lg:order-1' : '' }}">
-      <!-- MOBILE MENU TOGGLE (Mobile only, 40x40px, #cuida:menu-outline #934:5758) -->
-      <button id="mobile-menu-btn" aria-label="فتح القائمة الرئيسية" aria-expanded="false" aria-controls="mobile-drawer" aria-haspopup="dialog" class="{{ $isHome ? 'order-2 [&>svg]:w-[34px] [&>svg]:h-[34px] !w-[34px] !h-[34px]' : '' }} lg:hidden w-[40px] h-[40px] rounded-full flex items-center justify-center text-[#204A7A] hover:bg-black/5 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
-        {{-- cuida:menu-outline (Figma 4195:13008) --}}
-        <svg class="w-[40px] h-[40px]" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 11.6667C5 11.2246 5.17559 10.8007 5.48816 10.4882C5.80072 10.1756 6.22464 10 6.66667 10H33.3333C33.7754 10 34.1993 10.1756 34.5118 10.4882C34.8244 10.8007 35 11.2246 35 11.6667C35 12.1087 34.8244 12.5326 34.5118 12.8452C34.1993 13.1577 33.7754 13.3333 33.3333 13.3333H6.66667C6.22464 13.3333 5.80072 13.1577 5.48816 12.8452C5.17559 12.5326 5 12.1087 5 11.6667ZM5 20C5 19.558 5.17559 19.134 5.48816 18.8215C5.80072 18.5089 6.22464 18.3333 6.66667 18.3333H33.3333C33.7754 18.3333 34.1993 18.5089 34.5118 18.8215C34.8244 19.134 35 19.558 35 20C35 20.442 34.8244 20.8659 34.5118 21.1785C34.1993 21.4911 33.7754 21.6667 33.3333 21.6667H6.66667C6.22464 21.6667 5.80072 21.4911 5.48816 21.1785C5.17559 20.8659 5 20.442 5 20ZM5 28.3333C5 27.8913 5.17559 27.4674 5.48816 27.1548C5.80072 26.8423 6.22464 26.6667 6.66667 26.6667H33.3333C33.7754 26.6667 34.1993 26.8423 34.5118 27.1548C34.8244 27.4674 35 27.8913 35 28.3333C35 28.7754 34.8244 29.1993 34.5118 29.5118C34.1993 29.8244 33.7754 30 33.3333 30H6.66667C6.22464 30 5.80072 29.8244 5.48816 29.5118C5.17559 29.1993 5 28.7754 5 28.3333Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
-      </button>
+    <div class="flex items-center gap-[3px] lg:gap-3 max-lg:w-full max-lg:justify-between lg:order-1">
+      <!-- Phone: account icon + menu button on the left (Figma 4288:13662: 34px circle, 12px from the button) -->
+      <div class="order-2 lg:hidden flex items-center gap-[12px]">
+        <a href="{{ $navUser ? ($navIsAdmin ? route('admin.dashboard') : route('profile.edit')) : $loginUrl }}" aria-label="{{ $navUser ? cms('global.nav.profile', 'الملف الشخصي') : cms('global.nav.login', 'تسجيل الدخول') }}" class="w-[34px] h-[34px] rounded-full bg-[#E9EDF2] active:bg-[#DEE4EB] flex items-center justify-center text-[#204A7A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
+          <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.9-3.6 3.9-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg>
+        </a>
+        <button id="mobile-menu-btn" aria-label="فتح القائمة الرئيسية" aria-expanded="false" aria-controls="mobile-drawer" aria-haspopup="dialog" class="w-[34px] h-[34px] rounded-full flex items-center justify-center text-[#204A7A] active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
+          {{-- cuida:menu-outline (Figma 4195:13008) --}}
+          <svg class="w-[34px] h-[34px]" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 11.6667C5 11.2246 5.17559 10.8007 5.48816 10.4882C5.80072 10.1756 6.22464 10 6.66667 10H33.3333C33.7754 10 34.1993 10.1756 34.5118 10.4882C34.8244 10.8007 35 11.2246 35 11.6667C35 12.1087 34.8244 12.5326 34.5118 12.8452C34.1993 13.1577 33.7754 13.3333 33.3333 13.3333H6.66667C6.22464 13.3333 5.80072 13.1577 5.48816 12.8452C5.17559 12.5326 5 12.1087 5 11.6667ZM5 20C5 19.558 5.17559 19.134 5.48816 18.8215C5.80072 18.5089 6.22464 18.3333 6.66667 18.3333H33.3333C33.7754 18.3333 34.1993 18.5089 34.5118 18.8215C34.8244 19.134 35 19.558 35 20C35 20.442 34.8244 20.8659 34.5118 21.1785C34.1993 21.4911 33.7754 21.6667 33.3333 21.6667H6.66667C6.22464 21.6667 5.80072 21.4911 5.48816 21.1785C5.17559 20.8659 5 20.442 5 20ZM5 28.3333C5 27.8913 5.17559 27.4674 5.48816 27.1548C5.80072 26.8423 6.22464 26.6667 6.66667 26.6667H33.3333C33.7754 26.6667 34.1993 26.8423 34.5118 27.1548C34.8244 27.4674 35 27.8913 35 28.3333C35 28.7754 34.8244 29.1993 34.5118 29.5118C34.1993 29.8244 33.7754 30 33.3333 30H6.66667C6.22464 30 5.80072 29.8244 5.48816 29.5118C5.17559 29.1993 5 28.7754 5 28.3333Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
+        </button>
+      </div>
 
-      <!-- LOGO — mobile (Figma 4195:13001): 58x45 mark + 80x45 «دار الرؤى / DAR AL-RUAA» wordmark, 3px apart; desktop: the mark only (#656:3820) -->
+      <!-- LOGO — phone (Figma 4195:13001): 58x45 mark + 80x45 wordmark, 3px apart; desktop: 115x106 mark -->
       <a href="#home" data-nav="home" aria-label="الصفحة الرئيسية لدار الرؤى" class="flex items-center gap-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-lg">
         <img src="/assets/website/images/nav/logo-mobile.png" alt="شعار دار الرؤى للتدريب" loading="eager" fetchpriority="high" decoding="async" width="58" height="45" class="lg:hidden w-[58px] h-[45px] object-contain" />
         <img src="/assets/website/images/nav/wordmark-mobile.png" alt="" aria-hidden="true" loading="eager" decoding="async" width="80" height="45" class="lg:hidden w-[80px] h-[45px] object-contain" />
-        <img src="{{ cms_image('global.nav.logo', '/assets/website/images/logo.png') }}" alt="شعار دار الرؤى للتدريب" loading="eager" decoding="async" class="hidden {{ $isHome ? '' : 'lg:block' }} lg:w-auto lg:h-[58px] object-contain drop-shadow-sm" />
-        @if($isHome)
         <img src="{{ cms_image('global.nav.logo_home', '/assets/website/images/nav/logo-home.png') }}" alt="شعار دار الرؤى للتدريب" loading="eager" decoding="async" width="115" height="106" class="hidden lg:block w-[115px] h-[106px] object-contain" />
-        @endif
       </a>
     </div>
 
     <!-- Center Navigation Links (desktop) (#I875:7147;656:3882) -->
-    <nav id="main-nav" aria-label="القائمة الرئيسية" class="hidden lg:flex items-center font-messiri leading-none whitespace-nowrap {{ $isHome
-      ? 'lg:order-2 flex-1 max-w-[855px] h-[82px] justify-center gap-[20px] xl:gap-[35px] text-[15px] xl:text-[18px] rounded-[44px] bg-[#e9edf2]/45'
-      : 'gap-[24px] xl:gap-[26px] text-[15px] xl:text-[17px] h-[38px]' }}">
+    <nav id="main-nav" aria-label="القائمة الرئيسية" class="hidden lg:flex items-center font-messiri leading-none whitespace-nowrap lg:order-2 flex-1 max-w-[855px] h-[82px] justify-center gap-[20px] xl:gap-[35px] text-[15px] xl:text-[18px] rounded-[44px] bg-[#e9edf2]/45">
       <a href="{{ cms_url('global.nav.home_url', '/#home') }}" data-nav="home" class="nav-item relative py-1 {{ $isHome ? 'text-[#204A7A] font-bold' : 'text-[#1D1D1D] font-medium hover:text-[#204A7A]' }} transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
         <span class="nav-text">{{ cms('global.nav.home', 'الرئيسية') }}</span>
         @if($isHome)
@@ -60,7 +58,7 @@
     </nav>
 
     <!-- LEFT SIDE IN RTL: User Profile Dropdown or Login Button -->
-    <div class="flex items-center justify-end {{ $isHome ? 'max-lg:hidden lg:order-3 lg:w-[150px] xl:w-[184px] shrink-0' : '' }}">
+    <div class="flex items-center justify-end max-lg:hidden lg:order-3 lg:w-[150px] xl:w-[180px] shrink-0">
       @if ($navUser)
         <!-- User Profile Dropdown (Hover Trigger) -->
         <div class="relative group" id="user-profile-menu">
@@ -123,7 +121,7 @@
           </div>
         </div>
       @else
-        <a href="{{ $loginUrl }}" class="{{ $isHome ? 'lg:!w-full lg:!h-[56px] lg:!rounded-[10px] lg:!text-[18px] lg:!shadow-none' : '' }} w-[80px] h-[28px] lg:w-[154px] lg:h-[45px] rounded-[5px] lg:rounded-[16px] border border-[#204A7A] text-[#204A7A] font-messiri lg:font-cairo font-semibold text-[10px] lg:text-[14px] hover:bg-[#204A7A] hover:text-white transition-all duration-200 shadow-sm flex items-center justify-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
+        <a href="{{ $loginUrl }}" class="lg:!w-full lg:!h-[56px] lg:!rounded-[10px] lg:!text-[18px] lg:!shadow-none w-[80px] h-[28px] lg:w-[154px] lg:h-[45px] rounded-[5px] lg:rounded-[16px] border border-[#204A7A] text-[#204A7A] font-messiri lg:font-cairo font-semibold text-[10px] lg:text-[14px] hover:bg-[#204A7A] hover:text-white transition-all duration-200 shadow-sm flex items-center justify-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
           <span class="leading-none lg:hidden">{{ cms('global.nav.login_mobile', 'تسجيل دخول') }}</span>
           <span class="leading-none hidden lg:inline">{{ cms('global.nav.login', 'تسجيل الدخول') }}</span>
         </a>

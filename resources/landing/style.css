@@ -24,13 +24,6 @@
   }
 }
 
-/* Non-home pages: desktop header width matches content (1240px) per Figma #3083:7913 */
-@media (min-width: 1024px) {
-  .page-wide-header #main-header {
-    max-width: 1240px;
-  }
-}
-
 /* Custom effects matching Figma */
 .hero-glow {
   background: radial-gradient(circle, rgba(214, 223, 234, 0.6) 0%, rgba(246, 246, 246, 0) 70%);
@@ -382,10 +375,10 @@
   .home-col, .home-rest { zoom: var(--home-col-zoom, 0.73); }
 }
 
-/* Header: full width on the home page */
-body.home-page { padding-top: 0; }
-body.home-page #main-header { max-width: none; margin: 0; }
-body.home-page #main-nav .nav-indicator { left: 50%; right: auto; width: 50px; height: 3px; bottom: -9px; transform: translateX(-50%); }
+/* Header: the same full-width bar on every page (nothing above it) */
+body.page-wide-header { padding-top: 0; }
+body:has(#main-header) { padding-top: 0; }
+#main-nav .nav-indicator { left: 50%; right: auto; width: 50px; height: 3px; bottom: -9px; transform: translateX(-50%); }
 
 /* ==================== Home banner + heading band (Figma 4248:13246 / 13263, phone 4248:15290 / 15307) ====================
    --u is one design pixel: the phone frame is 393 wide, the desktop frame 1440. */
@@ -396,10 +389,12 @@ body.home-page #main-nav .nav-indicator { left: 50%; right: auto; width: 50px; h
 .home-banner__ribbon--d { display: none; }
 .home-banner__stage { position: relative; width: calc(393 * var(--u)); height: 100%; margin-inline: auto; }
 .home-banner__stage > * { position: absolute; }
+.home-banner__backing { display: none; }
 .home-banner__block { width: calc(157 * var(--u)); height: calc(79 * var(--u)); background: #deebfa; border-radius: calc(3 * var(--u)) calc(12 * var(--u)); }
 .home-banner__block--low { left: calc(32 * var(--u)); top: calc(153 * var(--u)); }
 .home-banner__block--high { left: calc(206 * var(--u)); top: calc(90 * var(--u)); }
 .home-banner__photo { left: calc(41 * var(--u)); top: calc(96 * var(--u)); width: calc(314 * var(--u)); height: calc(129 * var(--u)); border-radius: calc(8 * var(--u)); overflow: hidden; }
+.home-banner__photo picture { display: block; width: 100%; height: 100%; }
 .home-banner__photo img { width: 100%; height: 100%; object-fit: cover; }
 .home-banner__photo::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.1); }
 .home-banner__cap { left: calc(54.4 * var(--u)); top: calc(39.4 * var(--u)); width: calc(26 * var(--u)); height: calc(26 * var(--u)); transform: rotate(-46deg); }
@@ -415,21 +410,23 @@ body.home-page #main-nav .nav-indicator { left: 50%; right: auto; width: 50px; h
 .home-band__headline { padding-top: calc(7 * var(--u)); font-weight: 700; font-size: calc(18 * var(--u)); line-height: calc(28 * var(--u)); color: #204a7a; }
 
 @media (min-width: 1024px) {
-  .home-banner { --u: min(1px, calc(100vw / 1440)); height: calc(402 * var(--u)); }
-  .home-banner__bg { top: calc(1 * var(--u)); height: calc(392 * var(--u)); }
+  /* Figma 4267:13667: header 120px, then the hero (400px) 2px below it, the heading band 32px under the hero */
+  .home-banner { --u: min(1px, calc(100vw / 1440)); height: calc(400 * var(--u)); margin-top: calc(2 * var(--u)); }
+  .home-banner__bg { top: calc(-1 * var(--u)); height: calc(392 * var(--u)); }
   .home-banner__ribbon--m { display: none; }
-  .home-banner__ribbon--d { display: block; left: -0.7%; width: 102.5%; top: calc(333 * var(--u)); height: calc(76 * var(--u)); }
-  .home-banner__stage { width: calc(1240 * var(--u)); }
-  .home-banner__block { width: calc(264 * var(--u)); height: calc(203 * var(--u)); border-radius: calc(5 * var(--u)) calc(20 * var(--u)); }
-  .home-banner__block--low { left: calc(6 * var(--u)); top: calc(138 * var(--u)); }
-  .home-banner__block--high { left: calc(300 * var(--u)); top: calc(49 * var(--u)); }
-  .home-banner__photo { left: calc(22 * var(--u)); top: calc(61 * var(--u)); width: calc(526 * var(--u)); height: calc(265 * var(--u)); border-radius: calc(16 * var(--u)); }
-  .home-banner__cap { left: calc(770.5 * var(--u)); top: calc(101.5 * var(--u)); width: calc(46 * var(--u)); height: calc(46 * var(--u)); }
-  .home-banner__title { left: auto; right: calc(1 * var(--u)); top: calc(89 * var(--u)); font-size: calc(70 * var(--u)); line-height: calc(95 * var(--u)); text-align: right; }
+  .home-banner__ribbon--d { display: block; left: -0.625%; width: 102.5%; top: calc(331 * var(--u)); height: calc(75.84 * var(--u)); }
+  .home-banner__stage { left: calc(-9 * var(--u)); width: calc(1258 * var(--u)); }
+  .home-banner__block { display: none; }
+  .home-banner__backing { display: flex; align-items: center; justify-content: center; left: calc(13.42 * var(--u)); top: calc(28.06 * var(--u)); width: calc(632.81 * var(--u)); height: calc(326.88 * var(--u)); }
+  .home-banner__backing::before { content: ''; flex: none; width: calc(605.36 * var(--u)); height: calc(250 * var(--u)); border-radius: calc(71 * var(--u)); background: rgba(154, 204, 248, 0.3); transform: rotate(-7.5deg); }
+  .home-banner__photo { left: calc(51.51 * var(--u)); top: calc(64.5 * var(--u)); width: calc(563 * var(--u)); height: calc(267 * var(--u)); border: calc(4 * var(--u)) solid rgba(255, 255, 255, 0.96); border-radius: calc(62 * var(--u)); box-sizing: border-box; }
+  .home-banner__photo::after { display: none; }
+  .home-banner__cap { left: calc(789.5 * var(--u)); top: calc(66.5 * var(--u)); width: calc(45.89 * var(--u)); height: calc(45.89 * var(--u)); }
+  .home-banner__title { left: auto; right: 0; top: calc(87.5 * var(--u)); font-size: calc(70 * var(--u)); line-height: calc(98 * var(--u)); text-align: right; }
   .home-banner__title span { display: block; }
-  .home-banner__line { left: auto; right: calc(1 * var(--u)); top: calc(283 * var(--u)); width: calc(70 * var(--u)); height: calc(5 * var(--u)); }
+  .home-banner__line { left: auto; right: 0; top: calc(280 * var(--u)); width: calc(70 * var(--u)); height: calc(5 * var(--u)); }
 
-  .home-band { --u: min(1px, calc(100vw / 1440)); height: calc(180 * var(--u)); margin-top: calc(48 * var(--u)); padding-top: calc(30 * var(--u)); }
+  .home-band { --u: min(1px, calc(100vw / 1440)); height: calc(180 * var(--u)); margin-top: calc(32 * var(--u)); padding-top: calc(30 * var(--u)); }
   .home-band__kicker { gap: calc(20 * var(--u)); height: calc(45 * var(--u)); font-weight: 600; font-size: calc(25 * var(--u)); }
   .home-band__dash { width: calc(86.4 * var(--u)); height: calc(9 * var(--u)); }
   .home-band__headline { padding-top: calc(12 * var(--u)); font-size: calc(40 * var(--u)); line-height: calc(63 * var(--u)); }
@@ -505,44 +502,84 @@ body.home-page #main-nav .nav-indicator { left: 50%; right: auto; width: 50px; h
   .home-col #quiz-widget { padding-inline: 40px; }
 }
 
-/* ==================== Lower home sections: spacing from Figma 4248:13214 (desktop) / 4248:15276 (phone) ==================== */
+/* ==================== Home page desktop: spacing from Figma 4267:13667 (1440) ====================
+   Column 879px wide (x 451-1330), panel 281px at x 97; every section 112px apart. */
 @media (min-width: 1024px) {
-  #challenge, #courses, #certifications, #about, #partners { padding: 0; margin-top: 112px; }
-  .home-rest { padding-bottom: 77px; }                 /* 128px to the footer */
+  .home-layout { --fc-top: 136px; padding-top: 55px; }          /* heading band ends 734 → column 789 */
+  .home-col, .home-rest { width: min(calc(100% - 12px), 879px); margin-inline: 12px auto; }
+  .free-courses-slot { padding-top: 36px; }
+  .home-col .home-orbit { max-width: 810.6px; margin: 2px auto 48px; }   /* 0.8754 × the old 926 drawing */
+  .home-col .home-keys { max-width: 818px; margin-inline: auto; }
 
-  .home-col #quiz-widget { width: 100%; max-width: 963px; min-height: 700px; justify-content: center; padding: 36px 69px; }
+  /* wheel: head 120px, 39px to the drawing, 53px to the offer */
+  #hero-section .home-test__head { margin-bottom: 39px; }
+  #hero-section .home-test__sub { line-height: 30px; }
+  #personality-keys .home-test__sub { line-height: 38px; }
+  #assessments .hero-ctas { margin-bottom: 2px; }
+  .home-col .hero-wheel-wrap { margin-block: 0 53px; }
+  .home-col .hero-wheel-box { position: relative; left: 5.5px; }
+
+  #challenge, #courses, #certifications, #about, #partners { padding: 0; margin-top: 112px; }
+  .home-rest { padding-bottom: 137px; }                 /* partners end → footer 188px (137 + the footer's 51px margin) */
+
+  /* challenge card 818 × 704 */
+  .home-col #quiz-widget { width: 100%; max-width: 818px; min-height: 704px; justify-content: center; padding: 39px 66px 36px; margin-inline: auto; }
   #quiz-question-card > div:first-child > div:first-child { height: 47px; }
-  #quiz-question-card > div:first-child > div:nth-child(2) { margin-top: 37px; }
-  #quiz-question-card > div:first-child > span { margin-top: 12px; }
-  #quiz-question-card > div:nth-child(2) { margin-top: 31px; }
-  #quiz-question-title { margin-top: 25px; }
-  #challenge #quiz-pattern-container:not(.hidden) { max-width: 597px; height: 101px; margin-top: 31px; }
+  #quiz-question-card > div:first-child > div:nth-child(2) { margin-top: 38px; }
+  #quiz-question-card > div:first-child > span { margin-top: 10.5px; }
+  #quiz-question-card > div:nth-child(2) { margin-top: 30.5px; min-height: 32px; }
+  #quiz-question-title { margin-top: 25px; line-height: 39px; }
+  #challenge #quiz-pattern-container:not(.hidden) { max-width: 597px; height: 101px; margin-top: 32px; }
   #challenge #quiz-pattern-container > div { width: 78px; height: 78px; }
   #challenge #quiz-options-container { max-width: 597px; margin-top: 50px; justify-content: center; gap: 48px; }
   #challenge #quiz-options-container > .quiz-option:not(.w-full) { width: 78px; height: 78px; }
-  #quiz-question-card > div:last-child { margin-top: 37px; }
+  #quiz-question-card > div:last-child { margin-top: 38px; }
   #challenge #quiz-action-btn { max-width: 597px; height: 64px; }
 
-  #courses .home-services-sub { line-height: 38px; }
-  #courses > div > div:first-child { margin-bottom: 81px; }
-  #courses > div > div:first-child > div:first-child { margin-bottom: 20px; }
-  #courses .home-services { padding-inline: 8px; gap: 24px; }
-  #courses .home-services > a { flex-basis: 270px; height: 115px; min-height: 0; padding-block: 10px; }
-  #courses .home-services h3 { font-size: 14px; margin-bottom: 2px; }
-  #courses .home-services p { font-size: 11.5px; line-height: 1.45; }
+  /* services: heading 111px, 48px to the cards; cards 269 × 125, 14px apart */
+  #courses > div > div:first-child { margin-bottom: 48px; }
+  #courses > div > div:first-child > div:first-child { margin-bottom: 18px; }
+  #courses-title { line-height: 45px !important; }
+  #courses .home-services-sub { line-height: 47.4px; }
+  #courses .home-services { padding-inline: 22px; gap: 14px; flex-wrap: nowrap; }
+  #courses .home-services > a { flex: 1 1 0; max-width: 269px; height: 125px; min-height: 0; padding-block: 8px; }
+  #courses .home-services h3 { font-size: 13px; margin-bottom: 3.6px; white-space: nowrap; }
+  #courses .home-services p { font-size: 12px; line-height: 1.5; }
 
-  #certifications > div > div:first-child { margin-bottom: 49px; }
+  /* accreditations: heading 54px, 48px to the logos (169px circles) */
+  #certifications > div > div:first-child { margin-bottom: 48px; }
+  #certifications-title { line-height: 54px !important; }
   #certifications > div > div:nth-child(2) { padding-block: 0; }
-  #certifications .animate-marquee-right .rounded-full { width: 169px; height: 169px; }
+  #certifications .animate-marquee-right .rounded-full { width: 168.6px; height: 168.6px; }
 
-  #about > div > div:first-child { margin-bottom: 39px; }
-  #testimonials-title { line-height: 36px; }
-  #testimonials-slider { padding-block: 0; }
+  /* reviews: heading 36px, 48px to the cards (270 × 236, 15px apart), 28px to the arrows */
+  #about > div { max-width: 840px; }
+  #about > div > div:first-child { margin-bottom: 48px; }
+  #testimonials-title { line-height: 36px !important; }
+  #testimonials-slider { padding-block: 2.5px; gap: 15px; }
+  #testimonials-slider .testimonial-card { width: calc((100% - 30px) / 3); max-width: none; }
+  #testimonials-slider .testimonial-card > div { height: 235px; min-height: 235px; padding: 28px 14px 19px 48px; }
+  #about .testi-arrows, #about .testi-arrow { margin-top: 0; }
 
-
-  #partners > div > div:first-child { margin-bottom: 40px; }
+  /* partners: heading 45px, 48px to the logos (88px) */
+  #partners > div > div:first-child { margin-bottom: 48px; }
+  #partners-title { line-height: 45px !important; }
   #partners > div > div:nth-child(2) { padding-block: 0; }
   #partners .animate-marquee-right img { max-height: 88px; }
+}
+@media (min-width: 1280px) {
+  .home-layout { --fc-w: 281px; --fc-gap: 0px; max-width: 1244px; }
+  /* panel (Figma 4267:13731) */
+  .free-courses { font-size: 17px; }
+  .free-courses__card { background: #fff; border: 1px solid #bac7d6; border-radius: 16px; box-shadow: 0 2.844px 1.706px rgba(32, 74, 122, 0.1); }
+  .free-courses__head { height: 97px; padding: 26px 8px; font-size: 30px; line-height: 45px; box-sizing: border-box; }
+  .free-courses__list { padding: 42px 39px 0 30px; }
+  .free-courses__item { gap: 8px; padding-bottom: 21px; margin-bottom: 40px; }
+  .free-courses__item:last-child { padding-bottom: 0; margin-bottom: 0; }
+  .free-courses__title { font-size: 22px; line-height: 33px; }
+  .free-courses__date { margin: 0; font-size: 17px; font-weight: 500; line-height: 25.5px; }
+  .free-courses__pill { margin-top: 6px; width: 83px; min-width: 0; height: 34px; padding: 0; font-size: 17px; line-height: 34px; border-radius: 28px; }
+  .free-courses__more { margin: 56px 39px 36px 30px; height: 56px; font-size: 21px; border-width: 1.42px; border-radius: 10px; }
 }
 
 @media (max-width: 639px) {
@@ -745,9 +782,8 @@ body.home-page #main-nav .nav-indicator { left: 50%; right: auto; width: 50px; h
    Every vertical size slides between a compact value (screens ~515px) and the Figma value (screens 850px and up):
    --e = how much taller than 515px the visible screen is (svh = with the browser bars showing). */
 @media (max-width: 767.98px) {
-  body.pt-page { --e: max(0px, 100vh - 515px); padding-top: 6px; }
+  body.pt-page { --e: max(0px, 100vh - 515px); }
   @supports (height: 100svh) { body.pt-page { --e: max(0px, 100svh - 515px); } }
-  body.pt-page #main-header { height: 57px; }   /* 16px from the top, as in Figma */
   body.pt-page #main-content { padding-top: min(16px, 8px + var(--e) * 0.0239); }
   #pt-head { margin-bottom: min(24px, 8px + var(--e) * 0.0478); }
   #pt-reminder { min-height: min(76px, 52px + var(--e) * 0.0716); margin-bottom: min(32px, 8px + var(--e) * 0.0716);

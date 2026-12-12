@@ -11,8 +11,12 @@
   <div class="home-banner__stage">
     <span class="home-banner__block home-banner__block--low" aria-hidden="true"></span>
     <span class="home-banner__block home-banner__block--high" aria-hidden="true"></span>
+    <span class="home-banner__backing" aria-hidden="true"></span>
     <div class="home-banner__photo">
-      <img src="{{ cms_image('home.banner.photo', '/assets/website/images/home-hero/team.jpg') }}" alt="{{ cms('home.banner.photo_alt', 'فريق مركز دار الرؤى للتدريب') }}" fetchpriority="high" decoding="async" />
+      <picture>
+        <source media="(min-width: 1024px)" srcset="{{ cms_image('home.banner.photo_desktop', '/assets/website/images/home-hero/hero-photo.jpg') }}">
+        <img src="{{ cms_image('home.banner.photo', '/assets/website/images/home-hero/team.jpg') }}" alt="{{ cms('home.banner.photo_alt', 'فريق مركز دار الرؤى للتدريب') }}" fetchpriority="high" decoding="async" />
+      </picture>
     </div>
 
     <img src="{{ $heroDir }}/cap-d.svg" alt="" aria-hidden="true" class="home-banner__cap" />

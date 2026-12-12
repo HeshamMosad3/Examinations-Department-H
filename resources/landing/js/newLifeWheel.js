@@ -96,6 +96,16 @@ let axesState = [
 ];
 
 // ألوان وأيقونات تصميم الرئيسية الجديد بنفس ترتيب axesState (fill: القطاع، bg: الخلفية الفاتحة، text: لون الاسم)
+const HOME_LABEL_SHIFT = [
+  [34.5, 18.5],  // الشخصي
+  [3, 12.5],     // الروحاني
+  [7, -5],       // الصحي
+  [29, -13],     // الاجتماعي
+  [-31, -6],     // العائلي
+  [-13, 3],      // الترفيهي
+  [11, -1],      // المالي
+  [-13, 9]       // المهني
+];
 const HOME_AXIS_STYLE = [
   { fill: "#693CC7", bg: "#D9D0ED", text: "#5C3E9B", icon: "personal", iconW: 55, iconH: 55 },
   { fill: "#6262E0", bg: "#D7DBF9", text: "#5B6ECC", icon: "spiritual", iconW: 48, iconH: 39 },
@@ -310,7 +320,9 @@ function getMetrics() {
       iconScale: isMobile ? 1.25 : 1,
       labelGap: 6,
       // الموبايل: مسافة ثابتة بين حافة العجلة وأقرب نقطة في الاسم/الأيقونة (بدل مركز ثابت)، فالكلمات الطويلة ما تدخلش على العجلة
-      equalGap: isMobile
+      equalGap: isMobile,
+      // الديسكتوب (Figma 4267:13667): كل اسم+أيقونة مزاح عن مكانه على الدائرة بالبكسل ده (س، ص) بترتيب المحاور
+      labelShift: isMobile ? null : HOME_LABEL_SHIFT
     };
   }
   return {
@@ -654,6 +666,10 @@ function updateWheelGeometry() {
         labelRadius = SETTINGS.outerRadius + 8 + halfW * Math.abs(u.x) + halfH * Math.abs(u.y);
       }
       const pos = polarToCartesian(cx, cy, labelRadius, mid);
+      if (metrics.labelShift) {
+        pos.x += metrics.labelShift[i][0];
+        pos.y += metrics.labelShift[i][1];
+      }
       const top = pos.y - (lineH + metrics.labelGap + iconH) / 2;
 
       if (el.text) {
