@@ -170,16 +170,24 @@
             return true;
         }
 
+        // On leaving a box, check it only once the visitor typed in it, it has a value, or they pressed submit
+        // (the first box has autofocus, so checking every blur showed "required" before they typed anything)
+        let submitted = false;
+        const edited = new Set();
+        const shouldCheck = (input) => submitted || edited.has(input.id) || input.value.trim() !== '';
+
         pass.addEventListener('input', () => {
+            edited.add(pass.id);
             clearFieldError('password');
             if (passConfirm.value) validatePassConfirm();
         });
-        pass.addEventListener('blur', validatePass);
+        pass.addEventListener('blur', () => { if (shouldCheck(pass)) validatePass(); });
 
-        passConfirm.addEventListener('input', () => clearFieldError('password_confirmation'));
-        passConfirm.addEventListener('blur', validatePassConfirm);
+        passConfirm.addEventListener('input', () => { edited.add(passConfirm.id); clearFieldError('password_confirmation'); });
+        passConfirm.addEventListener('blur', () => { if (shouldCheck(passConfirm)) validatePassConfirm(); });
 
         form.addEventListener('submit', (e) => {
+            submitted = true;
             const v1 = validatePass();
             const v2 = validatePassConfirm();
             if (!v1 || !v2) {

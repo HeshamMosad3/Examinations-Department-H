@@ -3,8 +3,8 @@
     $name = $field['name'];
     $selectedLabel = $field['options'][$value] ?? null;
 @endphp
-<div class="flex flex-col gap-1.5 max-sm:gap-[14px] relative" id="group-{{ $name }}" data-dropdown>
-    <label id="label-{{ $name }}" class="text-[#262626] font-medium text-[16px] flex items-center gap-1 max-sm:items-start max-sm:text-[14px] max-sm:leading-[20px]">
+<div class="flex flex-col gap-1.5 sm:gap-3 max-sm:gap-[14px] relative" id="group-{{ $name }}" data-dropdown>
+    <label id="label-{{ $name }}" class="text-[#262626] font-medium text-[16px] sm:leading-[20px] flex items-center gap-1 max-sm:items-start max-sm:text-[14px] max-sm:leading-[20px]">
         {{ $field['label'] }}
         @if ($field['required'])<span class="text-[#E53935] font-bold text-xs max-sm:hidden">*</span><img src="/images/auth/quick/asterisk.svg" alt="" aria-hidden="true" width="10" height="10" class="sm:hidden" />@endif
     </label>
@@ -45,7 +45,7 @@
         <div class="{{ $flags ? 'max-h-[250px] overflow-y-auto custom-dropdown-scroll bg-white border border-[#E2E8F0] rounded-[8px] divide-y divide-gray-100' : '' }}">
             @foreach ($field['options'] as $optValue => $optLabel)
                 <div
-                    class="px-4 {{ $flags ? 'h-[48px]' : 'h-[52px]' }} flex items-center justify-between cursor-pointer transition-colors {{ (string) $value === (string) $optValue ? 'bg-[#E6F2FA] text-[#3777A9]' : 'text-[#262626] hover:bg-[#F8FAFC]' }}"
+                    class="px-4 {{ $flags ? 'h-[48px]' : 'h-[52px]' }} flex items-center justify-between cursor-pointer transition-colors {{ (string) $value === (string) $optValue ? 'bg-[#E6F2FA] text-[#204A7A]' : 'text-[#262626] hover:bg-[#F8FAFC]' }}"
                     data-value="{{ $optValue }}"
                     data-label="{{ $optLabel }}"
                     @if ($flags) data-flag="{{ $flags[$optValue] }}" @endif
@@ -57,7 +57,7 @@
                         @if ($flags)<img src="{{ $flags[$optValue] }}" alt="" class="w-[22px] h-[22px] rounded-full object-cover shadow-xs" />@endif
                         <span class="font-semibold {{ $flags ? 'text-[15px]' : 'text-[16px]' }}">{{ $optLabel }}</span>
                     </span>
-                    <i class="fa-solid fa-check text-[#3777A9] text-xs {{ (string) $value === (string) $optValue ? '' : 'hidden' }}" data-dropdown-check></i>
+                    <i class="fa-solid fa-check text-[#204A7A] text-xs {{ (string) $value === (string) $optValue ? '' : 'hidden' }}" data-dropdown-check></i>
                 </div>
             @endforeach
         </div>

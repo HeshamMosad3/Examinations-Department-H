@@ -117,10 +117,14 @@
             return true;
         }
 
-        emailInput.addEventListener('input', () => clearFieldError('email'));
-        emailInput.addEventListener('blur', validateEmail);
+        // On leaving the (autofocused) box, check it only once the visitor typed in it, it has a value, or they pressed submit
+        let submitted = false;
+        let edited = false;
+        emailInput.addEventListener('input', () => { edited = true; clearFieldError('email'); });
+        emailInput.addEventListener('blur', () => { if (submitted || edited || emailInput.value.trim() !== '') validateEmail(); });
 
         form.addEventListener('submit', (e) => {
+            submitted = true;
             if (!validateEmail()) {
                 e.preventDefault();
                 emailInput.focus();

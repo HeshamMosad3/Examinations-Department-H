@@ -4,9 +4,10 @@
 
 @section('body_class', 'lg:h-auto lg:overflow-y-auto')
 @section('wrapper_class', 'lg:h-auto')
-@section('grid_class', 'lg:items-start')
-@section('aside_class', 'lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)]')
-@section('main_class', 'max-sm:!px-1') {{-- Figma phone: the form is 361 wide (16px sides) --}}
+@section('grid_class', 'lg:items-start min-[1440px]:items-stretch')
+{{-- 1440+: the panel runs the whole page height as in Figma 3362:4992 (604 x 1410), not a sticky screen-high card --}}
+@section('aside_class', 'lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)] min-[1440px]:static min-[1440px]:h-auto')
+@section('main_class', 'max-sm:!px-1 min-[1440px]:justify-start min-[1440px]:px-0 min-[1440px]:pt-[62px] min-[1440px]:pb-[56px]') {{-- Figma phone: the form is 361 wide (16px sides); 1440+: logo 90px from the top (Figma 3362:4950) --}}
 
 @php
     // الحقول وترتيبها وقواعدها من لوحة الإدارة (App\Services\Website\Auth\RegisterForm)
@@ -16,9 +17,9 @@
 @endphp
 
 @section('content')
-<div class="w-full max-w-[680px] py-2 lg:py-4">
-    <!-- Header: Logo, Title, Subtitle -->
-    <div class="flex flex-col items-center text-center mb-8">
+<div class="w-full max-w-[680px] min-[1440px]:max-w-[686px] py-2 lg:py-4 min-[1440px]:py-0">
+    <!-- Header: Logo, Title, Subtitle (Figma desktop: logo 24 title 8 subtitle 14 line, then 64 to the form) -->
+    <div class="flex flex-col items-center text-center mb-8 sm:mb-16">
         <a href="{{ route('home') }}" class="relative block overflow-hidden w-[98px] h-[98px] shrink-0 mb-4 sm:mb-6 transition-transform hover:scale-105">
             <img src="{{ cms_image('auth.common.logo', '/images/auth/auth-logo-form.png') }}" alt="{{ cms('auth.common.logo_alt', 'دار الرؤى') }}" class="absolute max-w-none object-contain" style="width:124.76%;height:119.09%;left:-12.38%;top:-11.82%" />
         </a>
@@ -28,7 +29,7 @@
         <p class="text-[#565656] font-medium text-[16px] sm:text-[17px]">
             {{ cms('auth.register.subtitle', 'أهلًا بك! أنشئ حسابك وابدأ رحلتك مع دار الرؤى.') }}
         </p>
-        <div class="w-full h-[1px] bg-[#E9E9E9] mt-6"></div>
+        <div class="w-full h-[1px] bg-[#E9E9E9] mt-6 sm:mt-[14px]"></div>
     </div>
 
     @if($errors->any())
@@ -46,14 +47,15 @@
     @endif
 
     <!-- Register Form -->
-    <form id="register-form" method="POST" action="{{ route('register.post') }}" novalidate class="flex flex-col gap-5">
+    <form id="register-form" method="POST" action="{{ route('register.post') }}" novalidate class="flex flex-col gap-5 sm:gap-8">
         @csrf
 
         @if(request()->filled('next'))
             <input type="hidden" name="next" value="{{ request('next') }}">
         @endif
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-5">
+        {{-- Figma desktop: two 315px fields 55px apart, rows 32px apart --}}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-[55px] sm:gap-y-8">
             @foreach ($fields as $name => $field)
                 @php $span = $field['full'] ? 'sm:col-span-2' : ''; @endphp
 
@@ -101,8 +103,8 @@
 
         @if (cms_flag('auth.register.show_remember', '1'))
             <!-- Remember Me Checkbox -->
-            <div class="flex items-center gap-2 pt-1">
-                <label class="flex items-center gap-2 cursor-pointer select-none">
+            <div class="flex items-center gap-2 pt-1 sm:pt-0 sm:leading-[1.2]">
+                <label class="flex items-center gap-2 sm:gap-[10px] cursor-pointer select-none">
                     <input
                         type="checkbox"
                         name="remember"
@@ -118,15 +120,15 @@
         <!-- Submit Button -->
         <button
             type="submit"
-            class="w-full h-[56px] rounded-[10px] bg-[#204A7A] hover:bg-[#163558] text-[#F6F6F6] font-semibold text-[18px] sm:text-[20px] transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center mt-2"
+            class="w-full h-[56px] rounded-[10px] bg-[#204A7A] hover:bg-[#163558] text-[#F6F6F6] font-semibold text-[18px] sm:text-[21px] transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center mt-2 sm:mt-4"
         >
             {{ cms('auth.register.submit', 'إنشاء حساب جديد') }}
         </button>
 
-        <!-- Login Link (phones: Figma 4248:16893 — 14px; desktop: Figma 3362:4985 — 18px, link #2963C1, 6px apart) -->
-        <div class="mt-4 max-sm:mt-3 flex items-center justify-center gap-[4px] sm:gap-[6px] min-h-[26px] sm:min-h-[31px] leading-[1.2]">
+        <!-- Login Link (phones: Figma 4248:16893 — 14px; desktop: Figma 3362:4985 — 18px, link primary #204A7A, 6px apart, 32px under the button) -->
+        <div class="max-sm:mt-3 flex items-center justify-center gap-[4px] sm:gap-[6px] min-h-[26px] sm:min-h-[31px] leading-[1.2]">
             <span class="text-[#515151] font-normal text-[14px] sm:text-[18px]">{{ cms('auth.register.have_account', 'هل لديك حساب؟') }}</span>
-            <a href="{{ route('login', request()->only('next')) }}" class="text-[#204A7A] sm:text-[#2963C1] hover:underline font-semibold text-[14px] sm:text-[18px]">
+            <a href="{{ route('login', request()->only('next')) }}" class="text-[#204A7A] hover:underline font-semibold text-[14px] sm:text-[18px]">
                 {{ cms('auth.register.login_link', 'تسجيل دخول') }}
             </a>
         </div>
@@ -185,7 +187,7 @@
                     dd.options.forEach((o) => {
                         const selected = o === opt;
                         o.classList.toggle('bg-[#E6F2FA]', selected);
-                        o.classList.toggle('text-[#3777A9]', selected);
+                        o.classList.toggle('text-[#204A7A]', selected);
                         o.classList.toggle('text-[#262626]', !selected);
                         o.setAttribute('aria-selected', selected ? 'true' : 'false');
                         o.querySelector('[data-dropdown-check]').classList.toggle('hidden', !selected);
@@ -292,24 +294,34 @@
             return true;
         }
 
+        // On leaving a field, check it only once the visitor has typed in it (or it has a value, or they already
+        // pressed submit): the first field has autofocus, so checking every blur showed "required" on an untouched
+        // field as soon as they clicked anywhere or switched browser tab.
+        let submitted = false;
+        const edited = new Set();
+        const shouldCheck = (id, input) => submitted || edited.has(id) || input.value.trim() !== '';
+
         window.REGISTER_RULES.forEach((rule) => {
             const input = document.getElementById(rule.name);
             if (!input || input.type === 'hidden') return;
             input.addEventListener('input', () => {
+                edited.add(rule.name);
                 clearFieldError(rule.name);
                 const confirm = document.getElementById(`${rule.name}_confirmation`);
                 if (confirm && confirm.value) validateConfirm(rule);
             });
-            input.addEventListener('blur', () => validate(rule));
+            input.addEventListener('blur', () => { if (shouldCheck(rule.name, input)) validate(rule); });
 
             const confirm = document.getElementById(`${rule.name}_confirmation`);
             if (confirm) {
-                confirm.addEventListener('input', () => clearFieldError(`${rule.name}_confirmation`));
-                confirm.addEventListener('blur', () => validateConfirm(rule));
+                const confirmId = `${rule.name}_confirmation`;
+                confirm.addEventListener('input', () => { edited.add(confirmId); clearFieldError(confirmId); });
+                confirm.addEventListener('blur', () => { if (shouldCheck(confirmId, confirm)) validateConfirm(rule); });
             }
         });
 
         regForm.addEventListener('submit', (e) => {
+            submitted = true;
             let firstFailed = null;
             window.REGISTER_RULES.forEach((rule) => {
                 const ok = validate(rule);

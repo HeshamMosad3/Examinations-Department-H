@@ -1,7 +1,7 @@
 {{-- حقل واحد في فورم إنشاء حساب: $name, $label, $placeholder, $type (text|email|digits|password), $required, $value, $prefix, $prefixFlag, $autofocus --}}
 {{-- phones (< 640px): Figma 4248:16880 — 14px label, 10px asterisk, 14px to the box; +966 box 96 wide on the right, number at the left --}}
-<div class="flex flex-col gap-1.5 max-sm:gap-[14px]" id="group-{{ $name }}">
-    <label for="{{ $name }}" class="text-[#262626] font-medium text-[16px] flex items-center gap-1 max-sm:items-start max-sm:text-[14px] max-sm:leading-[20px]">
+<div class="flex flex-col gap-1.5 sm:gap-3 max-sm:gap-[14px]" id="group-{{ $name }}">
+    <label for="{{ $name }}" class="text-[#262626] font-medium text-[16px] sm:leading-[20px] flex items-center gap-1 max-sm:items-start max-sm:text-[14px] max-sm:leading-[20px]">
         {{ $label }}
         @if ($required)<span class="text-[#E53935] font-bold text-xs hidden">*</span><img src="/images/auth/quick/asterisk.svg" alt="" aria-hidden="true" width="10" height="10" />@endif
     </label>

@@ -40,6 +40,8 @@
         }
         /* phones: an empty (hidden) error line takes no room, so a field is label 20 + 14 + box 56 = 90 as in Figma */
         @@media (max-width: 639px) { .field-error-msg.hidden { display: none; } }
+        /* login / register on wider screens too: the empty error line adds no gap, so label 20 + 12 + box 56 as in Figma */
+        #login-form .field-error-msg.hidden, #register-form .field-error-msg.hidden { display: none; }
         .field-error-msg {
             color: #E53935;
             font-size: 13px;
@@ -71,29 +73,31 @@
         }
     </style>
 </head>
-<body class="bg-[#F5F5F5] min-h-screen flex flex-col justify-center p-3 sm:p-5 lg:p-6 xl:p-8 antialiased selection:bg-[#204A7A] selection:text-white @yield('body_class', '')">
-    <div class="w-full my-auto max-w-[1440px] mx-auto flex items-stretch justify-center @yield('wrapper_class', '')">
-        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-12 items-stretch @yield('grid_class', '')">
-            
+<body class="bg-[#F5F5F5] min-h-screen flex flex-col justify-center p-3 sm:p-5 lg:p-6 xl:p-8 min-[1440px]:p-0 antialiased selection:bg-[#204A7A] selection:text-white @yield('body_class', '')">
+    {{-- 1440 and wider: the Figma frame (3362:5176 / 3362:4949) — panel 604 wide at 17px / 28px, form column 686 wide with 64px on the right --}}
+    <div class="w-full my-auto max-w-[1440px] mx-auto flex items-stretch justify-center min-[1440px]:pt-[28px] min-[1440px]:pb-[28px] min-[1440px]:pl-[17px] min-[1440px]:pr-[64px] @yield('wrapper_class', '')">
+        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-12 items-stretch min-[1440px]:grid-cols-[minmax(0,1fr)_604px] min-[1440px]:gap-[69px] @yield('grid_class', '')">
+
             <!-- Form Section (Col 7 on LG/XL: Centered, clean, naturally scrollable) -->
-            <main class="w-full lg:col-span-7 flex flex-col justify-center items-center px-2 sm:px-6 py-4 @yield('main_class', '')">
+            <main class="w-full lg:col-span-7 min-[1440px]:col-span-1 flex flex-col justify-center items-center px-2 sm:px-6 py-4 @yield('main_class', '')">
                 @yield('content')
             </main>
 
             <!-- Brand Side Banner (Figma: Full Height of the UI card area, 604px width, 30px rounded) -->
-            <aside class="hidden lg:flex lg:col-span-5 w-full max-w-[560px] xl:max-w-[604px] min-h-[700px] h-full mx-auto shrink-0 rounded-[20px] xl:rounded-[30px] bg-[#204A7A] text-white p-6 xl:p-10 shadow-[0px_4px_7px_1px_rgba(0,0,0,0.21)] relative overflow-hidden flex-col items-center justify-between text-center select-none py-12 @yield('aside_class', '')">
-                <!-- Top Decorative Vector (Exact Figma coordinates: top left) -->
-                <img src="{{ cms_image('auth.common.decor_top_image', '/images/auth/auth-decor-top.svg') }}" alt="" aria-hidden="true" class="absolute top-[28px] left-[14px] w-[135px] xl:w-[148px] max-w-[148px] pointer-events-none select-none opacity-90" />
-                
-                <!-- Bottom Decorative Vector (Exact Figma coordinates: bottom right) -->
-                <img src="{{ cms_image('auth.common.decor_bottom_image', '/images/auth/auth-decor-bottom.svg') }}" alt="" aria-hidden="true" class="absolute bottom-[28px] right-[14px] w-[135px] xl:w-[148px] max-w-[148px] pointer-events-none select-none opacity-90" />
+            {{-- 1440+: as tall as the page less 28px top and bottom; logo 222px from the panel top, title 111px under the logo (Figma 3362:5207) --}}
+            <aside class="hidden lg:flex lg:col-span-5 min-[1440px]:col-span-1 w-full max-w-[560px] xl:max-w-[604px] min-h-[700px] min-[1440px]:min-h-[calc(100vh-56px)] h-full mx-auto shrink-0 rounded-[20px] xl:rounded-[30px] bg-[#204A7A] text-white p-6 xl:p-10 min-[1440px]:p-0 shadow-[0px_4px_7px_1px_rgba(0,0,0,0.21)] relative overflow-hidden flex-col items-center justify-between min-[1440px]:justify-start text-center select-none py-12 @yield('aside_class', '')">
+                <!-- Top Decorative Vector (Figma: 13px from the left, 37px from the top) -->
+                <img src="{{ cms_image('auth.common.decor_top_image', '/images/auth/auth-decor-top.svg') }}" alt="" aria-hidden="true" class="absolute top-[28px] left-[14px] min-[1440px]:top-[37px] min-[1440px]:left-[13px] w-[135px] xl:w-[148px] max-w-[148px] pointer-events-none select-none opacity-90" />
+
+                <!-- Bottom Decorative Vector (Figma: 25px from the right, 26px from the bottom) -->
+                <img src="{{ cms_image('auth.common.decor_bottom_image', '/images/auth/auth-decor-bottom.svg') }}" alt="" aria-hidden="true" class="absolute bottom-[28px] right-[14px] min-[1440px]:bottom-[26px] min-[1440px]:right-[25px] w-[135px] xl:w-[148px] max-w-[148px] pointer-events-none select-none opacity-90" />
 
                 <!-- Top Spacer -->
-                <div class="h-4"></div>
+                <div class="h-4 min-[1440px]:hidden"></div>
 
                 <!-- Center Logo & Slogan (Figma: 169x171px logo, 36px bold title, 21px medium subtitle) -->
-                <div class="flex flex-col items-center my-auto z-10 max-w-[450px] xl:max-w-[467px] px-2">
-                    <div class="w-[140px] h-[140px] xl:w-[169px] xl:h-[171px] max-w-[169px] max-h-[171px] mb-6 xl:mb-[56px] flex items-center justify-center overflow-hidden">
+                <div class="flex flex-col items-center my-auto min-[1440px]:my-0 min-[1440px]:mt-[222px] z-10 max-w-[450px] xl:max-w-[467px] px-2">
+                    <div class="w-[140px] h-[140px] xl:w-[169px] xl:h-[171px] max-w-[169px] max-h-[171px] mb-6 xl:mb-[56px] min-[1440px]:mb-[111px] flex items-center justify-center overflow-hidden">
                         <img src="{{ cms_image('auth.common.panel_logo', '/images/auth/auth-logo.png') }}" alt="{{ cms('auth.common.site_title', 'دار الرؤى للتدريب') }}" class="w-full h-full object-contain object-bottom" />
                     </div>
                     
@@ -107,7 +111,7 @@
                 </div>
 
                 <!-- Footer Badge -->
-                <div class="text-[#DDDDDD]/70 text-sm font-medium z-10 pb-1">
+                <div class="text-[#DDDDDD]/70 text-sm font-medium z-10 pb-1 min-[1440px]:mt-auto min-[1440px]:mb-6">
                     {{ cms('auth.common.copyright', 'دار الرؤى للتدريب') }} © {{ date('Y') }}
                 </div>
             </aside>

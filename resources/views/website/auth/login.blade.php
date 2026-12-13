@@ -2,22 +2,22 @@
 
 @section('title', cms('auth.login.page_title', 'تسجيل الدخول — دار الرؤى'))
 
-@section('main_class', 'max-sm:!px-1') {{-- Figma phone: the form is 361 wide (16px sides) --}}
+@section('main_class', 'max-sm:!px-1 min-[1440px]:justify-start min-[1440px]:px-0 min-[1440px]:pt-[37px] min-[1440px]:pb-0') {{-- Figma phone: the form is 361 wide (16px sides); 1440+: logo 65px from the top (Figma 3362:5177) --}}
 
 @section('content')
-<div class="w-full max-w-[580px]">
-    <!-- Header: Logo, Title, Subtitle -->
-    <div class="flex flex-col items-center text-center mb-6 lg:mb-6">
+<div class="w-full max-w-[580px] min-[1440px]:max-w-[686px]">
+    <!-- Header: Logo, Title, Subtitle (Figma desktop: logo 24 title 8 subtitle 14 line, then 64 to the form) -->
+    <div class="flex flex-col items-center text-center mb-6 sm:mb-16">
         <a href="{{ route('home') }}" class="relative block overflow-hidden w-[98px] h-[98px] shrink-0 mb-3 sm:mb-6 transition-transform hover:scale-105">
             <img src="{{ cms_image('auth.common.logo', '/images/auth/auth-logo-form.png') }}" alt="{{ cms('auth.common.logo_alt', 'دار الرؤى') }}" class="absolute max-w-none object-contain" style="width:124.76%;height:119.09%;left:-12.38%;top:-11.82%" />
         </a>
-        <h1 class="text-[#204A7A] font-bold text-[28px] sm:text-[25px] leading-tight sm:leading-[35px] mb-1.5">
+        <h1 class="text-[#204A7A] font-bold text-[28px] sm:text-[25px] leading-tight sm:leading-[35px] mb-1.5 sm:mb-2">
             {{ cms('auth.login.title', 'تسجيل الدخول') }}
         </h1>
         <p class="text-[#565656] font-medium text-[16px] sm:text-[17px]">
             {{ cms('auth.login.subtitle', 'مرحباً بعودتك! أدخل بياناتك للمتابعة.') }}
         </p>
-        <div class="w-full h-[1px] bg-[#E9E9E9] mt-4"></div>
+        <div class="w-full h-[1px] bg-[#E9E9E9] mt-4 sm:mt-[14px]"></div>
     </div>
 
     @if($errors->any())
@@ -42,7 +42,7 @@
     @endif
 
     <!-- Login Form -->
-    <form id="login-form" method="POST" action="{{ route('login.post') }}" novalidate class="flex flex-col gap-5">
+    <form id="login-form" method="POST" action="{{ route('login.post') }}" novalidate class="flex flex-col gap-5 sm:gap-8">
         @csrf
 
         @if(request()->filled('next'))
@@ -50,8 +50,8 @@
         @endif
 
         <!-- Email -->
-        <div class="flex flex-col gap-1.5" id="group-email">
-            <label for="email" class="text-[#262626] font-medium text-[16px] flex items-center gap-1">
+        <div class="flex flex-col gap-1.5 sm:gap-3" id="group-email">
+            <label for="email" class="text-[#262626] font-medium text-[16px] sm:leading-[20px] flex items-center gap-1">
                 {{ cms('auth.login.email_label', 'البريد الإلكتروني') }}
                 <span class="text-[#E53935] font-bold text-xs">*</span>
             </label>
@@ -72,8 +72,8 @@
         </div>
 
         <!-- Password -->
-        <div class="flex flex-col gap-1.5" id="group-password">
-            <label for="password" class="text-[#262626] font-medium text-[16px] flex items-center gap-1">
+        <div class="flex flex-col gap-1.5 sm:gap-3" id="group-password">
+            <label for="password" class="text-[#262626] font-medium text-[16px] sm:leading-[20px] flex items-center gap-1">
                 {{ cms('auth.login.password_label', 'كلمة المرور') }}
                 <span class="text-[#E53935] font-bold text-xs">*</span>
             </label>
@@ -99,8 +99,8 @@
         </div>
 
         <!-- Remember me & Forgot Password -->
-        <div class="flex items-center justify-between pt-1">
-            <label class="flex items-center gap-2 cursor-pointer select-none">
+        <div class="flex items-center justify-between pt-1 sm:pt-0 sm:leading-[1.2]">
+            <label class="flex items-center gap-2 sm:gap-[10px] cursor-pointer select-none">
                 <input 
                     type="checkbox" 
                     name="remember" 
@@ -111,7 +111,7 @@
                 <span class="text-[#565656] font-medium text-[16px]">{{ cms('auth.login.remember', 'تذكرني') }}</span>
             </label>
 
-            <a href="{{ route('password.request') }}" class="text-[#204A7A] sm:text-[#2963C1] hover:underline font-semibold text-[16px]">
+            <a href="{{ route('password.request') }}" class="text-[#204A7A] hover:underline font-semibold text-[16px]">
                 {{ cms('auth.login.forgot_link', 'هل نسيت كلمة المرور؟') }}
             </a>
         </div>
@@ -119,15 +119,15 @@
         <!-- Submit Button -->
         <button 
             type="submit" 
-            class="w-full h-[56px] rounded-[10px] bg-[#204A7A] hover:bg-[#163558] text-[#F6F6F6] font-semibold text-[18px] sm:text-[20px] transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center mt-2"
+            class="w-full h-[56px] rounded-[10px] bg-[#204A7A] hover:bg-[#163558] text-[#F6F6F6] font-semibold text-[18px] sm:text-[21px] transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center mt-2 sm:mt-4"
         >
             {{ cms('auth.login.submit', 'تسجيل الدخول') }}
         </button>
 
-        <!-- Register Link (phones: Figma 4248:16923 — 14px; desktop: Figma 3362:5200 — 18px, link #2963C1, 6px apart, no underline) -->
-        <div class="mt-3 flex items-center justify-center gap-[4px] sm:gap-[6px] min-h-[26px] sm:min-h-[34px] leading-[1.2]">
+        <!-- Register Link (phones: Figma 4248:16923 — 14px; desktop: Figma 3362:5200 — 18px, link primary #204A7A, 6px apart, no underline, 32px under the button) -->
+        <div class="mt-3 sm:mt-0 flex items-center justify-center gap-[4px] sm:gap-[6px] min-h-[26px] sm:min-h-[34px] leading-[1.2]">
             <span class="text-[#515151] font-normal text-[14px] sm:text-[18px]">{{ cms('auth.login.no_account_mobile', 'ليس لديك حساب؟') }}</span>
-            <a href="{{ route('register', request()->only('next')) }}" class="text-[#204A7A] sm:text-[#2963C1] hover:underline font-semibold text-[14px] sm:text-[18px]">
+            <a href="{{ route('register', request()->only('next')) }}" class="text-[#204A7A] hover:underline font-semibold text-[14px] sm:text-[18px]">
                 {{ cms('auth.login.register_link_mobile', 'إنشاء حساب جديد') }}
             </a>
         </div>
@@ -187,12 +187,20 @@
             return true;
         }
 
-        emailInput.addEventListener('input', () => clearFieldError('email'));
-        emailInput.addEventListener('blur', validateEmail);
-        passwordInput.addEventListener('input', () => clearFieldError('password'));
-        passwordInput.addEventListener('blur', validatePassword);
+        // On leaving a field, check it only once the visitor has typed in it (or it has a value, or they already
+        // pressed submit). The email box has autofocus, so checking every blur showed «البريد الإلكتروني مطلوب»
+        // as soon as they clicked anywhere, opened the register link or switched browser tab without typing.
+        let submitted = false;
+        const edited = new Set();
+        const shouldCheck = (field, input) => submitted || edited.has(field) || input.value.trim() !== '';
+
+        emailInput.addEventListener('input', () => { edited.add('email'); clearFieldError('email'); });
+        emailInput.addEventListener('blur', () => { if (shouldCheck('email', emailInput)) validateEmail(); });
+        passwordInput.addEventListener('input', () => { edited.add('password'); clearFieldError('password'); });
+        passwordInput.addEventListener('blur', () => { if (shouldCheck('password', passwordInput)) validatePassword(); });
 
         form.addEventListener('submit', (e) => {
+            submitted = true;
             const isEmailValid = validateEmail();
             const isPasswordValid = validatePassword();
 
