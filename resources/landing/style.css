@@ -393,7 +393,7 @@ body:has(#main-header) { padding-top: 0; }
 .home-banner__block { width: calc(157 * var(--u)); height: calc(79 * var(--u)); background: #deebfa; border-radius: calc(3 * var(--u)) calc(12 * var(--u)); }
 .home-banner__block--low { left: calc(32 * var(--u)); top: calc(153 * var(--u)); }
 .home-banner__block--high { left: calc(206 * var(--u)); top: calc(90 * var(--u)); }
-.home-banner__photo { left: calc(41 * var(--u)); top: calc(96 * var(--u)); width: calc(314 * var(--u)); height: calc(129 * var(--u)); border-radius: calc(8 * var(--u)); overflow: hidden; }
+.home-banner__photo { left: calc(41 * var(--u)); top: calc(96 * var(--u)); width: calc(314 * var(--u)); height: calc(129 * var(--u)); border: calc(2 * var(--u)) solid rgba(255, 255, 255, 0.96); border-radius: calc(30.66 * var(--u)); box-sizing: border-box; overflow: hidden; }   /* Figma phone 4281:13691: 30.66 corners, 2px white edge — as round as desktop */
 .home-banner__photo picture { display: block; width: 100%; height: 100%; }
 .home-banner__photo img { width: 100%; height: 100%; object-fit: cover; }
 .home-banner__photo::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.1); }
