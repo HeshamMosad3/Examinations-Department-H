@@ -52,11 +52,7 @@
           "contactType": "customer service",
           "availableLanguage": "Arabic"
         },
-        "sameAs": [
-          "https://twitter.com/",
-          "https://instagram.com/",
-          "https://youtube.com/"
-        ]
+        "sameAs": {!! json_encode(array_values(array_filter([config('social.facebook'), config('social.instagram'), config('social.x'), config('social.linkedin')])), JSON_UNESCAPED_SLASHES) !!}
       },
       {
         "@@type": "WebSite",

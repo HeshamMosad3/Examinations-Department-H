@@ -21,14 +21,14 @@
           {{ cms('global.footer.tagline', 'مع دار الرؤى للتدريب... نصنع مستقبلك بخبرات علمية ومهارات عملية.') }}
         </p>
         <div class="flex items-center gap-[14px]">
-          <a href="{{ cms_url('global.footer.x_url', '#') }}" aria-label="حساب دار الرؤى للتدريب على منصة إكس" rel="noopener noreferrer" class="size-[31px] rounded-[5px] hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6B844]">
+          <a href="{{ cms_url('global.footer.x_url', config('social.x')) }}" aria-label="حساب دار الرؤى للتدريب على منصة إكس" target="_blank" rel="noopener noreferrer" class="size-[31px] rounded-[5px] hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6B844]">
             <img src="{{ $fi }}/x.svg" alt="" class="size-[31px]" aria-hidden="true" />
           </a>
-          <a href="{{ cms_url('global.footer.instagram_url', '#') }}" aria-label="حساب دار الرؤى للتدريب على إنستغرام" rel="noopener noreferrer" class="size-[31px] rounded-[5px] border border-[#ddd] hover:border-[#E6B844] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6B844]">
+          <a href="{{ cms_url('global.footer.instagram_url', config('social.instagram')) }}" aria-label="حساب دار الرؤى للتدريب على إنستغرام" target="_blank" rel="noopener noreferrer" class="size-[31px] rounded-[5px] border border-[#ddd] hover:border-[#E6B844] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6B844]">
             <img src="{{ $fi }}/instagram.svg" alt="" class="size-[20px]" aria-hidden="true" />
           </a>
-          <a href="{{ cms_url('global.footer.youtube_url', '#') }}" aria-label="قناة دار الرؤى للتدريب على يوتيوب" rel="noopener noreferrer" class="size-[31px] rounded-[5px] border border-[#ddd] hover:border-[#E6B844] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6B844]">
-            <img src="{{ $fi }}/youtube.svg" alt="" class="size-[20px]" aria-hidden="true" />
+          <a href="{{ cms_url('global.footer.facebook_url', config('social.facebook')) }}" aria-label="صفحة دار الرؤى للتدريب على فيسبوك" target="_blank" rel="noopener noreferrer" class="size-[31px] rounded-[5px] border border-[#ddd] hover:border-[#E6B844] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6B844]">
+            <img src="{{ $fi }}/facebook.svg" alt="" class="size-[20px]" aria-hidden="true" />
           </a>
         </div>
       </div>

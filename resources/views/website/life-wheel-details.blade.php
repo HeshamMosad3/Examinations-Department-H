@@ -232,13 +232,13 @@
             </div>
           </div>
           <div class="flex gap-[14px] items-center relative shrink-0">
-            <a href="{{ cms_url('global.footer.youtube_url', '#') }}" aria-label="قناة دار الرؤى للتدريب على يوتيوب" rel="noopener noreferrer" class="border border-[#ddd] border-solid flex flex-col items-center justify-center px-[7px] py-[9px] relative rounded-[5px] shrink-0 size-[31px]">
-              <span class="relative shrink-0 size-[20px]"><img alt="" class="absolute block inset-0 max-w-none size-full" src="{{ $d }}/social-youtube.svg" /></span>
+            <a href="{{ cms_url('global.footer.facebook_url', config('social.facebook')) }}" aria-label="صفحة دار الرؤى للتدريب على فيسبوك" target="_blank" rel="noopener noreferrer" class="border border-[#ddd] border-solid flex flex-col items-center justify-center px-[7px] py-[9px] relative rounded-[5px] shrink-0 size-[31px]">
+              <span class="relative shrink-0 size-[20px]"><img alt="" class="absolute block inset-0 max-w-none size-full" src="{{ $d }}/social-facebook.svg" /></span>
             </a>
-            <a href="{{ cms_url('global.footer.instagram_url', '#') }}" aria-label="حساب دار الرؤى للتدريب على إنستغرام" rel="noopener noreferrer" class="border border-[#ddd] border-solid flex flex-col items-center justify-center px-[7px] py-[9px] relative rounded-[5px] shrink-0 size-[31px]">
+            <a href="{{ cms_url('global.footer.instagram_url', config('social.instagram')) }}" aria-label="حساب دار الرؤى للتدريب على إنستغرام" target="_blank" rel="noopener noreferrer" class="border border-[#ddd] border-solid flex flex-col items-center justify-center px-[7px] py-[9px] relative rounded-[5px] shrink-0 size-[31px]">
               <span class="relative shrink-0 size-[20px]"><img alt="" class="absolute block inset-0 max-w-none size-full" src="{{ $d }}/social-instagram.svg" /></span>
             </a>
-            <a href="{{ cms_url('global.footer.x_url', '#') }}" aria-label="حساب دار الرؤى للتدريب على منصة إكس" rel="noopener noreferrer" class="relative shrink-0 size-[31px]">
+            <a href="{{ cms_url('global.footer.x_url', config('social.x')) }}" aria-label="حساب دار الرؤى للتدريب على منصة إكس" target="_blank" rel="noopener noreferrer" class="relative shrink-0 size-[31px]">
               <img alt="" class="absolute block inset-0 max-w-none size-full" src="{{ $d }}/social-twitter.svg" />
             </a>
           </div>
