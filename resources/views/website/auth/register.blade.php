@@ -4,7 +4,7 @@
 
 @section('body_class', 'lg:h-auto lg:overflow-y-auto')
 @section('wrapper_class', 'lg:h-auto')
-{{-- the panel runs the whole page height (as in Figma 3362:4992, 604 x 1410), not a sticky screen-high card --}}
+@section('aside_class', 'auth-panel--sticky') {{-- the side panel is a screen-high card that stays in view while the form scrolls (styles in layouts/auth) --}}
 @section('main_class', 'max-sm:!px-1 min-[1440px]:justify-start min-[1440px]:px-0 min-[1440px]:pt-[62px] min-[1440px]:pb-[56px]') {{-- Figma phone: the form is 361 wide (16px sides); 1440+: logo 90px from the top (Figma 3362:4950) --}}
 
 @php

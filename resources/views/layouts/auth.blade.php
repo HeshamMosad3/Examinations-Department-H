@@ -42,6 +42,19 @@
         @@media (max-width: 639px) { .field-error-msg.hidden { display: none; } }
         /* login / register on wider screens too: the empty error line adds no gap, so label 20 + 12 + box 56 as in Figma */
         #login-form .field-error-msg.hidden, #register-form .field-error-msg.hidden { display: none; }
+        /* Sticky screen-high side panel (register): it stays in view while the long form scrolls.
+           The gap above the logo and under it shrink with the screen height (Figma 222 / 111 on tall screens),
+           so the title and text always sit between the top-left and bottom-right squares. */
+        @media (min-width: 1024px) {
+            .auth-panel--sticky { position: sticky; top: 24px; align-self: start; height: calc(100vh - 48px) !important; min-height: 680px !important; padding-top: 0 !important; padding-bottom: 0 !important; justify-content: flex-start !important; }
+            .auth-panel--sticky .auth-panel__content { margin-top: clamp(60px, calc((100vh - 620px) * 2 / 3), 222px) !important; margin-bottom: 0 !important; }
+            .auth-panel--sticky .auth-panel__logo { margin-bottom: clamp(24px, calc((100vh - 620px) / 3), 111px) !important; }
+            .auth-panel--sticky .auth-panel__footer { margin-top: auto !important; margin-bottom: 24px !important; }
+            /* narrower panels below 1440: smaller squares so they keep clear of the logo */
+            .auth-panel--sticky > img { width: 100px !important; }
+        }
+        @media (min-width: 1280px) { .auth-panel--sticky { top: 32px; height: calc(100vh - 64px) !important; } .auth-panel--sticky > img { width: 116px !important; } }
+        @media (min-width: 1440px) { .auth-panel--sticky { top: 28px; height: calc(100vh - 56px) !important; } .auth-panel--sticky > img { width: 148px !important; } }
         .field-error-msg {
             color: #E53935;
             font-size: 13px;
@@ -96,8 +109,8 @@
                 <div class="h-4 min-[1440px]:hidden"></div>
 
                 <!-- Center Logo & Slogan (Figma: 169x171px logo, 36px bold title, 21px medium subtitle) -->
-                <div class="flex flex-col items-center my-auto min-[1440px]:my-0 min-[1440px]:mt-[222px] z-10 max-w-[450px] xl:max-w-[467px] px-2">
-                    <div class="w-[140px] h-[140px] xl:w-[169px] xl:h-[171px] max-w-[169px] max-h-[171px] mb-6 xl:mb-[56px] min-[1440px]:mb-[111px] flex items-center justify-center overflow-hidden">
+                <div class="auth-panel__content flex flex-col items-center my-auto min-[1440px]:my-0 min-[1440px]:mt-[222px] z-10 max-w-[450px] xl:max-w-[467px] px-2">
+                    <div class="auth-panel__logo w-[140px] h-[140px] xl:w-[169px] xl:h-[171px] max-w-[169px] max-h-[171px] mb-6 xl:mb-[56px] min-[1440px]:mb-[111px] flex items-center justify-center overflow-hidden">
                         <img src="{{ cms_image('auth.common.panel_logo', '/images/auth/auth-logo.png') }}" alt="{{ cms('auth.common.site_title', 'دار الرؤى للتدريب') }}" class="w-full h-full object-contain object-bottom" />
                     </div>
                     
@@ -111,7 +124,7 @@
                 </div>
 
                 <!-- Footer Badge -->
-                <div class="text-[#DDDDDD]/70 text-sm font-medium z-10 pb-1 min-[1440px]:mt-auto min-[1440px]:mb-6">
+                <div class="auth-panel__footer text-[#DDDDDD]/70 text-sm font-medium z-10 pb-1 min-[1440px]:mt-auto min-[1440px]:mb-6">
                     {{ cms('auth.common.copyright', 'دار الرؤى للتدريب') }} © {{ date('Y') }}
                 </div>
             </aside>
