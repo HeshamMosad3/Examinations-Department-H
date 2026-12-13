@@ -621,8 +621,7 @@ body:has(#main-header) { padding-top: 0; }
 
 @media (max-width: 639px) {
   /* Figma phone px ÷ 0.84 */
-  #challenge, #courses, #about { padding: 0; margin-top: 47.6px; }
-  #certifications { padding: 0; margin-top: 20px; }
+  #challenge, #courses, #about, #certifications { padding: 0; margin-top: 47.6px; }   /* every section the same gap (40px after the column zoom) */
   .home-rest { padding-bottom: 46px; }                 /* 64px to the footer */
 
   .home-col #quiz-widget { width: 100%; max-width: none; padding: 20px 11.9px 19px; border-radius: 16.7px; }

@@ -4,9 +4,7 @@
 
 @section('body_class', 'lg:h-auto lg:overflow-y-auto')
 @section('wrapper_class', 'lg:h-auto')
-@section('grid_class', 'lg:items-start min-[1440px]:items-stretch')
-{{-- 1440+: the panel runs the whole page height as in Figma 3362:4992 (604 x 1410), not a sticky screen-high card --}}
-@section('aside_class', 'lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)] min-[1440px]:relative min-[1440px]:top-auto min-[1440px]:h-auto')
+{{-- the panel runs the whole page height (as in Figma 3362:4992, 604 x 1410), not a sticky screen-high card --}}
 @section('main_class', 'max-sm:!px-1 min-[1440px]:justify-start min-[1440px]:px-0 min-[1440px]:pt-[62px] min-[1440px]:pb-[56px]') {{-- Figma phone: the form is 361 wide (16px sides); 1440+: logo 90px from the top (Figma 3362:4950) --}}
 
 @php

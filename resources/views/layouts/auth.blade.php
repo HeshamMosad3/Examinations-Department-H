@@ -84,8 +84,8 @@
             </main>
 
             <!-- Brand Side Banner (Figma: Full Height of the UI card area, 604px width, 30px rounded) -->
-            {{-- 1440+: as tall as the page less 28px top and bottom; logo 222px from the panel top, title 111px under the logo (Figma 3362:5207) --}}
-            <aside class="hidden lg:flex lg:col-span-5 min-[1440px]:col-span-1 w-full max-w-[560px] xl:max-w-[604px] min-h-[700px] min-[1440px]:min-h-[calc(100vh-56px)] h-full mx-auto shrink-0 rounded-[20px] xl:rounded-[30px] bg-[#204A7A] text-white p-6 xl:p-10 min-[1440px]:p-0 shadow-[0px_4px_7px_1px_rgba(0,0,0,0.21)] relative overflow-hidden flex-col items-center justify-between min-[1440px]:justify-start text-center select-none py-12 @yield('aside_class', '')">
+            {{-- at least 920 tall so the bottom-right squares (252px from the bottom) never reach the text — the page scrolls on shorter screens; it stretches to the full page height. 1440+: as tall as the page less 28px top and bottom; logo 222px from the panel top, title 111px under the logo (Figma 3362:5207) --}}
+            <aside class="hidden lg:flex lg:col-span-5 min-[1440px]:col-span-1 w-full max-w-[560px] xl:max-w-[604px] min-h-[920px] min-[1440px]:min-h-[max(calc(100vh-56px),920px)] h-full mx-auto shrink-0 rounded-[20px] xl:rounded-[30px] bg-[#204A7A] text-white p-6 xl:p-10 min-[1440px]:p-0 shadow-[0px_4px_7px_1px_rgba(0,0,0,0.21)] relative overflow-hidden flex-col items-center justify-between min-[1440px]:justify-start text-center select-none py-12 @yield('aside_class', '')">
                 <!-- Top Decorative Vector (Figma: 13px from the left, 37px from the top) -->
                 <img src="{{ cms_image('auth.common.decor_top_image', '/images/auth/auth-decor-top.svg') }}" alt="" aria-hidden="true" class="absolute top-[28px] left-[14px] min-[1440px]:top-[37px] min-[1440px]:left-[13px] w-[135px] xl:w-[148px] max-w-[148px] pointer-events-none select-none opacity-90" />
 
