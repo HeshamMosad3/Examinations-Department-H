@@ -397,7 +397,7 @@ body:has(#main-header) { padding-top: 0; }
 .home-banner__photo picture { display: block; width: 100%; height: 100%; }
 .home-banner__photo img { width: 100%; height: 100%; object-fit: cover; }
 .home-banner__photo::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.1); }
-.home-banner__cap { left: calc(54.4 * var(--u)); top: calc(39.4 * var(--u)); width: calc(26 * var(--u)); height: calc(26 * var(--u)); transform: rotate(-46deg); }
+.home-banner__cap { left: calc(54.4 * var(--u)); top: calc(9.5 * var(--u)); /* like desktop: the hat sits on the top corner of the title, its bottom 37% down the line, not level with the words */ width: calc(26 * var(--u)); height: calc(26 * var(--u)); transform: rotate(-46deg); }
 .home-banner__title { left: 0; right: 0; top: calc(25 * var(--u)); font-family: 'El Messiri', sans-serif; font-weight: 700; font-size: calc(24 * var(--u)); line-height: calc(42 * var(--u)); color: #204a7a; text-align: center; white-space: nowrap; }
 .home-banner__line { left: calc(270 * var(--u)); top: calc(71 * var(--u)); width: calc(41 * var(--u)); height: calc(4 * var(--u)); border-radius: 99px; background: #204a7a; }
 
@@ -684,7 +684,7 @@ body:has(#main-header) { padding-top: 0; }
 .free-courses__card {
   display: flex;
   flex-direction: column;
-  background: #F6F6F6;
+  background: #fff; /* same as the page behind it (white) on every screen */
   border: 0.4px solid #BAC7D6;
   border-radius: 8px;
   box-shadow: 0 1px 0.6px rgba(32, 74, 122, 0.1);
