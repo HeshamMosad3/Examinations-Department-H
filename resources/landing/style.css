@@ -537,19 +537,28 @@ body:has(#main-header) { padding-top: 0; }
   #challenge, #courses, #certifications, #about, #partners { padding: 0; margin-top: 112px; }
   .home-rest { padding-bottom: 137px; }                 /* partners end → footer 188px (137 + the footer's 51px margin) */
 
-  /* challenge card 818 × 704 */
-  .home-col #quiz-widget { width: 100%; max-width: 818px; min-height: 704px; justify-content: center; padding: 39px 66px 36px; margin-inline: auto; }
-  #quiz-question-card > div:first-child > div:first-child { height: 47px; }
-  #quiz-question-card > div:first-child > div:nth-child(2) { margin-top: 38px; }
-  #quiz-question-card > div:first-child > span { margin-top: 10.5px; }
-  #quiz-question-card > div:nth-child(2) { margin-top: 30.5px; min-height: 32px; }
-  #quiz-question-title { margin-top: 25px; line-height: 39px; }
-  #challenge #quiz-pattern-container:not(.hidden) { max-width: 597px; height: 101px; margin-top: 32px; }
-  #challenge #quiz-pattern-container > div { width: 78px; height: 78px; }
-  #challenge #quiz-options-container { max-width: 597px; margin-top: 50px; justify-content: center; gap: 48px; }
-  #challenge #quiz-options-container > .quiz-option:not(.w-full) { width: 78px; height: 78px; }
+  /* challenge card 818 × 704 (Figma 4267:14673): 2px gold edge, 32px corners, 38 / 64 padding */
+  .home-col #quiz-widget { width: 100%; max-width: 818px; min-height: 704px; justify-content: center; padding: 38px 64px; margin-inline: auto; border: 2px solid #E6B844; border-radius: 32px; background-image: linear-gradient(180deg, #193D66 0%, #2E527C 100%); }
+  #quiz-question-card > div:first-child > div:first-child { width: 293.09px; height: 47.42px; padding: 0 9.33px; gap: 10.88px; border-width: 0.78px; border-color: rgba(255, 255, 255, 0.2); }
+  #quiz-question-card > div:first-child > div:first-child svg { width: 21.77px; height: 21.77px; }
+  #quiz-question-card > div:first-child > div:first-child h2 { font-size: 21px; }
+  #quiz-question-card > div:first-child > div:first-child > span { width: 10.88px; height: 10.88px; }
+  #quiz-question-card > div:first-child > div:nth-child(2) { margin-top: 37.3px; gap: 5.44px; }
+  #quiz-question-card > div:first-child h3 { font-size: 25px; line-height: 39px; }
+  #quiz-question-card > div:first-child > div:nth-child(2) i { font-size: 19px; width: 24.88px; }
+  #quiz-question-card > div:first-child > span { width: 608px; height: 1.55px; margin: 12.44px auto 0; background: #E6B844; border-radius: 0; }
+  #quiz-question-card > div:nth-child(2) { margin-top: 30.45px; height: 32px; }   /* 32px from the line (Figma counts the 1.55px line as zero height) */
+  #quiz-counter { font-size: 21px; line-height: 31.5px; }
+  #quiz-progress-dots { gap: 8.24px; }
+  #quiz-question-title { margin-top: 24.88px; font-size: 25px; line-height: 39px; }
+  #challenge #quiz-pattern-container:not(.hidden) { max-width: 597px; height: 101.06px; margin-top: 32px; }
+  #challenge #quiz-pattern-container > .quiz-tile { width: 71.67px; height: 71.67px; }
+  #challenge #quiz-pattern-container > .quiz-tile--q { width: 77.74px; height: 77.74px; }
+  #challenge #quiz-options-container { max-width: 597px; margin-top: 49.75px; justify-content: center; gap: 48.2px; }
+  #challenge #quiz-options-container > .quiz-option:not(.w-full) { width: 77.74px; height: 77.74px; }
   #quiz-question-card > div:last-child { margin-top: 38px; }
-  #challenge #quiz-action-btn { max-width: 597px; height: 64px; }
+  #challenge #quiz-action-btn { max-width: 597px; height: 64px; line-height: 1.5; }
+  #challenge #quiz-action-btn svg { width: 22px; height: 22px; }
 
   /* services: heading 111px, 48px to the cards; cards 269 × 125, 14px apart */
   #courses > div > div:first-child { margin-bottom: 48px; }

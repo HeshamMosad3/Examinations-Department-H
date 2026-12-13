@@ -35,8 +35,8 @@ export const defaultQuestions = [
 // Helper: Generates HTML for dot patterns inside sequence cards and options.
 // Wrapped in dir="ltr" so the dice faces aren't mirrored by the RTL page.
 function renderDotContent(dotType, isOption = false) {
-  const dotSize = isOption ? 'w-[10px] h-[10px] md:w-[16px] md:h-[16px]' : 'w-[8px] h-[8px] md:w-[16px] md:h-[16px]';
-  const dotClass = `${dotSize} rounded-full bg-[#0B1628]`;
+  const dotSize = isOption ? 'w-[10px] h-[10px] md:w-[15.55px] md:h-[15.55px]' : 'w-[8px] h-[8px] md:w-[15.55px] md:h-[15.55px]';
+  const dotClass = `${dotSize} rounded-full ${isOption ? 'bg-[#0B1628]' : 'bg-[#1E293B] shadow-[0_0.78px_1.55px_rgba(0,0,0,0.05)]'}`;
   const spacer = `<span class="${dotSize}"></span>`;
   // Spacing measured from the Figma frames: sequence dice vs. answer dice
   const gapClass = isOption ? 'gap-[8px] md:gap-[10px]' : 'gap-[11px] md:gap-[13px]';
@@ -58,7 +58,7 @@ function renderDotContent(dotType, isOption = false) {
           <span class="${dotClass}"></span>
         </div>`;
     case 'question':
-      return `<span class="text-[18px] md:text-[30px] font-black text-[#204A7A] leading-none font-cairo">?</span>`;
+      return `<span class="text-[18px] md:text-[31.1px] font-black text-[#204A7A] leading-none font-cairo">?</span>`;
     case '3-tr':
       return `
         <div dir="ltr" class="flex items-start ${wideGap}">
@@ -121,11 +121,11 @@ function renderDotContent(dotType, isOption = false) {
 }
 
 // Shared classes (Figma: mobile #3403:8558, desktop #3403:9849)
-const TEXT_SELECTED_BADGE = '<span class="quiz-option-badge absolute top-[7px] left-[10px] md:top-[12px] md:left-[18px] w-[16px] h-[16px] md:w-[26px] md:h-[26px] rounded-full bg-[#FCD34D] text-[#132C49] flex items-center justify-center" aria-hidden="true"><i class="fa-solid fa-check text-[9px] md:text-[14px]"></i></span>';
-const BTN_BASE = 'w-full md:max-w-[671px] h-[40px] md:h-[70px] rounded-[10px] md:rounded-[12px] bg-[#FCD34D] text-[#132C49] font-bold font-messiri text-[14px] md:text-[20px] flex items-center justify-center gap-[8px] md:gap-[10px] transition-all duration-200';
+const TEXT_SELECTED_BADGE = '<span class="quiz-option-badge absolute top-[7px] left-[10px] md:top-[12px] md:left-[18px] w-[16px] h-[16px] md:w-[26px] md:h-[26px] rounded-full bg-[#3978C0] flex items-center justify-center shadow-[0_0.78px_1.55px_rgba(0,0,0,0.05)]" aria-hidden="true"><svg class="w-[9px] h-[9px] md:w-[15px] md:h-[15px]" viewBox="0 0 9 9" fill="none"><path d="M1.876 5.125 3.543 6.792 7.71 2.625" stroke="#fff" stroke-width="0.97" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+const BTN_BASE = 'w-full md:max-w-[671px] h-[40px] md:h-[70px] rounded-[10px] md:rounded-[12px] bg-[#FCD34D] text-[#132C49] font-bold font-messiri text-[14px] md:text-[25px] md:font-semibold flex items-center justify-center gap-[8px] md:gap-[10px] transition-all duration-200';
 const BTN_DISABLED = `${BTN_BASE} opacity-50 cursor-not-allowed`;
 const BTN_ENABLED = `${BTN_BASE} cursor-pointer hover:bg-[#FBBF24] shadow-[0px_4px_12px_rgba(0,0,0,0.16)]`;
-const SELECTED_BADGE = '<span class="quiz-option-badge absolute top-[6px] left-[6px] md:top-[7px] md:left-[7px] w-[12px] h-[12px] md:w-[15px] md:h-[15px] rounded-full bg-[#FCD34D] text-[#132C49] flex items-center justify-center" aria-hidden="true"><i class="fa-solid fa-check text-[7px] md:text-[9px]"></i></span>';
+const SELECTED_BADGE = '<span class="quiz-option-badge absolute top-[3px] left-[4px] md:top-[2.66px] md:left-[4.63px] w-[11px] h-[11px] md:w-[14px] md:h-[14px] rounded-full bg-[#3978C0] flex items-center justify-center shadow-[0_0.78px_1.55px_rgba(0,0,0,0.05)]" aria-hidden="true"><svg class="w-[7px] h-[7px] md:w-[9px] md:h-[9px]" viewBox="0 0 9 9" fill="none"><path d="M1.876 5.125 3.543 6.792 7.71 2.625" stroke="#fff" stroke-width="0.97" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 
 export function initQuiz(customQuestions = null) {
   const questions = customQuestions || defaultQuestions;
@@ -177,9 +177,9 @@ export function initQuiz(customQuestions = null) {
       for (let i = 0; i < questions.length; i++) {
         const dot = document.createElement('span');
         if (i === currentIndex) {
-          dot.className = 'quiz-dash w-[19px] md:w-[35px] h-[5px] md:h-[10px] rounded-full bg-[#BAC7D6] transition-all duration-300';
+          dot.className = 'quiz-dash w-[19px] md:w-[27.47px] h-[5px] md:h-[8.24px] rounded-full bg-[#BAC7D6] transition-all duration-300';
         } else {
-          dot.className = 'quiz-dash w-[9px] md:w-[19px] h-[5px] md:h-[10px] rounded-full bg-white transition-all duration-300';
+          dot.className = 'quiz-dash w-[9px] md:w-[16.48px] h-[5px] md:h-[8.24px] rounded-full bg-[#DDE4ED] transition-all duration-300';
         }
         progressContainer.appendChild(dot);
       }
@@ -192,21 +192,22 @@ export function initQuiz(customQuestions = null) {
 
     // Render Pattern Sequence Row if question is pattern-based
     if (q.type === 'pattern' && q.patternRow && patternContainer) {
-      patternContainer.className = 'flex items-center justify-between w-full md:max-w-[768px] md:mx-auto h-[77px] md:h-[131px] mt-[28px] md:mt-[48px] px-[15px] md:px-[14px] rounded-[12px] md:rounded-[16px] border border-white/80';
+      patternContainer.className = 'flex items-center justify-between w-full md:max-w-[768px] md:mx-auto h-[77px] md:h-[131px] mt-[28px] md:mt-[48px] px-[15px] md:px-[10.88px] rounded-[12px] md:rounded-[12.44px] border-[0.78px] border-[#F6F6F6]';
       patternContainer.innerHTML = '';
 
       q.patternRow.forEach((item, idx) => {
         if (idx > 0) {
-          const arrow = document.createElement('i');
-          arrow.className = 'fa-solid fa-chevron-left text-white text-[12px] md:text-[16px]';
+          const arrow = document.createElement('span');
+          arrow.className = 'shrink-0 w-[16px] h-[16px] md:w-[31.1px] md:h-[31.1px]';
+          arrow.innerHTML = '<svg class="w-full h-full" viewBox="0 0 32 32" fill="none"><path d="M18.44 25.33a1.33 1.33 0 0 1-1.04-.49l-6.44-8a1.33 1.33 0 0 1 0-1.69l6.67-8a1.33 1.33 0 1 1 2.05 1.71l-5.96 7.15 5.76 7.15a1.33 1.33 0 0 1-1.04 2.18Z" fill="#F6F6F6"/></svg>';
           arrow.setAttribute('aria-hidden', 'true');
           patternContainer.appendChild(arrow);
         }
         const card = document.createElement('div');
         if (item === 'question') {
-          card.className = 'shrink-0 w-[45px] h-[45px] md:w-[99px] md:h-[99px] rounded-[9px] md:rounded-[14px] bg-[#F6F8FB] border-[1.5px] md:border-2 border-dashed border-[#4A7FC1] flex items-center justify-center';
+          card.className = 'quiz-tile quiz-tile--q shrink-0 w-[45px] h-[45px] md:w-[99px] md:h-[99px] rounded-[9px] md:rounded-[12.44px] bg-white border-[1.5px] md:border-[1.55px] border-dashed border-[#3978C0] flex items-center justify-center shadow-[0_0.78px_1.55px_rgba(0,0,0,0.05)]';
         } else {
-          card.className = 'shrink-0 w-[45px] h-[45px] md:w-[99px] md:h-[99px] rounded-[9px] md:rounded-[14px] bg-white flex items-center justify-center shadow-sm';
+          card.className = 'quiz-tile shrink-0 w-[45px] h-[45px] md:w-[99px] md:h-[99px] rounded-[9px] md:rounded-[11.47px] bg-white border-[0.72px] border-[rgba(226,232,240,0.9)] flex items-center justify-center shadow-[0_0.78px_2.33px_rgba(15,23,42,0.04),0_1.55px_6.22px_-1.55px_rgba(15,23,42,0.06)]';
         }
         card.innerHTML = renderDotContent(item, false);
         patternContainer.appendChild(card);
@@ -223,8 +224,8 @@ export function initQuiz(customQuestions = null) {
       // 4 dice in a row (Mobile: 73x58 filling the row, Desktop: 99x99 across 588px)
       optionsContainer.className = 'flex items-center justify-between gap-[12px] md:gap-0 w-full md:max-w-[588px] md:mx-auto mt-[24px] md:mt-[64px]';
 
-      const normalClass = 'quiz-option relative flex-1 md:flex-none min-w-0 h-[58px] md:w-[99px] md:h-[99px] rounded-[14px] bg-[#EEF2F7] border-[1.5px] border-[#DDE4ED] flex items-center justify-center hover:border-[#4A7FC1] outline-none transition-all duration-200 cursor-pointer';
-      const selectedClass = 'quiz-option relative flex-1 md:flex-none min-w-0 h-[58px] md:w-[99px] md:h-[99px] rounded-[14px] bg-white border-[3px] border-[#FCD34D] ring-4 ring-[#FCD34D]/40 scale-[1.06] outline-none flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.35)] transition-all duration-200 cursor-pointer';
+      const normalClass = 'quiz-option relative flex-1 md:flex-none min-w-0 h-[58px] md:w-[99px] md:h-[99px] rounded-[14px] md:rounded-[12.44px] bg-[#EFF3F8] border-[1.5px] md:border-[1.24px] border-[#DDE4ED] flex items-center justify-center hover:border-[#4A86CA] outline-none transition-all duration-200 cursor-pointer';
+      const selectedClass = 'quiz-option relative flex-1 md:flex-none min-w-0 h-[58px] md:w-[99px] md:h-[99px] rounded-[14px] md:rounded-[12.44px] bg-[#F5F9FF] border-[2.5px] md:border-[2.33px] border-[#4A86CA] outline-none flex items-center justify-center transition-all duration-200 cursor-pointer';
 
       q.options.forEach((optType, optIdx) => {
         const btn = document.createElement('button');
@@ -266,7 +267,7 @@ export function initQuiz(customQuestions = null) {
       optionsContainer.className = 'grid grid-cols-2 gap-[12px] md:gap-[40px] mt-[28px] md:mt-[48px] w-full md:max-w-[671px] md:mx-auto';
 
       const normalClass = 'quiz-option relative w-full h-[47px] md:h-[95px] rounded-[14px] md:rounded-[32.34px] bg-[#EFF3F8] border-[1.6px] md:border-[3.23px] border-[#DDE4ED] text-[#262626] text-[14px] md:text-[28.3px] font-bold font-cairo flex items-center justify-center cursor-pointer transition-all duration-200 hover:bg-[#F8FAFC] hover:border-brand-primary hover:text-brand-primary outline-none shadow-sm';
-      const selectedClass = 'quiz-option relative w-full h-[47px] md:h-[95px] rounded-[14px] md:rounded-[32.34px] bg-white border-[2.5px] md:border-[4px] border-[#FCD34D] ring-4 ring-[#FCD34D]/40 outline-none text-[#0B2A4A] text-[14px] md:text-[28.3px] font-bold font-cairo flex items-center justify-center cursor-pointer shadow-[0_6px_18px_rgba(0,0,0,0.35)] transition-all duration-200';
+      const selectedClass = 'quiz-option relative w-full h-[47px] md:h-[95px] rounded-[14px] md:rounded-[32.34px] bg-[#F5F9FF] border-[2.5px] md:border-[4px] border-[#4A86CA] outline-none text-[#204A7A] text-[14px] md:text-[28.3px] font-bold font-cairo flex items-center justify-center cursor-pointer transition-all duration-200';
 
       q.options.forEach((optText, optIdx) => {
         const btn = document.createElement('button');
