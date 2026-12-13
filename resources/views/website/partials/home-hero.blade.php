@@ -9,8 +9,6 @@
   </picture>
 
   <div class="home-banner__stage">
-    <span class="home-banner__block home-banner__block--low" aria-hidden="true"></span>
-    <span class="home-banner__block home-banner__block--high" aria-hidden="true"></span>
     <span class="home-banner__backing" aria-hidden="true"></span>
     <div class="home-banner__photo">
       <picture>

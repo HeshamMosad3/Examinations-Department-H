@@ -389,17 +389,15 @@ body:has(#main-header) { padding-top: 0; }
 .home-banner__ribbon--d { display: none; }
 .home-banner__stage { position: relative; width: calc(393 * var(--u)); height: 100%; margin-inline: auto; }
 .home-banner__stage > * { position: absolute; }
-.home-banner__backing { display: none; }
-.home-banner__block { width: calc(157 * var(--u)); height: calc(79 * var(--u)); background: #deebfa; border-radius: calc(3 * var(--u)) calc(12 * var(--u)); }
-.home-banner__block--low { left: calc(32 * var(--u)); top: calc(153 * var(--u)); }
-.home-banner__block--high { left: calc(206 * var(--u)); top: calc(90 * var(--u)); }
-.home-banner__photo { left: calc(41 * var(--u)); top: calc(96 * var(--u)); width: calc(314 * var(--u)); height: calc(129 * var(--u)); border: calc(2 * var(--u)) solid rgba(255, 255, 255, 0.96); border-radius: calc(30.66 * var(--u)); box-sizing: border-box; overflow: hidden; }   /* Figma phone 4281:13691: 30.66 corners, 2px white edge — as round as desktop */
+/* Figma phone 4281:13689: one translucent card behind the photo, tilted -7.5deg like desktop */
+.home-banner__backing { display: flex; align-items: center; justify-content: center; left: calc(34.41 * var(--u)); top: calc(73.49 * var(--u)); width: calc(326.16 * var(--u)); height: calc(161.42 * var(--u)); }
+.home-banner__backing::before { content: ''; flex: none; width: calc(313.77 * var(--u)); height: calc(121.92 * var(--u)); border-radius: calc(35.11 * var(--u)); background: rgba(154, 204, 248, 0.3); transform: rotate(-7.5deg); }
+.home-banner__photo { left: calc(54.97 * var(--u)); top: calc(84.58 * var(--u)); width: calc(286.33 * var(--u)); height: calc(138.54 * var(--u)); border: calc(2 * var(--u)) solid rgba(255, 255, 255, 0.96); border-radius: calc(30.66 * var(--u)); box-sizing: border-box; overflow: hidden; }   /* Figma phone 4281:13691: 30.66 corners, 2px white edge — as round as desktop */
 .home-banner__photo picture { display: block; width: 100%; height: 100%; }
 .home-banner__photo img { width: 100%; height: 100%; object-fit: cover; }
-.home-banner__photo::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.1); }
-.home-banner__cap { left: calc(54.4 * var(--u)); top: calc(9.5 * var(--u)); /* like desktop: the hat sits on the top corner of the title, its bottom 37% down the line, not level with the words */ width: calc(26 * var(--u)); height: calc(26 * var(--u)); transform: rotate(-46deg); }
-.home-banner__title { left: 0; right: 0; top: calc(25 * var(--u)); font-family: 'El Messiri', sans-serif; font-weight: 700; font-size: calc(24 * var(--u)); line-height: calc(42 * var(--u)); color: #204a7a; text-align: center; white-space: nowrap; }
-.home-banner__line { left: calc(270 * var(--u)); top: calc(71 * var(--u)); width: calc(41 * var(--u)); height: calc(4 * var(--u)); border-radius: 99px; background: #204a7a; }
+.home-banner__cap { left: calc(53 * var(--u)); top: calc(14.5 * var(--u)); /* Figma phone 4281:13687: the hat sits on the top corner of the title, as on desktop */ width: calc(26 * var(--u)); height: calc(26 * var(--u)); transform: rotate(-46deg); }
+.home-banner__title { left: auto; right: calc(84 * var(--u)); top: calc(19 * var(--u)); font-family: 'El Messiri', sans-serif; font-weight: 700; font-size: calc(24 * var(--u)); line-height: calc(42 * var(--u)); color: #204a7a; text-align: right; white-space: nowrap; }
+.home-banner__line { left: calc(268 * var(--u)); top: calc(66 * var(--u)); width: calc(41 * var(--u)); height: calc(3 * var(--u)); border-radius: 99px; background: #204a7a; }
 
 .home-band { --u: min(1.5px, calc(100vw / 393)); position: relative; height: calc(92 * var(--u)); margin-top: calc(12 * var(--u)); padding-top: calc(20 * var(--u)); font-family: 'El Messiri', sans-serif; text-align: center; }
 .home-band__wave { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -416,11 +414,9 @@ body:has(#main-header) { padding-top: 0; }
   .home-banner__ribbon--m { display: none; }
   .home-banner__ribbon--d { display: block; left: -0.625%; width: 102.5%; top: calc(331 * var(--u)); height: calc(75.84 * var(--u)); }
   .home-banner__stage { left: calc(-9 * var(--u)); width: calc(1258 * var(--u)); }
-  .home-banner__block { display: none; }
   .home-banner__backing { display: flex; align-items: center; justify-content: center; left: calc(13.42 * var(--u)); top: calc(28.06 * var(--u)); width: calc(632.81 * var(--u)); height: calc(326.88 * var(--u)); }
   .home-banner__backing::before { content: ''; flex: none; width: calc(605.36 * var(--u)); height: calc(250 * var(--u)); border-radius: calc(71 * var(--u)); background: rgba(154, 204, 248, 0.3); transform: rotate(-7.5deg); }
   .home-banner__photo { left: calc(51.51 * var(--u)); top: calc(64.5 * var(--u)); width: calc(563 * var(--u)); height: calc(267 * var(--u)); border: calc(4 * var(--u)) solid rgba(255, 255, 255, 0.96); border-radius: calc(62 * var(--u)); box-sizing: border-box; }
-  .home-banner__photo::after { display: none; }
   .home-banner__cap { left: calc(789.5 * var(--u)); top: calc(66.5 * var(--u)); width: calc(45.89 * var(--u)); height: calc(45.89 * var(--u)); }
   .home-banner__title { left: auto; right: 0; top: calc(87.5 * var(--u)); font-size: calc(70 * var(--u)); line-height: calc(98 * var(--u)); text-align: right; }
   .home-banner__title span { display: block; }
