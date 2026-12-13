@@ -11,7 +11,7 @@
     $signup = [
         ['name' => 'name', 'type' => 'text', 'auto' => 'name', 'span' => 'qa-span-2', 'label' => cms('auth.quick.field_name.label', 'الاسم بالكامل (بالعربي)'), 'placeholder' => cms('auth.quick.field_name.placeholder', 'أدخل الاسم بالكامل')],
         ['name' => 'email', 'type' => 'email', 'auto' => 'email', 'label' => cms('auth.field_email.label', 'البريد الإلكتروني'), 'placeholder' => cms('auth.field_email.placeholder', 'user@gmail.com')],
-        ['name' => 'phone', 'type' => 'tel', 'auto' => 'tel-national', 'label' => cms('auth.field_phone.label', 'رقم الجوال'), 'placeholder' => cms('auth.quick.field_phone.placeholder', '00000000'), 'prefix' => cms('auth.quick.field_phone.prefix', '+966')],
+        ['name' => 'phone', 'type' => 'tel', 'auto' => 'tel-national', 'label' => cms('auth.field_phone.label', 'رقم الجوال'), 'placeholder' => cms('auth.field_phone.placeholder', '5XXXXXXXX'), 'prefix' => cms('auth.quick.field_phone.prefix', '+966')],
         ['name' => 'national_id', 'type' => 'tel', 'auto' => 'off', 'label' => cms('auth.field_national_id.label', 'رقم الهوية (الإقامة)'), 'placeholder' => cms('auth.field_national_id.placeholder', 'أدخل رقم الهوية')],
         ['name' => 'national_id_confirmation', 'type' => 'tel', 'auto' => 'off', 'label' => cms('auth.field_national_id.confirm_label', 'تأكيد رقم الهوية (الإقامة)'), 'placeholder' => cms('auth.field_national_id.confirm_placeholder', 'تأكيد رقم الهوية')],
         ['name' => 'password', 'type' => 'password', 'auto' => 'new-password', 'label' => cms('auth.field_password.label', 'كلمة المرور'), 'placeholder' => '********'],
@@ -97,7 +97,7 @@
   .qa-input { min-width: 0; flex: 1 1 auto; height: 100%; background: transparent; border: 0; outline: 0; box-shadow: none; padding: 0; text-align: right; font: inherit; font-weight: 400; font-size: 14px; color: #262626; }
   .qa-input:focus { outline: 0; box-shadow: none; }
   .qa-input::placeholder { color: #949494; opacity: 1; }
-  .qa-input-wrap.has-prefix .qa-input { padding: 0 16px; }
+  .qa-input-wrap.has-prefix .qa-input { padding: 0 16px; text-align: left; direction: ltr; }   /* the number on the left, starting with 5, as on the register page */
   .qa-prefix { display: flex; align-items: center; justify-content: center; gap: 8px; height: 100%; width: 96px; flex-shrink: 0; padding: 0 16px; background: rgba(182, 182, 182, .1); border-left: 1px solid #DDDDDD; user-select: none; }
   .qa-prefix span { font-weight: 600; font-size: 14px; color: #262626; white-space: nowrap; unicode-bidi: isolate; }
   .qa-prefix img { display: block; width: 28px; height: 28px; }
@@ -111,7 +111,8 @@
   .qa-check { display: flex; align-items: center; gap: 10px; width: fit-content; cursor: pointer; user-select: none; }
   .qa-check input { width: 17px; height: 17px; margin: 0; accent-color: #204A7A; cursor: pointer; }
   .qa-check span { font-weight: 500; font-size: 14px; color: #565656; }
-  .qa-link-btn { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-weight: 600; color: #204A7A; border-bottom: .7px solid #204A7A; }
+  .qa-link-btn { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-weight: 600; color: #204A7A; }
+  .qa-link-btn:hover { text-decoration: underline; }
   .qa-link { font-weight: 600; font-size: 14px; color: #204A7A; text-decoration: none; }
   .qa-link:hover { text-decoration: underline; }
   .qa-switch { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 14px; line-height: 1.2; margin: 0; }
