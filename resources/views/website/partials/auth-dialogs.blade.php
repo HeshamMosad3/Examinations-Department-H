@@ -111,7 +111,7 @@
   .qa-check { display: flex; align-items: center; gap: 10px; width: fit-content; cursor: pointer; user-select: none; }
   .qa-check input { width: 17px; height: 17px; margin: 0; accent-color: #204A7A; cursor: pointer; }
   .qa-check span { font-weight: 500; font-size: 14px; color: #565656; }
-  .qa-link-btn { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-weight: 600; color: #204A7A; }
+  .qa-link-btn { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-weight: 600; color: #2963C1; }
   .qa-link-btn:hover { text-decoration: underline; }
   .qa-link { font-weight: 600; font-size: 14px; color: #204A7A; text-decoration: none; }
   .qa-link:hover { text-decoration: underline; }

@@ -111,7 +111,7 @@
                 <span class="text-[#565656] font-medium text-[16px]">{{ cms('auth.login.remember', 'تذكرني') }}</span>
             </label>
 
-            <a href="{{ route('password.request') }}" class="text-[#204A7A] hover:underline font-semibold text-[16px]">
+            <a href="{{ route('password.request') }}" class="text-[#2963C1] hover:underline font-semibold text-[16px]">
                 {{ cms('auth.login.forgot_link', 'هل نسيت كلمة المرور؟') }}
             </a>
         </div>
@@ -124,10 +124,10 @@
             {{ cms('auth.login.submit', 'تسجيل الدخول') }}
         </button>
 
-        <!-- Register Link (phones: Figma 4248:16923 — 14px; desktop: Figma 3362:5200 — 18px, link primary #204A7A, 6px apart, no underline, 32px under the button) -->
+        <!-- Register Link (phones: Figma 4248:16923 — 14px; desktop: Figma 3362:5200 — 18px, link #2963C1, 6px apart, no underline, 32px under the button) -->
         <div class="mt-3 sm:mt-0 flex items-center justify-center gap-[4px] sm:gap-[6px] min-h-[26px] sm:min-h-[34px] leading-[1.2]">
             <span class="text-[#515151] font-normal text-[14px] sm:text-[18px]">{{ cms('auth.login.no_account_mobile', 'ليس لديك حساب؟') }}</span>
-            <a href="{{ route('register', request()->only('next')) }}" class="text-[#204A7A] hover:underline font-semibold text-[14px] sm:text-[18px]">
+            <a href="{{ route('register', request()->only('next')) }}" class="text-[#2963C1] hover:underline font-semibold text-[14px] sm:text-[18px]">
                 {{ cms('auth.login.register_link_mobile', 'إنشاء حساب جديد') }}
             </a>
         </div>

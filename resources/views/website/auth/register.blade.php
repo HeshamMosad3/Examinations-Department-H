@@ -123,10 +123,10 @@
             {{ cms('auth.register.submit', 'إنشاء حساب جديد') }}
         </button>
 
-        <!-- Login Link (phones: Figma 4248:16893 — 14px; desktop: Figma 3362:4985 — 18px, link primary #204A7A, 6px apart, 32px under the button) -->
+        <!-- Login Link (phones: Figma 4248:16893 — 14px; desktop: Figma 3362:4985 — 18px, link #2963C1, 6px apart, 32px under the button) -->
         <div class="max-sm:mt-3 flex items-center justify-center gap-[4px] sm:gap-[6px] min-h-[26px] sm:min-h-[31px] leading-[1.2]">
             <span class="text-[#515151] font-normal text-[14px] sm:text-[18px]">{{ cms('auth.register.have_account', 'هل لديك حساب؟') }}</span>
-            <a href="{{ route('login', request()->only('next')) }}" class="text-[#204A7A] hover:underline font-semibold text-[14px] sm:text-[18px]">
+            <a href="{{ route('login', request()->only('next')) }}" class="text-[#2963C1] hover:underline font-semibold text-[14px] sm:text-[18px]">
                 {{ cms('auth.register.login_link', 'تسجيل دخول') }}
             </a>
         </div>
@@ -185,7 +185,7 @@
                     dd.options.forEach((o) => {
                         const selected = o === opt;
                         o.classList.toggle('bg-[#E6F2FA]', selected);
-                        o.classList.toggle('text-[#204A7A]', selected);
+                        o.classList.toggle('text-[#3777A9]', selected);
                         o.classList.toggle('text-[#262626]', !selected);
                         o.setAttribute('aria-selected', selected ? 'true' : 'false');
                         o.querySelector('[data-dropdown-check]').classList.toggle('hidden', !selected);
