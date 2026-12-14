@@ -69,9 +69,9 @@
           <circle cx="112.6" cy="348.7" r="7.2" fill="#1E5AF9" filter="url(#dot-glow-blue)" />
         </svg>
 
-        <!-- Center Head/Brain Illustration (Mobile: 188x158 at Left 104, Top 111) -->
+        <!-- Center Head/Brain Illustration (Mobile: 188x158 at Left 104, Top 111); its bottom fades out like the soft blurred patch over it in Figma 4248:15359 -->
         <div class="absolute flex items-center justify-center pointer-events-none left-[26.46%] top-[32.08%] w-[47.84%] h-[45.66%] sm:left-[25.926%] sm:top-[32.08%] sm:w-[48.81%] sm:h-[45.66%]">
-          <img src="{{ cms_image('home.perceptual.image', '/assets/website/images/illustrations/perception-head.png') }}" alt="رسم توضيحي لمركز أنماط الإدراك" loading="lazy" decoding="async" class="w-full h-full object-contain" />
+          <img src="{{ cms_image('home.perceptual.image', '/assets/website/images/illustrations/perception-head.png') }}" alt="رسم توضيحي لمركز أنماط الإدراك" loading="lazy" decoding="async" class="w-full h-full object-contain" style="-webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);" />
         </div>
 
         <!-- 1. سمعي (Auditory) — Top (#875:6228 Desktop / #934:4970 Mobile) -->
