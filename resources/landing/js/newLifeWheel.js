@@ -474,8 +474,12 @@ function buildWheelDom() {
         img.setAttribute("class", "axis-icon");
         img.setAttributeNS("http://www.w3.org/1999/xlink", "href", axis.customIconUrl);
         img.setAttribute("href", axis.customIconUrl);
-        img.setAttribute("width", metrics.effectiveIconSize);
-        img.setAttribute("height", metrics.effectiveIconSize);
+        // تصميم الرئيسية مالوش مقاس أيقونة واحد (كل محور له مقاسه في HOME_AXIS_STYLE)، فمن غيره كان العرض بيتكتب "undefined"
+        const homeStyle = isHomeDesign ? HOME_AXIS_STYLE[i] : null;
+        const iconW = homeStyle ? homeStyle.iconW * metrics.iconScale : metrics.effectiveIconSize;
+        const iconH = homeStyle ? homeStyle.iconH * metrics.iconScale : metrics.effectiveIconSize;
+        img.setAttribute("width", iconW);
+        img.setAttribute("height", iconH);
         img.setAttribute("preserveAspectRatio", "xMidYMid meet");
         labelsGroup.appendChild(img);
         axisElements[i].icon = img;
