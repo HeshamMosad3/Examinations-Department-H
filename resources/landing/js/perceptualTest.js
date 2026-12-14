@@ -7,8 +7,17 @@ initNavigation();
 const QUESTIONS = window.PERCEPTUAL_QUESTIONS || [];
 const TOTAL = QUESTIONS.length;
 
-let current = 0;
-const answers = Array(TOTAL).fill(null);
+// ترتيب عرض الأسئلة عشوائي في كل محاولة (Fisher–Yates).
+// الإجابات تفضل متخزنة بترتيب الأسئلة الأصلي، فالسيرفر بيحسب النتيجة زي ما هو.
+const order = QUESTIONS.map((_, i) => i);
+for (let i = order.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [order[i], order[j]] = [order[j], order[i]];
+}
+
+let current = 0; // مكان السؤال في ترتيب العرض
+const answers = Array(TOTAL).fill(null); // بترتيب الأسئلة الأصلي
+const qIndex = () => order[current];
 
 const el = (id) => document.getElementById(id);
 
@@ -24,7 +33,7 @@ function renderProgress() {
 }
 
 function renderOption(option, index) {
-  const selected = answers[current] === index;
+  const selected = answers[qIndex()] === index;
   const stateClass = selected
     ? 'bg-[#eff6ff] border-[#4c7cb2] border-t-[0.5px] border-l-[0.5px] border-r-4 border-b-4 md:border-t md:border-l md:border-r-[6px] md:border-b-[6px] shadow-[0px_0px_3.5px_0px_rgba(202,218,237,0.5)]'
     : 'bg-white border-[0.6px] border-[#c1c1c1] hover:border-[#4c7cb2]';
@@ -38,7 +47,7 @@ function renderOption(option, index) {
 
 function renderNav() {
   const isLast = current === TOTAL - 1;
-  const answered = answers[current] !== null;
+  const answered = answers[qIndex()] !== null;
   const nextClass = answered
     ? 'bg-brand-primary text-white hover:bg-[#102744] cursor-pointer'
     : 'bg-[rgba(32,74,122,0.5)] text-[rgba(246,246,246,0.7)] cursor-not-allowed';
@@ -59,21 +68,21 @@ function renderNav() {
 
   el('pt-prev')?.addEventListener('click', () => goTo(current - 1));
   el('pt-next').addEventListener('click', () => {
-    if (answers[current] === null) return;
+    if (answers[qIndex()] === null) return;
     if (isLast) showResult();
     else goTo(current + 1);
   });
 }
 
 function renderQuestion() {
-  const q = QUESTIONS[current];
+  const q = QUESTIONS[qIndex()];
   el('pt-question-number').textContent = `${current + 1}.`;
   el('pt-question-number').removeAttribute('dir');
   el('pt-question-text').textContent = q.text;
   el('pt-options').innerHTML = q.options.map(renderOption).join('');
   el('pt-options').querySelectorAll('.pt-option').forEach((btn) => {
     btn.addEventListener('click', () => {
-      answers[current] = Number(btn.dataset.index);
+      answers[qIndex()] = Number(btn.dataset.index);
       renderQuestion();
       el('pt-options').querySelector(`[data-index="${btn.dataset.index}"]`)?.focus();
     });
