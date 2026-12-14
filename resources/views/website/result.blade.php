@@ -190,7 +190,7 @@
   
 
   @guest
-    @include('website.partials.auth-dialogs')
+    @include('website.partials.auth-dialogs', ['qaPurpose' => 'report'])
   @endguest
 
 <script>

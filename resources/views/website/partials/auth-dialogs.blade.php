@@ -2,6 +2,7 @@
     نوافذ التسجيل السريع والدخول السريع (Figma: "إنشاء حساب جديد" 3414:6187 و"تسجيل الدخول" 3414:6154) للزوار بس.
     بتتفتح من أي زر عليه data-auth-gate="<next>" (ابدأ التقييم / عرض التقرير): window.AuthDialogs.open('signup'|'signin', next).
     بعد النجاح بنروح للصفحة اللي كان رايحلها (?next= بيتعالج في AuthController). صفحتا /login و/register الكاملتان زي ما هما.
+    العنوان: "... لبدء الاختبار" لأن النافذة بتظهر قبل الاختبار؛ صفحة نتيجة عجلة الحياة بتبعت ['qaPurpose' => 'report'] فبيفضل "... للوصول إلى تقريرك".
     المقاسات: موبايل 361px (قياس Figma) ← 460px (≥640) ← 640px بعمودين (≥768) ← 720px (≥1024)؛ الدخول أصغر دايماً.
     التخطيط (الحجم والحقول والتمرير) CSS عادي في الـ <style> تحت عشان يشتغل حتى لو ملف Tailwind المبني قديم؛ الألوان/الخطوط بس من Tailwind.
 --}}
@@ -145,7 +146,7 @@
         <section data-ad-panel="signup" class="qa-section">
           <div class="qa-head">
             <div class="qa-badge"><img src="{{ $img }}/lock.svg" alt="" /></div>
-            <h2 id="qa-title-signup" class="qa-title">{{ cms('auth.quick.title', 'إنشاء حساب جديد للوصول إلى تقريرك') }}</h2>
+            <h2 id="qa-title-signup" class="qa-title">{{ ($qaPurpose ?? 'test') === 'report' ? cms('auth.quick.title', 'إنشاء حساب جديد للوصول إلى تقريرك') : cms('auth.quick.title_test', 'إنشاء حساب جديد لبدء الاختبار') }}</h2>
           </div>
 
           <form data-ad-form action="{{ route('quick-signup.post') }}" method="POST" novalidate class="qa-form">
@@ -178,7 +179,7 @@
         <section data-ad-panel="signin" class="qa-section" hidden>
           <div class="qa-head">
             <div class="qa-badge"><img src="{{ $img }}/lock.svg" alt="" /></div>
-            <h2 id="qa-title-signin" class="qa-title">{{ cms('auth.quick.signin_title', 'سجّل الدخول للوصول إلى تقريرك') }}</h2>
+            <h2 id="qa-title-signin" class="qa-title">{{ ($qaPurpose ?? 'test') === 'report' ? cms('auth.quick.signin_title', 'سجّل الدخول للوصول إلى تقريرك') : cms('auth.quick.signin_title_test', 'سجّل الدخول لبدء الاختبار') }}</h2>
           </div>
 
           <form data-ad-form action="{{ route('quick-login.post') }}" method="POST" novalidate class="qa-form">
