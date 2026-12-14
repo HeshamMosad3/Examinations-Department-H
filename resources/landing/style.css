@@ -629,7 +629,7 @@ body:has(#main-header) { padding-top: 0; }
   #challenge, #courses, #about, #certifications { padding: 0; margin-top: 47.6px; }   /* every section the same gap (40px after the column zoom) */
   .home-rest { padding-bottom: 46px; }                 /* 64px to the footer */
 
-  .home-col #quiz-widget { width: 100%; max-width: none; padding: 20px 11.9px 19px; border-radius: 16.7px; }
+  .home-col #quiz-widget { width: 100%; max-width: 292px; margin-inline: auto; padding: 20px 11.9px 19px; border-radius: 16.7px; }   /* as wide as the free-offer box and buttons above it, so it keeps the same 11px off the courses panel */
   #quiz-question-card > div:first-child > div:first-child { height: 33px; }
   #quiz-question-card > div:first-child > div:nth-child(2) { margin-top: 10.4px; }
   #quiz-question-card > div:first-child h3 { font-size: 14.3px; line-height: 21px; }
