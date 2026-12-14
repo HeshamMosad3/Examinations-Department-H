@@ -85,7 +85,7 @@
             </h4>
           </div>
           <p class="text-[12px] sm:text-[14px] md:text-[23px] text-[#262626] text-center font-normal leading-[1.3] font-messiri mt-1 sm:mt-2">
-            {{ cms('home.perceptual.auditory_line_1', 'تسمع وتفهم') }}<br />{{ cms('home.perceptual.auditory_line_2', 'الأصوات.') }}
+            {{ cms('home.perceptual.auditory_line_1', 'تسمع وتفهم') }}<br />{{ cms('home.perceptual.auditory_line_2', 'الأصوات') }}
           </p>
         </div>
 
@@ -115,7 +115,7 @@
             </h4>
           </div>
           <p class="text-[12px] sm:text-[14px] md:text-[23px] text-[#262626] text-center font-normal leading-[1.3] font-messiri mt-1 sm:mt-2">
-            {{ cms('home.perceptual.visual_line_1', 'ترى وتلاحظ') }}<br />{{ cms('home.perceptual.visual_line_2', 'التفاصيل.') }}
+            {{ cms('home.perceptual.visual_line_1', 'ترى وتلاحظ') }}<br />{{ cms('home.perceptual.visual_line_2', 'التفاصيل') }}
           </p>
         </div>
 

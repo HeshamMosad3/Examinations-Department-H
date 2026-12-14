@@ -32,12 +32,12 @@
   ];
 
   $benefits = [
-    ['text' => cms('perceptual_explore.benefits.item_1', 'تتعرف على نقاط قوتك وفرص التطوير.'), 'color' => '#3b82f6', 'bg' => '#e9f1ff', 'ring' => '0 0 0 10px rgba(219,234,254,0.65), 0 0 0 20px rgba(239,246,255,0.4)'],
-    ['text' => cms('perceptual_explore.benefits.item_2', 'تكتشف نمطك في استقبال المعلومات.'), 'color' => '#06b6d4', 'bg' => '#e8fcff', 'ring' => '0 0 0 10px rgba(207,250,254,0.6), 0 0 0 20px rgba(236,254,255,0.4)'],
-    ['text' => cms('perceptual_explore.benefits.item_3', 'تطوّر أساليب التعلم المناسبة لك.'), 'color' => '#7c3aed', 'bg' => '#ebdfff', 'ring' => '0 0 0 10px rgba(237,233,254,0.65), 0 0 0 20px rgba(245,243,255,0.4)'],
-    ['text' => cms('perceptual_explore.benefits.item_4', 'تحسّن طريقة فهم وتذكر المعلومات.'), 'color' => '#0284c7', 'bg' => '#e9f7ff', 'ring' => '0 0 0 10px rgba(224,242,254,0.6), 0 0 0 20px rgba(240,249,255,0.4)'],
-    ['text' => cms('perceptual_explore.benefits.item_5', 'تطوّر مهارات التواصل مع الآخرين.'), 'color' => '#10b981', 'bg' => '#dffff4', 'ring' => '0 0 0 10px rgba(209,250,229,0.55), 0 0 0 20px rgba(236,253,245,0.4)'],
-    ['text' => cms('perceptual_explore.benefits.item_6', 'تحصل على توصيات عملية تناسب نتيجتك.'), 'color' => '#f59e0b', 'bg' => '#fff1db', 'ring' => '0 0 0 10px rgba(255,160,0,0.14)'],
+    ['text' => cms('perceptual_explore.benefits.item_1', 'تتعرف على نقاط قوتك وفرص التطوير'), 'color' => '#3b82f6', 'bg' => '#e9f1ff', 'ring' => '0 0 0 10px rgba(219,234,254,0.65), 0 0 0 20px rgba(239,246,255,0.4)'],
+    ['text' => cms('perceptual_explore.benefits.item_2', 'تكتشف نمطك في استقبال المعلومات'), 'color' => '#06b6d4', 'bg' => '#e8fcff', 'ring' => '0 0 0 10px rgba(207,250,254,0.6), 0 0 0 20px rgba(236,254,255,0.4)'],
+    ['text' => cms('perceptual_explore.benefits.item_3', 'تطوّر أساليب التعلم المناسبة لك'), 'color' => '#7c3aed', 'bg' => '#ebdfff', 'ring' => '0 0 0 10px rgba(237,233,254,0.65), 0 0 0 20px rgba(245,243,255,0.4)'],
+    ['text' => cms('perceptual_explore.benefits.item_4', 'تحسّن طريقة فهم وتذكر المعلومات'), 'color' => '#0284c7', 'bg' => '#e9f7ff', 'ring' => '0 0 0 10px rgba(224,242,254,0.6), 0 0 0 20px rgba(240,249,255,0.4)'],
+    ['text' => cms('perceptual_explore.benefits.item_5', 'تطوّر مهارات التواصل مع الآخرين'), 'color' => '#10b981', 'bg' => '#dffff4', 'ring' => '0 0 0 10px rgba(209,250,229,0.55), 0 0 0 20px rgba(236,253,245,0.4)'],
+    ['text' => cms('perceptual_explore.benefits.item_6', 'تحصل على توصيات عملية تناسب نتيجتك'), 'color' => '#f59e0b', 'bg' => '#fff1db', 'ring' => '0 0 0 10px rgba(255,160,0,0.14)'],
   ];
 
   $questionsLabel = ($questionsCount ?: 30) . ' ' . cms('perceptual_explore.hero.questions_unit', 'سؤال');
