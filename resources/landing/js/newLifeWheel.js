@@ -1174,13 +1174,34 @@ function breathingStep(now) {
 // Start breathing loop
 requestAnimationFrame(breathingStep);
 
-// IntersectionObserver for saving battery when wheel is not visible
+// The wheel only moves while it is on screen: it waits until about half of it is in view (so the journey isn't over
+// before the visitor scrolls to it), keeps going until it has almost left the screen, and its clock stands still
+// while it is hidden, so it carries on where it stopped instead of jumping ahead.
 if (typeof IntersectionObserver !== "undefined" && svg) {
+  let hiddenSince = performance.now();
+  if (options.autoPlay !== false) isWheelVisible = false;
+  const setWheelVisible = (visible) => {
+    if (visible === isWheelVisible) return;
+    const now = performance.now();
+    if (visible) {
+      const pausedFor = now - hiddenSince;
+      axisAnimState.forEach((anim) => { anim.segmentStartTime += pausedFor; });
+      if (journeyClockStarted) journeyStartedAt += pausedFor;
+      lastFrameTime = now;
+    } else {
+      hiddenSince = now;
+    }
+    isWheelVisible = visible;
+  };
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      isWheelVisible = entry.isIntersecting;
+    entries.forEach((entry) => {
+      const viewH = entry.rootBounds ? entry.rootBounds.height : window.innerHeight;
+      const shown = entry.intersectionRect.height;
+      const mostlyInView = entry.intersectionRatio >= 0.5 || shown >= viewH * 0.5;
+      if (!isWheelVisible && mostlyInView) setWheelVisible(true);
+      else if (isWheelVisible && entry.intersectionRatio < 0.1) setWheelVisible(false);
     });
-  }, { threshold: 0.05 });
+  }, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
   observer.observe(svg);
 }
 
