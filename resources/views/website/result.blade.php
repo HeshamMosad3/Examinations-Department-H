@@ -113,7 +113,7 @@
         </div>
 
         <svg id="wheelSvg" viewBox="0 0 361 450" xmlns="http://www.w3.org/2000/svg" class="absolute inset-0 size-full origin-top translate-x-[1%] -translate-y-[0.6%] lg:-translate-x-[0.6%] lg:translate-y-[1.1%] lg:scale-[.8956]" preserveAspectRatio="xMidYMid meet"></svg>
-        <p class="absolute left-1/2 bottom-[20px] lg:bottom-[23px] -translate-x-1/2 w-full px-4 text-center text-[11px] leading-[17px] lg:text-[20px] lg:leading-[27px] font-normal text-[#565656]">{{ cms('wheel_result.summary.wheel_note', 'تم تقييم توازنك وفقًا لإجاباتك عن الجوانب الثمانية.') }}</p>
+        <p class="absolute left-1/2 bottom-[20px] lg:bottom-[23px] -translate-x-1/2 w-full px-4 text-center text-[11px] leading-[17px] lg:text-[20px] lg:leading-[27px] font-normal text-[#565656]">{{ cms('wheel_result.summary.wheel_note', 'تم تقييم توازنك وفقًا لإجاباتك عن الجوانب الثمانية') }}</p>
       </section>
 
       <div class="flex flex-col gap-8 lg:gap-[24px] lg:flex-1 lg:min-w-0">

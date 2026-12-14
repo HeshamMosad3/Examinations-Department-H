@@ -77,7 +77,7 @@
       <img src="{{ $img }}/check-shield.svg" alt="" width="32" height="35" class="w-[32px] h-[35px] shrink-0" />
       <h1 class="font-semibold text-[36px] leading-[1.5] text-[#204a7a] whitespace-nowrap">{{ cms('wheel_report.title', 'تقرير نتائج مقياس عجلة الحياة') }}</h1>
     </div>
-    <p class="font-medium text-[25px] leading-normal text-[#262626]">{{ cms('wheel_report.subtitle', 'اكتشف مستوى التوازن في جوانب حياتك الثمانية وحدّد أولوياتك للنمو والتطوير.') }}</p>
+    <p class="font-medium text-[25px] leading-normal text-[#262626]">{{ cms('wheel_report.subtitle', 'اكتشف مستوى التوازن في جوانب حياتك الثمانية وحدّد أولوياتك للنمو والتطوير') }}</p>
   </header>
 
   <!-- Report info -->

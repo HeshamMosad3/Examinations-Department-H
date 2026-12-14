@@ -98,7 +98,7 @@
       </div>
       <div class="text-right flex-1 min-w-0">
         <p class="font-messiri font-semibold text-[#262626] text-[14px] md:text-[17px]">{{ cms('wheel_test.reminder.title', 'تذكّر') }}</p>
-        <p class="font-messiri font-medium text-[#565656] text-[12.5px] md:text-[17px] mt-0.5 md:mt-1 leading-snug">{{ cms('wheel_test.reminder.text', 'اختر الإجابة الأقرب إليك لا توجد إجابة صحيحة أو خاطئة.') }}</p>
+        <p class="font-messiri font-medium text-[#565656] text-[12.5px] md:text-[17px] mt-0.5 md:mt-1 leading-snug">{{ cms('wheel_test.reminder.text', 'اختر الإجابة الأقرب إليك لا توجد إجابة صحيحة أو خاطئة') }}</p>
       </div>
     </div>
 

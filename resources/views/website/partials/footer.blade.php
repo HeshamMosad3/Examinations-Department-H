@@ -18,7 +18,7 @@
           <img src="{{ cms_image('global.footer.logo', '/assets/website/images/footer-logo.png') }}" alt="شعار دار الرؤى للتدريب" class="w-[69px] h-[70px] lg:w-[81px] lg:h-[82px] object-contain object-bottom" />
         </div>
         <p class="text-[#FEFEFE] text-[14px] leading-[1.5] mb-[28px] min-h-[49px] max-w-[247px]" style="font-family: 'El Messiri', sans-serif; font-weight: 500;">
-          {{ cms('global.footer.tagline', 'مع دار الرؤى للتدريب... نصنع مستقبلك بخبرات علمية ومهارات عملية.') }}
+          {{ cms('global.footer.tagline', 'مع دار الرؤى للتدريب... نصنع مستقبلك بخبرات علمية ومهارات عملية') }}
         </p>
         <div class="flex items-center gap-[14px]">
           <a href="{{ cms_url('global.footer.x_url', config('social.x')) }}" aria-label="حساب دار الرؤى للتدريب على منصة إكس" target="_blank" rel="noopener noreferrer" class="size-[31px] rounded-[5px] hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6B844]">

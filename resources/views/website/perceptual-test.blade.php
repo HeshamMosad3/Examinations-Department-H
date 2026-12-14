@@ -63,7 +63,7 @@
       </div>
       <div class="flex flex-col min-w-0">
         <p class="text-[14px] md:text-[17px] font-bold md:font-semibold text-[#262626] leading-normal md:leading-[1.5]">{{ cms('perceptual_test.reminder.title', 'تذكّر') }}</p>
-        <p class="text-[12px] md:text-[17px] font-medium text-[#565656] leading-normal pt-[2px]">{{ cms('perceptual_test.reminder.text', 'اختر الإجابة الأقرب إليك لا توجد إجابة صحيحة أو خاطئة.') }}</p>
+        <p class="text-[12px] md:text-[17px] font-medium text-[#565656] leading-normal pt-[2px]">{{ cms('perceptual_test.reminder.text', 'اختر الإجابة الأقرب إليك لا توجد إجابة صحيحة أو خاطئة') }}</p>
       </div>
     </div>
 

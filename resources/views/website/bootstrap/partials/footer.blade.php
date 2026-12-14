@@ -28,7 +28,7 @@
       {{-- Logo & social --}}
       <div class="bs-fcol bs-fcol-brand">
         <img src="{{ cms_image('global.footer.logo', '/assets/website/images/footer-logo.png') }}" alt="شعار دار الرؤى للتدريب" class="bs-footer-logo" />
-        <p class="bs-footer-tagline">{{ cms('global.footer.tagline', 'مع دار الرؤى للتدريب... نصنع مستقبلك بخبرات علمية ومهارات عملية.') }}</p>
+        <p class="bs-footer-tagline">{{ cms('global.footer.tagline', 'مع دار الرؤى للتدريب... نصنع مستقبلك بخبرات علمية ومهارات عملية') }}</p>
         <div class="d-flex align-items-center gap-2">
           <a href="{{ cms_url('global.footer.x_url', config('social.x')) }}" class="bs-social" target="_blank" rel="noopener noreferrer" aria-label="حساب دار الرؤى للتدريب على منصة إكس"><img src="{{ $fi }}/x.svg" alt="" aria-hidden="true" width="31" height="31" /></a>
           <a href="{{ cms_url('global.footer.instagram_url', config('social.instagram')) }}" class="bs-social bs-social-bordered" target="_blank" rel="noopener noreferrer" aria-label="حساب دار الرؤى للتدريب على إنستغرام"><img src="{{ $fi }}/instagram.svg" alt="" aria-hidden="true" width="20" height="20" /></a>

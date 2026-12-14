@@ -170,7 +170,7 @@
                 </div>
                 <div class="absolute left-[30.59%] top-[10px] w-[62.1%] lg:left-[209.02px] lg:top-[20.63px] lg:w-[505px] flex flex-col gap-[4px] lg:gap-[8.431px] text-right">
                   <h3 class="text-[17px] lg:text-[35.831px] font-semibold text-[#204a7a] leading-[1.5]">{{ cms('life_wheel.steps.step_1_title', 'أجب بعفوية') }}</h3>
-                  <p class="text-[12px] lg:text-[25.292px] font-normal text-[#262626] leading-[1.5] lg:leading-normal">{{ cms('life_wheel.steps.step_1_text', 'اختر الإجابة الأقرب إلى واقعك دون تردد أو تفكير مفرط.') }}</p>
+                  <p class="text-[12px] lg:text-[25.292px] font-normal text-[#262626] leading-[1.5] lg:leading-normal">{{ cms('life_wheel.steps.step_1_text', 'اختر الإجابة الأقرب إلى واقعك دون تردد أو تفكير مفرط') }}</p>
                 </div>
               </div>
 
@@ -178,7 +178,7 @@
               <div role="listitem" class="absolute inset-[34.59%_7.95%_35.53%_9.23%] bg-[#f6f6f6] border lg:border-[2.108px] border-[#afc8e6] rounded-[16px] lg:rounded-[33.723px] backdrop-blur-[6px] lg:backdrop-blur-[12.646px]">
                 <div class="absolute left-[7.13%] top-[12px] w-[71.9%] lg:left-[179.92px] lg:top-[25.29px] lg:w-[448.94px] flex flex-col gap-[4px] lg:gap-[8.431px] text-right">
                   <h3 class="text-[17px] lg:text-[35.831px] font-semibold text-[#204a7a] leading-[1.5]">{{ cms('life_wheel.steps.step_2_title', 'قيم جوانب حياتك') }}</h3>
-                  <p class="text-[12px] lg:text-[25.292px] font-normal text-[#262626] leading-[1.5] lg:leading-normal">{{ cms('life_wheel.steps.step_2_text', 'مر على مختلف الجوانب وأجب عن أسئلتها بدقة وصدق.') }}</p>
+                  <p class="text-[12px] lg:text-[25.292px] font-normal text-[#262626] leading-[1.5] lg:leading-normal">{{ cms('life_wheel.steps.step_2_text', 'مر على مختلف الجوانب وأجب عن أسئلتها بدقة وصدق') }}</p>
                 </div>
                 <div class="absolute left-[82.44%] top-[12px] size-[44px] rounded-[16px] lg:left-[668.92px] lg:top-[25.29px] lg:size-[92.738px] lg:rounded-[33.723px] bg-[#e9edf2] flex items-center justify-center" aria-hidden="true">
                   <img src="/assets/website/images/life-wheel-explore/m-step-finger.svg" alt="" width="15.9041" height="21.5003" class="lg:hidden w-[15.904px] h-[21.5px]" />

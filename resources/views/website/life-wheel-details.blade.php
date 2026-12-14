@@ -228,7 +228,7 @@
               <img alt="شعار دار الرؤى للتدريب" class="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src="{{ cms_image('global.footer.logo', '/assets/website/images/footer-logo.png') === '/assets/website/images/footer-logo.png' ? $d . '/footer-logo.png' : cms_image('global.footer.logo', '/assets/website/images/footer-logo.png') }}" />
             </div>
             <div class="[word-break:break-word] font-cairo font-medium h-[49px] leading-[0] min-w-full not-italic relative shrink-0 text-[#fefefe] text-[0px] text-right w-[min-content] whitespace-pre-wrap">
-              <p class="font-messiri leading-[normal] mb-0 text-[14px]" dir="auto">{{ cms('global.footer.tagline', 'مع دار الرؤى للتدريب... نصنع مستقبلك بخبرات علمية ومهارات عملية.') }}</p>
+              <p class="font-messiri leading-[normal] mb-0 text-[14px]" dir="auto">{{ cms('global.footer.tagline', 'مع دار الرؤى للتدريب... نصنع مستقبلك بخبرات علمية ومهارات عملية') }}</p>
             </div>
           </div>
           <div class="flex gap-[14px] items-center relative shrink-0">

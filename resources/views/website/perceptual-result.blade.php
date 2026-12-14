@@ -90,7 +90,7 @@
           <img src="{{ $img }}/check-shield.svg" alt="" width="32" height="35" class="w-[23px] h-[25px] lg:w-[32px] lg:h-[35px] shrink-0" />
           <h1 class="font-bold lg:font-semibold text-[18px] lg:text-[36px] leading-normal lg:leading-[1.5] text-[#204a7a] whitespace-nowrap">{{ cms('perceptual_result.header.title', 'تقرير نتائج مقياس الأنماط الإدراكية') }}</h1>
         </div>
-        <p class="font-medium text-[14px] lg:text-[25px] leading-normal text-[#262626] max-w-[311px] lg:max-w-[602px]">{{ cms('perceptual_result.header.subtitle', 'اكتشف النمط الإدراكي، الغالب لديك (بصري، سمعي، أو حسي) لتحسين أساليب التعلم والتواصل.') }}</p>
+        <p class="font-medium text-[14px] lg:text-[25px] leading-normal text-[#262626] max-w-[311px] lg:max-w-[602px]">{{ cms('perceptual_result.header.subtitle', 'اكتشف النمط الإدراكي، الغالب لديك (بصري، سمعي، أو حسي) لتحسين أساليب التعلم والتواصل') }}</p>
       </header>
 
       <!-- Report info (Figma #3509:8539 / #3509:6503) -->
@@ -139,7 +139,7 @@
             @endforeach
           </tbody>
         </table>
-        <p class="bg-[#e9edf2] rounded-[8px] p-[10px] xl:px-[16px] xl:py-[12px] text-[12px] xl:text-[16px] leading-[20px] xl:leading-[24px] text-[#262626]">{{ str_replace(':max', (string) $styles->max('max'), cms('perceptual_result.scores.note', 'تعرض الدرجات نتائجك الفعلية في كل نمط من أصل :max.')) }}</p>
+        <p class="bg-[#e9edf2] rounded-[8px] p-[10px] xl:px-[16px] xl:py-[12px] text-[12px] xl:text-[16px] leading-[20px] xl:leading-[24px] text-[#262626]">{{ str_replace(':max', (string) $styles->max('max'), cms('perceptual_result.scores.note', 'تعرض الدرجات نتائجك الفعلية في كل نمط من أصل :max')) }}</p>
       </section>
 
       <!-- Four cards (Figma #3509:8645 / #3509:6619) -->

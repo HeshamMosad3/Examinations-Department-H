@@ -42,7 +42,7 @@
       @include('website.partials.perceptual-orbit', ['theme' => $report['theme'], 'percents' => null])
     </div>
 
-    <p class="absolute left-0 right-0 text-center font-normal text-[11px] xl:text-[20px] leading-[normal] text-[#565656] top-[426px] -translate-y-1/2 xl:top-[555px] whitespace-nowrap">{{ cms('perceptual_result.chart.note', 'تكامل أنماطك يرسم بصمتك الخاصة في الفهم والتعلّم.') }}</p>
+    <p class="absolute left-0 right-0 text-center font-normal text-[11px] xl:text-[20px] leading-[normal] text-[#565656] top-[426px] -translate-y-1/2 xl:top-[555px] whitespace-nowrap">{{ cms('perceptual_result.chart.note', 'تكامل أنماطك يرسم بصمتك الخاصة في الفهم والتعلّم') }}</p>
   </section>
 
   <div class="flex flex-col gap-6 xl:gap-[39px] w-full max-w-[361px] xl:max-w-none xl:w-[581px] xl:shrink-0 self-center xl:self-auto">

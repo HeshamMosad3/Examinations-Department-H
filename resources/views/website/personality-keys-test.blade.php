@@ -94,7 +94,7 @@
                     <span class="flex size-[36px] lg:size-[50px] shrink-0 items-center justify-center rounded-[12px] bg-[#fef9ec]" aria-hidden="true"><img src="{{ $dir }}/bulb.svg" alt="" class="block size-[18px] lg:size-[24px]" /></span>
                     <div class="flex flex-col lg:gap-[2px]">
                       <p class="font-bold lg:font-semibold text-[14px] lg:text-[17px] leading-normal lg:leading-[1.5] text-[#262626]">{{ cms('keys_test.remember.title', 'تذكّر') }}</p>
-                      <p class="font-medium text-[12px] lg:text-[17px] leading-normal text-[#565656]">{{ cms('keys_test.remember.text', 'اختر الإجابة الأقرب إليك لا توجد إجابة صحيحة أو خاطئة.') }}</p>
+                      <p class="font-medium text-[12px] lg:text-[17px] leading-normal text-[#565656]">{{ cms('keys_test.remember.text', 'اختر الإجابة الأقرب إليك لا توجد إجابة صحيحة أو خاطئة') }}</p>
                     </div>
                   </div>
 

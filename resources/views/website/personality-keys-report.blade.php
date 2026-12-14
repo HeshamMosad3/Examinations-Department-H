@@ -54,7 +54,7 @@
       <img src="{{ $pimg }}/check-shield.svg" alt="" width="32" height="35" class="w-[32px] h-[35px] shrink-0" />
       <h1 class="font-semibold text-[36px] leading-[1.5] text-[#204a7a] whitespace-nowrap">{{ cms('keys_report.title', 'تقرير نتائج مقياس مفاتيح الشخصية السبعة') }}</h1>
     </div>
-    <p class="font-medium text-[25px] leading-normal text-[#262626]">{{ cms('keys_report.subtitle', 'اكتشف أبرز مفاتيح شخصيتك السبعة ومستوى حضور كل مفتاح، وحدّد أولويات تطويرك.') }}</p>
+    <p class="font-medium text-[25px] leading-normal text-[#262626]">{{ cms('keys_report.subtitle', 'اكتشف أبرز مفاتيح شخصيتك السبعة ومستوى حضور كل مفتاح، وحدّد أولويات تطويرك') }}</p>
   </header>
 
   <!-- Report info -->
