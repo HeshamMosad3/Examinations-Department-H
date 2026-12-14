@@ -20,9 +20,9 @@
     $devices['m']['aud_col'] = 9; // وصف السمعي تحت خط الدائرة، مش عليه
   }
   $labels = [
-    'kin' => [cms('perceptual_result.orbit.kinesthetic_label', 'حسي'), cms('perceptual_result.orbit.kinesthetic_text', 'تشعر وتتفاعل مع ما حولك.')],
-    'aud' => [cms('perceptual_result.orbit.auditory_label', 'سمعي'), cms('perceptual_result.orbit.auditory_text', 'تسمع وتفهم الأصوات.')],
-    'vis' => [cms('perceptual_result.orbit.visual_label', 'بصري'), cms('perceptual_result.orbit.visual_text', 'ترى وتلاحظ التفاصيل.')],
+    'kin' => [cms('perceptual_result.orbit.kinesthetic_label', 'حسي'), cms('perceptual_result.orbit.kinesthetic_text', 'تشعر وتتفاعل مع ما حولك')],
+    'aud' => [cms('perceptual_result.orbit.auditory_label', 'سمعي'), cms('perceptual_result.orbit.auditory_text', 'تسمع وتفهم الأصوات')],
+    'vis' => [cms('perceptual_result.orbit.visual_label', 'بصري'), cms('perceptual_result.orbit.visual_text', 'ترى وتلاحظ التفاصيل')],
   ];
   $pillStyle = [
     'kin' => ['bg' => '#fdf2f8', 'border' => 'rgba(251,207,232,0.9)', 'text' => '#db2777'],

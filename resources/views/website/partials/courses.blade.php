@@ -29,8 +29,8 @@
 
       <!-- Subtitle from Figma (Single line on mobile matching Figma) -->
       <p class="home-services-sub text-[12px] min-[360px]:text-[13px] min-[390px]:text-[14px] md:text-[19px] font-medium text-[#334155] text-center max-w-[361px] md:max-w-none mx-auto font-messiri whitespace-nowrap">
-        <span class="md:hidden">{{ cms('home.courses.subtitle_mobile', 'اختر من خدماتنا المتنوعة لدعم رحلتك نحو التطوير والنمو.') }}</span>
-        <span class="hidden md:inline">{{ cms('home.courses.subtitle', 'اختر من بين خدماتنا المتنوعة، لتساعدك في رحلتك نحو التطوير والنمو.') }}</span>
+        <span class="md:hidden">{{ cms('home.courses.subtitle_mobile', 'اختر من خدماتنا المتنوعة لدعم رحلتك نحو التطوير والنمو') }}</span>
+        <span class="hidden md:inline">{{ cms('home.courses.subtitle', 'اختر من بين خدماتنا المتنوعة، لتساعدك في رحلتك نحو التطوير والنمو') }}</span>
       </p>
     </div>
 
@@ -59,8 +59,8 @@
         </div>
       </a>
 
-      <!-- Card 2: الشهادات الإحترافية (Figma #934:4581 / #875:7036 - 344x100 on Mobile) -->
-      <a href="{{ cms_url('home.courses.card_2_url', '#certifications') }}" aria-label="{{ cms('home.courses.card_2_title', 'الشهادات الإحترافية') }}: {{ rtrim(cms('home.courses.card_2_text', 'جرب اختبارات تجريبية موثوقة لاجتياز أشهر الشهادات الإحترافية.'), '.') }}" class="group flex items-center justify-between w-full max-w-[344px] md:max-w-[317px] lg:max-w-[396px] h-auto min-h-[115px] sm:min-h-[120px] md:min-h-[140px] lg:min-h-[166px] bg-[#F9F7F7] rounded-[19px] border border-[#B35769] border-r-[3px] md:border-r-[2px] hover:shadow-md transition-all duration-300 p-[10px_12px] sm:p-[13px_16px]">
+      <!-- Card 2: الشهادات الاحترافية (Figma #934:4581 / #875:7036 - 344x100 on Mobile) -->
+      <a href="{{ cms_url('home.courses.card_2_url', '#certifications') }}" aria-label="{{ cms('home.courses.card_2_title', 'الشهادات الاحترافية') }}: {{ rtrim(cms('home.courses.card_2_text', 'جرب اختبارات تجريبية موثوقة لاجتياز أشهر الشهادات الاحترافية.'), '.') }}" class="group flex items-center justify-between w-full max-w-[344px] md:max-w-[317px] lg:max-w-[396px] h-auto min-h-[115px] sm:min-h-[120px] md:min-h-[140px] lg:min-h-[166px] bg-[#F9F7F7] rounded-[19px] border border-[#B35769] border-r-[3px] md:border-r-[2px] hover:shadow-md transition-all duration-300 p-[10px_12px] sm:p-[13px_16px]">
         <!-- Icon container on right (first in RTL) -->
         <div class="w-[44px] h-[44px] md:w-[48px] md:h-[48px] lg:w-[54px] lg:h-[54px] rounded-[16px] bg-[#FBEBEE] flex items-center justify-center shrink-0" aria-hidden="true">
           <svg class="w-[20px] h-[20px] md:w-[22px] md:h-[22px] text-[#B35769]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -71,8 +71,8 @@
 
         <!-- Text in center -->
         <div class="flex-1 min-w-0 mr-2.5 ml-1.5 min-[370px]:mr-3 min-[370px]:ml-2 md:mr-4 md:ml-4 text-right">
-          <h3 class="text-[13.5px] min-[370px]:text-[14px] md:text-[17px] lg:text-[21px] font-bold md:font-semibold text-[#0B1628] mb-0.5 md:mb-2 group-hover:text-[#B35769] transition-colors whitespace-nowrap" style="font-family: 'El Messiri', sans-serif;">{{ cms('home.courses.card_2_title', 'الشهادات الإحترافية') }}</h3>
-          <p class="text-[11px] min-[370px]:text-[12px] md:text-[14px] lg:text-[17px] font-semibold md:font-medium leading-snug md:leading-normal text-[#565656]" style="font-family: 'El Messiri', sans-serif;">{{ cms('home.courses.card_2_text', 'جرب اختبارات تجريبية موثوقة لاجتياز أشهر الشهادات الإحترافية.') }}</p>
+          <h3 class="text-[13.5px] min-[370px]:text-[14px] md:text-[17px] lg:text-[21px] font-bold md:font-semibold text-[#0B1628] mb-0.5 md:mb-2 group-hover:text-[#B35769] transition-colors whitespace-nowrap" style="font-family: 'El Messiri', sans-serif;">{{ cms('home.courses.card_2_title', 'الشهادات الاحترافية') }}</h3>
+          <p class="text-[11px] min-[370px]:text-[12px] md:text-[14px] lg:text-[17px] font-semibold md:font-medium leading-snug md:leading-normal text-[#565656]" style="font-family: 'El Messiri', sans-serif;">{{ cms('home.courses.card_2_text', 'جرب اختبارات تجريبية موثوقة لاجتياز أشهر الشهادات الاحترافية.') }}</p>
         </div>
 
         <!-- Arrow button on left (last in RTL) -->

@@ -12,9 +12,9 @@
   $badgeStyle = fn ($b) => "background: {$b['bg']}; border-color: {$b['border']}; box-shadow: 0 17px 17px {$b['shadow']}, inset 0 5.7px 11.45px {$b['inset']};";
 
   $basicTypes = [
-    ['key' => 'visual', 'title' => cms('perceptual_explore.types.visual_title', 'بصري'), 'text' => cms('perceptual_explore.types.visual_text', 'يغلب عليك الإدراك البصري.'), 'card' => '#eff6ff', 'card_border' => 'rgba(30,90,249,0.3)'],
-    ['key' => 'auditory', 'title' => cms('perceptual_explore.types.auditory_title', 'سمعي'), 'text' => cms('perceptual_explore.types.auditory_text', 'يغلب عليك الإدراك السمعي.'), 'card' => '#f5f3ff', 'card_border' => 'rgba(124,58,237,0.3)'],
-    ['key' => 'sensory', 'title' => cms('perceptual_explore.types.kinesthetic_title', 'حسي'), 'text' => cms('perceptual_explore.types.kinesthetic_text', 'تشعر وتتفاعل مع ما حولك.'), 'card' => '#fdf2f8', 'card_border' => 'rgba(236,72,153,0.3)'],
+    ['key' => 'visual', 'title' => cms('perceptual_explore.types.visual_title', 'بصري'), 'text' => cms('perceptual_explore.types.visual_text', 'يغلب عليك الإدراك البصري'), 'card' => '#eff6ff', 'card_border' => 'rgba(30,90,249,0.3)'],
+    ['key' => 'auditory', 'title' => cms('perceptual_explore.types.auditory_title', 'سمعي'), 'text' => cms('perceptual_explore.types.auditory_text', 'يغلب عليك الإدراك السمعي'), 'card' => '#f5f3ff', 'card_border' => 'rgba(124,58,237,0.3)'],
+    ['key' => 'sensory', 'title' => cms('perceptual_explore.types.kinesthetic_title', 'حسي'), 'text' => cms('perceptual_explore.types.kinesthetic_text', 'تشعر وتتفاعل مع ما حولك'), 'card' => '#fdf2f8', 'card_border' => 'rgba(236,72,153,0.3)'],
   ];
   // ترتيب الشارات زي فيجما (من الشمال لليمين)
   $otherTypes = [
@@ -139,9 +139,9 @@
             <div class="absolute rounded-full bg-brand-bg" style="left: {{ $u(193.52) }}; top: {{ $u(357.84) }}; width: {{ $u(207.54) }}; height: {{ $u(68.7) }}; filter: blur({{ $u(15.3) }})"></div>
 
             @foreach ([
-              ['key' => 'auditory', 'title' => cms('perceptual_explore.hero.auditory_title', 'سمعي'), 'text' => cms('perceptual_explore.hero.auditory_text', 'تسمع وتفهم الأصوات.'), 'box' => 'left: ' . $u(199.25) . '; top: 0; width: ' . $u(156.01), 'gap' => 5.73, 'tgap' => 2.86, 'tw' => 110.21],
-              ['key' => 'sensory', 'title' => cms('perceptual_explore.hero.kinesthetic_title', 'حسي'), 'text' => cms('perceptual_explore.hero.kinesthetic_text', 'تشعر وتتفاعل مع ما حولك.'), 'box' => 'left: ' . $u(412.22) . '; top: ' . $u(236.17) . '; width: ' . $u(127.39), 'gap' => 8.59, 'tgap' => 5.73, 'tw' => 127.39],
-              ['key' => 'visual', 'title' => cms('perceptual_explore.hero.visual_title', 'بصري'), 'text' => cms('perceptual_explore.hero.visual_text', 'ترى وتلاحظ التفاصيل.'), 'box' => 'left: ' . $u(12.88) . '; top: ' . $u(221.85) . '; width: ' . $u(140.27), 'gap' => 5.73, 'tgap' => 5.73, 'tw' => 143.13],
+              ['key' => 'auditory', 'title' => cms('perceptual_explore.hero.auditory_title', 'سمعي'), 'text' => cms('perceptual_explore.hero.auditory_text', 'تسمع وتفهم الأصوات'), 'box' => 'left: ' . $u(199.25) . '; top: 0; width: ' . $u(156.01), 'gap' => 5.73, 'tgap' => 2.86, 'tw' => 110.21],
+              ['key' => 'sensory', 'title' => cms('perceptual_explore.hero.kinesthetic_title', 'حسي'), 'text' => cms('perceptual_explore.hero.kinesthetic_text', 'تشعر وتتفاعل مع ما حولك'), 'box' => 'left: ' . $u(412.22) . '; top: ' . $u(236.17) . '; width: ' . $u(127.39), 'gap' => 8.59, 'tgap' => 5.73, 'tw' => 127.39],
+              ['key' => 'visual', 'title' => cms('perceptual_explore.hero.visual_title', 'بصري'), 'text' => cms('perceptual_explore.hero.visual_text', 'ترى وتلاحظ التفاصيل'), 'box' => 'left: ' . $u(12.88) . '; top: ' . $u(221.85) . '; width: ' . $u(140.27), 'gap' => 5.73, 'tgap' => 5.73, 'tw' => 143.13],
             ] as $node)
               @php $b = $badges[$node['key']]; @endphp
               <div class="absolute flex flex-col items-center" style="{{ $node['box'] }}; gap: {{ $u($node['tgap']) }}">

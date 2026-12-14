@@ -3,7 +3,7 @@
 
       <div class="home-test__head">
         <h2 id="hero-title" class="home-test__badge">{{ cms('home.hero.wheel_title', 'اختبار عجلة الحياة') }}</h2>
-        <p class="home-test__sub">{{ cms('home.hero.wheel_subtitle', 'قيّم مدى توازنك بين جوانب حياتك المختلفة.') }}</p>
+        <p class="home-test__sub">{{ cms('home.hero.wheel_subtitle', 'قيّم مدى توازنك بين جوانب حياتك المختلفة') }}</p>
       </div>
 
       <!-- ==================== THE WHEEL OF LIFE (عجلة الحياة) ==================== -->
