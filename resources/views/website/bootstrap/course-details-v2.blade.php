@@ -275,10 +275,18 @@
                       <p><span class="cdv2-only-d">{!! nl2br(e($cert['text'])) !!}</span><span class="cdv2-only-m">{!! nl2br(e($cert['text_m'] ?? $cert['text'])) !!}</span></p>
                     </div>
                     <img src="{{ $ic }}/l-Line82.svg" alt="" class="cdv2-cert-line" aria-hidden="true" loading="lazy" decoding="async" />
+                    @if (isset($cert['note']))
+                    <p class="cdv2-cert-note">
+                      @foreach ($cert['note'] as $line)
+                        <span>@foreach ($line as [$part, $strong])@if ($strong)<b>{{ $part }}</b>@else{{ $part }}@endif{{ $loop->last ? '' : ' ' }}@endforeach</span>
+                      @endforeach
+                    </p>
+                    @else
                     <div class="cdv2-price" dir="ltr">
                       <small>{{ $v2['certs']['tax'] }}</small>
                       <span class="cdv2-price-main"><span class="cdv2-price-val"><b>{{ $v2['certs']['currency'] }}</b><strong>{{ $cert['price'] }}</strong></span><img src="{{ $ic }}/l-FamiconsPricetagOutline.svg" alt="" width="14" height="14" loading="lazy" decoding="async" /></span>
                     </div>
+                    @endif
                   </div>
                 </div>
               </article>

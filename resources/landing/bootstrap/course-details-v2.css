@@ -188,6 +188,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .cdv2-cert--cbp .cdv2-cert-copy p { width: 202px; }
 .cdv2-cert-copy p { font-size: 12px; line-height: 1.5; font-weight: 600; color: #565656; text-align: right; }
 .cdv2-cert-line { width: 100%; height: 1px; }
+.cdv2-cert-note { width: 100%; font-size: 12px; line-height: 1.5; font-weight: 600; color: #565656; text-align: center; }
+.cdv2-cert-note span { display: block; white-space: nowrap; }
+.cdv2-cert-note b { font-weight: 700; color: #262626; }
 .cdv2-price { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
 .cdv2-price small { height: 33px; display: flex; align-items: center; font-size: 8px; line-height: 1.5; font-weight: 500; color: #64748B; white-space: nowrap; direction: rtl; }
 .cdv2-price-main { display: flex; align-items: center; gap: 11px; }
