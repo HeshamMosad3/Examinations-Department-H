@@ -483,12 +483,6 @@ body:has(#main-header) { padding-top: 0; }
 @media (min-width: 1024px) {
   .home-layout { --fc-w: 230px; --fc-gap: 24px; --fc-top: 150px; padding-top: 48px; }
   .home-rest > section { order: 0 !important; }
-  /* services cards share the narrower column instead of keeping their full-width minimum */
-  #courses .home-services { flex-wrap: wrap; }
-  #courses .home-services > a { flex: 1 1 240px; min-width: 0; min-height: 115px; }
-  #courses .home-services > a > .flex-1 { margin-inline: 10px; }
-  #courses .home-services h3 { font-size: 16px; white-space: normal; }
-  #courses .home-services p { font-size: 13.5px; }
 }
 @media (min-width: 1280px) {
   .home-layout { --fc-w: 280px; --fc-gap: 0px; }
@@ -560,20 +554,11 @@ body:has(#main-header) { padding-top: 0; }
   #challenge #quiz-action-btn { max-width: 597px; height: 64px; line-height: 1.5; }
   #challenge #quiz-action-btn svg { width: 22px; height: 22px; }
 
-  /* services: heading 111px, 48px to the cards; cards 269 × 125, 14px apart */
+  /* services: heading 111px, 48px to the cards */
   #courses > div > div:first-child { margin-bottom: 48px; }
   #courses > div > div:first-child > div:first-child { margin-bottom: 18px; }
   #courses-title { line-height: 45px !important; }
   #courses .home-services-sub { line-height: 47.4px; }
-  #courses .home-services { padding-inline: 22px; gap: 14px; flex-wrap: nowrap; }
-  #courses .home-services > a { flex: 1 1 0; max-width: 269px; height: 125px; min-height: 0; padding-block: 8px; }
-  #courses .home-services > a { padding-inline: 10px; }
-  #courses .home-services > a > div:first-child { width: 31.7px; height: 31.7px; border-radius: 9px; }
-  #courses .home-services > a > div:first-child svg { width: 18px; height: 18px; }
-  #courses .home-services > a > div:nth-child(2) { margin-inline: 8px 0; }
-  #courses .home-services > a > div:last-child { width: 32px; height: 32px; }
-  #courses .home-services h3 { font-size: 13px; font-weight: 700; margin-bottom: 3.6px; white-space: nowrap; }
-  #courses .home-services p { font-size: 12px; line-height: 1.5; }
 
   /* accreditations: heading 54px, 48px to the logos (169px circles) */
   #certifications > div > div:first-child { margin-bottom: 48px; }
@@ -647,8 +632,6 @@ body:has(#main-header) { padding-top: 0; }
   #courses > div > div:first-child > div:first-child { margin-bottom: 14px; }
   #courses-title, #testimonials-title, #certifications-title { line-height: 25px; }
   #courses .home-services-sub { line-height: 20px; }
-  #courses .home-services { padding: 13px 18px; gap: 17px; }
-  #courses .home-services > a { height: 81px; min-height: 0; padding-block: 8px; }
 
   #about > div > div:first-child { margin-bottom: 20px; }
   #testimonials-slider { padding-block: 0; }
@@ -661,6 +644,55 @@ body:has(#main-header) { padding-top: 0; }
   #certifications > div > div:first-child { margin-bottom: 28.6px; }
   #certifications > div > div:nth-child(2) { padding-block: 0; }
   #certifications .animate-marquee-right .rounded-full { width: 96px; height: 96px; }
+}
+
+/* ==================== Service cards (home page) ====================
+   Figma 4370:16193 (phone) and 4370:16119 (desktop). Every size is the Figma px × --u: on phones --u undoes the
+   0.84 column zoom, so the cards come out at the exact Figma size. In between there is no design: two per row,
+   the phone card enlarged. The thick right edge (background showing beside ::after) and the thin outline (::before) are
+   not CSS borders, because browsers round those to whole pixels. The small differences between the cards (--pt, --pr) are in the design. */
+.home-services { --u: calc(1px / 0.84); display: flex; flex-direction: column; gap: calc(12 * var(--u)); box-sizing: border-box; width: 100%; max-width: calc(258 * var(--u)); margin-inline: auto; padding: calc(12 * var(--u)) calc(14 * var(--u)) calc(11 * var(--u)); border-radius: calc(8 * var(--u)); background: #fff; box-shadow: 0 calc(2.169 * var(--u)) calc(6.145 * var(--u)) rgba(0, 0, 0, 0.12); }
+.service-card { --r: 12; --edge: 2.169; --line-w: 0.723; --pt: 9.72; --pr: 12.47; --tw: 137; position: relative; isolation: isolate; display: flex; align-items: flex-start; gap: calc(8 * var(--u)); box-sizing: border-box; min-height: calc(86 * var(--u)); padding: calc(var(--pt) * var(--u)) calc(var(--pr) * var(--u)) calc(9 * var(--u)) calc(9 * var(--u)); border-radius: calc(var(--r) * var(--u)); background: linear-gradient(to left, var(--accent) calc(var(--r) * var(--u)), var(--bg-outer, var(--bg)) 0); font-family: 'El Messiri', sans-serif; text-align: right; transition: filter .3s ease; }
+.service-card::before, .service-card::after { content: ''; position: absolute; z-index: -1; }
+.service-card::after { z-index: -2; inset: 0 calc(var(--edge) * var(--u)) 0 0; border-radius: calc(var(--r) * var(--u)) calc((var(--r) - var(--edge)) * var(--u)) calc((var(--r) - var(--edge)) * var(--u)) calc(var(--r) * var(--u)) / calc(var(--r) * var(--u)); background: var(--bg-outer, var(--bg)); }
+.service-card::before { inset: 0 calc(2 * var(--u)) 0 0; border-radius: calc(12 * var(--u)); background: var(--bg); box-shadow: inset 0 0 0 calc(var(--line-w) * var(--u)) var(--line); }
+.service-card--blue { --accent: #204A7A; --line: #204A7A; --ink: #4F6EA5; --bg: #F2F5FA; --ico: #DEE4EB; }
+.service-card--rose { --accent: #B46373; --line: #B35769; --ink: #B35769; --bg: #F9F7F7; --bg-outer: #fff; --ico: #FBEBEE; }
+.service-card--purple { --accent: #735297; --line: #735297; --ink: #735297; --bg: #F5EFFF; --ico: #E9DDFF; --r: 10; --pt: 10; --pr: 12.36; }
+.service-card--gold { --accent: #C9952A; --line: #9F7B30; --line-w: 0.5; --ink: #BB8037; --bg: #FFFAF3; --ico: #FFF1DF; --pt: 9; --pr: 12; --tw: 120; margin-top: calc(5 * var(--u)); }
+.service-card__icon { flex: none; display: flex; align-items: center; justify-content: center; width: calc(31.81 * var(--u)); height: calc(31.81 * var(--u)); border-radius: calc(11.57 * var(--u)); background: var(--ico); color: var(--ink); }
+.service-card__icon svg { flex: none; width: calc(13.01 * var(--u)); height: calc(13.01 * var(--u)); stroke-width: 1.417; }
+.service-card--purple .service-card__icon svg { width: calc(22.28 * var(--u)); height: calc(13.59 * var(--u)); stroke-width: 1.49; transform: translate(calc(-0.79 * var(--u)), calc(0.29 * var(--u))); }   /* the drawing is off-centre in its box */
+.service-card--gold .service-card__icon svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); stroke-width: 1.333; }
+.service-card__body { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.service-card__title { margin: 0; font-size: calc(10 * var(--u)); font-weight: 700; line-height: calc(16 * var(--u)); color: #262626; }
+.service-card__text { margin: 0; max-width: calc(var(--tw) * var(--u)); min-height: calc(28 * var(--u)); font-size: calc(9 * var(--u)); font-weight: 600; line-height: calc(14 * var(--u)); color: #565656; }   /* --tw: the same line breaks as the design */
+.service-card__more { display: flex; align-items: flex-start; gap: calc(5.95 * var(--u)); margin-top: calc(8 * var(--u)); font-size: calc(8 * var(--u)); font-weight: 700; line-height: calc(12 * var(--u)); white-space: nowrap; color: #262626; }
+.service-card__more svg { flex: none; width: calc(9 * var(--u)); height: calc(9 * var(--u)); stroke-width: 1.444; transition: transform .2s ease; }
+.service-card:hover, .service-card:focus-visible { filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.12)); }
+.service-card:hover .service-card__more svg { transform: translateX(-4px); }
+@media (min-width: 640px) {
+  .home-services { --u: 1.5px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 720px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .service-card--gold { margin-top: 0; }
+}
+@media (min-width: 1280px) {
+  .home-services { --u: 1px; grid-template-columns: 199fr 200fr 200fr 200fr; gap: 11px; max-width: 832px; }
+  .service-card { --r: 10.866; --edge: 1.811; --line-w: 0.543; flex-direction: column; gap: 16px; min-height: 181px; padding-bottom: 16px; padding-left: 4px; }
+  .service-card::before { border-radius: 10.866px; }
+  .service-card--blue { --accent: #4F6EA5; --line: #4F6EA5; --pt: 19; --pr: 17.11; }
+  .service-card--rose { --accent: #B35769; --bg-outer: #F9F7F7; --pt: 18; --pr: 15.11; }
+  .service-card--purple { --ico: #E7E2F0; --pt: 18; --pr: 19.51; }
+  .service-card--gold { --pt: 19; --pr: 19.12; }
+  .service-card__icon { width: 31.69px; height: 31.69px; border-radius: 9.055px; }
+  .service-card__icon svg { width: 16.81px; height: 16.81px; stroke-width: 0.911; }
+  .service-card--purple .service-card__icon svg { width: 29.88px; height: 18.11px; stroke-width: 0.904; transform: none; }
+  .service-card--gold .service-card__icon svg { width: 20px; height: 20px; stroke-width: 1.2; }
+  .service-card__body { flex: none; width: 100%; }
+  .service-card__title { padding-bottom: 1px; font-size: 13px; line-height: 19px; white-space: nowrap; }
+  .service-card__text { max-width: 160px; min-height: 36px; margin-top: 6.5px; font-size: 12px; font-weight: 500; line-height: 18px; }
+  .service-card--purple .service-card__text { max-width: 145px; }
+  .service-card__more { gap: 5.63px; margin-top: 15px; font-size: 11px; line-height: 17px; }
+  .service-card__more svg { width: 13px; height: 13px; stroke-width: 1; }
 }
 
 /* Phone menu (Figma 4248:14557) */
