@@ -91,13 +91,14 @@
             <article class="course-card">
               @php($coverFile = 'assets/website/images/courses/covers/'.($c['slug'] ?? '').'.webp')
               @if (! empty($c['slug']) && is_file(public_path($coverFile)))
+              @php($coverV = filemtime(public_path($coverFile))) {{-- new URL when the image changes, so browsers drop the old one --}}
               {{-- Figma cover: photo + title + details flattened into one image (Figma 4165:18294–18311), so "Save image as" keeps the details --}}
               <div class="course-cover course-cover--img">
-                <a href="{{ route('courses.show', $c['slug']) }}" class="course-cover-link" tabindex="-1" aria-hidden="true"><img src="/{{ $coverFile }}" srcset="/{{ str_replace('.webp', '-2x.webp', $coverFile) }} 796w, /{{ $coverFile }} 1194w" sizes="(min-width: 1200px) 400px, (min-width: 768px) 50vw, 100vw"
+                <a href="{{ route('courses.show', $c['slug']) }}" class="course-cover-link" tabindex="-1" aria-hidden="true"><img src="/{{ $coverFile }}?v={{ $coverV }}" srcset="/{{ str_replace('.webp', '-2x.webp', $coverFile) }}?v={{ $coverV }} 796w, /{{ $coverFile }}?v={{ $coverV }} 1194w" sizes="(min-width: 1200px) 400px, (min-width: 768px) 50vw, 100vw"
                   width="1194" height="1077" class="course-cover-flat" loading="lazy" decoding="async"
-                  alt="{{ $c['title'] }} – دار الرؤى للتدريب، {{ $c['status'] ?? 'أونلاين' }}. الساعات التدريبية: {{ $c['hours'] }}، المدة الكلية: {{ $c['days'] }}، مجانية (لا تشمل الشهادة)، معتمدة برقم اعتماد {{ $c['accr'] }}" /></a>
+                  alt="{{ $c['title'] }} – دار الرؤى للتدريب، {{ $c['status'] ?? 'أونلاين | حضوري' }}. الساعات التدريبية: {{ $c['hours'] }}، المدة الكلية: {{ $c['days'] }}، مجانية (التسجيل المبدئي والمادة العلمية)، معتمدة برقم اعتماد {{ $c['accr'] }}" /></a>
                 {{-- live status pill over the image (the image has none); a course can set 'status' in resources/data/courses.php --}}
-                <span class="status-pill"><i aria-hidden="true"></i>{{ $c['status'] ?? 'أونلاين' }}</span>
+                <span class="status-pill"><i aria-hidden="true"></i>{{ $c['status'] ?? 'أونلاين | حضوري' }}</span>
               </div>
               @else
               <div class="course-cover">
@@ -112,7 +113,7 @@
                       <span class="brand-pill-logo"><img src="/assets/website/images/logo.png" alt="" /></span>
                       <span class="brand-pill-text"><b>دار الرؤى</b><small>DAR AL-RUAA</small></span>
                     </span>
-                    <span class="status-pill"><i aria-hidden="true"></i>{{ $c['status'] ?? 'أونلاين' }}</span>
+                    <span class="status-pill"><i aria-hidden="true"></i>{{ $c['status'] ?? 'أونلاين | حضوري' }}</span>
                   </div>
 
                   <div class="cover-title-block">
@@ -138,7 +139,7 @@
                     <div class="trust-box">
                       <div class="trust-row">
                         <span class="trust-ico trust-ico--green"><img src="{{ $ico }}/gift.svg" alt="" aria-hidden="true" /></span>
-                        <div><strong>مجـانـيــة</strong><small>(لا تشمل الشهادة)</small></div>
+                        <div><strong>مجـانـيــة</strong><small>التسجيل المبدئي والمادة العلمية</small></div>
                       </div>
                       <div class="trust-row trust-row--accr">
                         <span class="trust-ico trust-ico--gold"><img src="{{ $ico }}/accredited-check.svg" alt="" aria-hidden="true" /></span>
