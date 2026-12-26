@@ -39,6 +39,7 @@ class PerceptualReportBuilder
             'summary_headline' => $summary['headline'] ?? str_replace(':title', $level->title_ar, cms('perceptual_result.sections.summary_headline', 'تشير إجاباتك إلى أن :title هو الأبرز لديك.')),
             'summary_points' => $summary ? $summary['points'] : array_values(array_filter([$strengths[0] ?? null, $howToLearn[0] ?? null])),
             'strategies_title' => $level->strategies_title_ar ?: cms('perceptual_result.sections.strategies_title', 'كيف تستفيد من نمطك'),
+            'strategies_title_mobile' => $level->strategies_title_ar ?: cms('perceptual_result.sections.strategies_title_mobile', 'كيف تستفيد من نمطك؟'),
             'strengths_text' => $paragraph($strengths),
             'development_text' => $paragraph($development),
             'strategies_text' => $paragraph($howToLearn),

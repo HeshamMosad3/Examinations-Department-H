@@ -16,8 +16,11 @@
   // من غير حبّة النسبة (التصميم الجديد): الحسي أنزل شوية على الديسكتوب، ووصف البصري على الموبايل بيطلع لفوق
   if (! $percents) {
     $devices['d']['kin_dt'] = -7;
-    $devices['m']['vis_cap_y'] = 50;
-    $devices['m']['aud_col'] = 9; // وصف السمعي تحت خط الدائرة، مش عليه
+    $devices['m']['vis']['cy'] = 50;
+    // وصف السمعي ينزل تحت القوس التخين في باقي الأنماط؛ في البصري القوس بعيد عنه (Figma 4248:14646)
+    if (($report['active_styles'] ?? []) !== ['visual']) {
+        $devices['m']['aud_col'] = 9;
+    }
   }
   $labels = [
     'kin' => [cms('perceptual_result.orbit.kinesthetic_label', 'حسي'), cms('perceptual_result.orbit.kinesthetic_text', 'تشعر وتتفاعل مع ما حولك')],

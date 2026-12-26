@@ -19,25 +19,25 @@
       'key' => 'growth', 'expandable' => true, 'bg' => '#fffdf3', 'edge' => '#f59e0b', 'ring' => '#edd0c1', 'ring_m' => '#f3dbc9',
       'badge' => cms('perceptual_result.sections.development_badge', 'فرص نمو'), 'badge_bg' => '#fef5d0', 'badge_border' => 'rgba(234,220,163,0.8)', 'color' => '#92400e',
       'title' => cms('perceptual_result.sections.development_title', 'جوانب يمكن تطويرها'), 'icon_bg' => '#faf0c7', 'icon_border' => 'rgba(234,220,163,0.6)',
-      'icon' => 'bulb.svg', 'btn_bg' => '#fffffe', 'btn_border' => 'rgba(234,220,163,0.8)', 'chevron' => 'chevron-amber.svg', 'text' => $report['development_text'],
+      'icon' => 'bulb.svg', 'icon_m' => 'bulb-m.svg', 'border_m' => '#eadca3', 'btn_border_m' => '#faf0c7', 'btn_bg' => '#fffffe', 'btn_border' => 'rgba(234,220,163,0.8)', 'chevron' => 'chevron-amber.svg', 'text' => $report['development_text'],
     ],
     [
       'key' => 'strategies', 'expandable' => true, 'bg' => '#f6fbff', 'edge' => '#0ea5e9', 'ring' => '#9ecbe0', 'ring_m' => '#9ecbe0',
       'badge' => cms('perceptual_result.sections.strategies_badge', 'استراتيجيات'), 'badge_bg' => '#e2f3fe', 'badge_border' => 'rgba(191,228,247,0.8)', 'color' => '#1f7ca5',
-      'title' => $report['strategies_title'], 'icon_bg' => '#e2f3fe', 'icon_border' => 'rgba(191,228,247,0.6)',
-      'icon' => 'eye-sparkles.svg', 'btn_bg' => '#f9fcff', 'btn_border' => 'rgba(191,228,247,0.8)', 'chevron' => 'chevron-sky.svg', 'text' => $report['strategies_text'],
+      'title' => $report['strategies_title'], 'title_m' => $report['strategies_title_mobile'], 'icon_bg' => '#e2f3fe', 'icon_border' => 'rgba(191,228,247,0.6)',
+      'icon' => 'eye-sparkles.svg', 'icon_m' => 'eye-sparkles-m.svg', 'border_m' => '#bfe4f7', 'btn_border_m' => '#bfe4f7', 'btn_bg' => '#f9fcff', 'btn_border' => 'rgba(191,228,247,0.8)', 'chevron' => 'chevron-sky.svg', 'text' => $report['strategies_text'],
     ],
     [
-      'key' => 'remember', 'expandable' => false, 'bg' => '#f8f8ff', 'edge' => '#727dee', 'ring' => '#e9d9f9', 'ring_m' => '#e9d9f9',
-      'title' => cms('perceptual_result.sections.remember_title', 'تذكّر'), 'icon_bg' => '#e9ebfa', 'icon_border' => '#d1d4f3',
+      'key' => 'remember', 'expandable' => false, 'bg' => '#f8f8ff', 'edge' => '#727dee', 'edge_m' => '#6366f1', 'ring' => '#e9d9f9', 'ring_m' => '#e9d9f9',
+      'title' => cms('perceptual_result.sections.remember_title', 'تذكر'), 'icon_bg' => '#e9ebfa', 'icon_border' => '#d1d4f3',
       'icon' => 'bell.svg', 'text' => $report['remember_text'],
     ],
   ];
 
   $infoItems = [
-    ['icon' => 'user-check.svg', 'label' => cms('perceptual_result.info.beneficiary', 'المستفيد'), 'mlabel' => cms('perceptual_result.info.beneficiary_mobile', 'المستخدم'), 'value' => $beneficiary, 'w' => 'lg:w-[119px]', 'mw' => 'flex-1 min-w-[113px] lg:flex-none', 'wrap' => true],
-    ['icon' => 'date.svg', 'label' => cms('perceptual_result.info.date', 'تاريخ التنفيذ'), 'mlabel' => cms('perceptual_result.info.date', 'تاريخ التنفيذ'), 'value' => now()->format('d M Y'), 'w' => 'lg:w-[130px]', 'mw' => 'w-[99px]'],
-    ['icon' => 'report.svg', 'label' => cms('perceptual_result.info.report_code', 'رقم التقرير المعتمد'), 'mlabel' => cms('perceptual_result.info.report_code', 'رقم التقرير المعتمد'), 'value' => $reportCode, 'w' => 'lg:w-[241px]', 'mw' => 'w-[122px]'],
+    ['icon' => 'user-check.svg', 'label' => cms('perceptual_result.info.beneficiary', 'المستفيد'), 'mlabel' => cms('perceptual_result.info.beneficiary_mobile', 'المستخدم'), 'value' => $beneficiary, 'w' => 'w-[113px] pt-[17px] lg:w-auto lg:min-w-[119px] lg:mr-[10px]', 'icon_size' => 'size-[19px] lg:size-[32px]', 'label_h' => 'lg:h-[17px]', 'value_h' => 'min-h-[16px] max-lg:-my-[2px] lg:min-h-[28px]', 'wrap' => true],
+    ['icon' => 'date.svg', 'label' => cms('perceptual_result.info.date', 'تاريخ التنفيذ'), 'mlabel' => cms('perceptual_result.info.date', 'تاريخ التنفيذ'), 'value' => now()->format('d M Y'), 'w' => 'min-w-[99px] pt-[18px] lg:min-w-[130px]', 'icon_size' => 'size-[15px] lg:size-[27px]', 'label_h' => 'lg:h-[25px]', 'value_h' => 'h-[16px] lg:h-[23px]'],
+    ['icon' => 'report.svg', 'label' => cms('perceptual_result.info.report_code', 'رقم التقرير المعتمد'), 'mlabel' => cms('perceptual_result.info.report_code', 'رقم التقرير المعتمد'), 'value' => $reportCode, 'w' => 'min-w-[122px] pt-[17px] lg:min-w-[241px]', 'icon_size' => 'size-[19px] lg:size-[32px]', 'label_h' => 'lg:h-[25px]', 'value_h' => 'h-[21px] lg:h-[29px]'],
   ];
 @endphp
 <!DOCTYPE html>
@@ -74,7 +74,7 @@
   @include('website.partials.pdf-bar', ['back' => request()->fullUrlWithoutQuery(['pdf', 'print']), 'backLabel' => 'رجوع للنتيجة'])
 @endif
 
-<main id="pdf-root" class="w-full max-w-[393px] sm:max-w-[720px] lg:max-w-[1440px] mx-auto px-4 lg:px-[100px] pb-[48px] lg:pb-[112px] flex flex-col items-center gap-6 lg:gap-16">
+<main id="pdf-root" class="w-full max-w-[393px] sm:max-w-[720px] lg:max-w-[1440px] mx-auto px-4 lg:px-[48px] xl:px-[calc((100%-1240px)/2)] pb-[48px] lg:pb-[112px] flex flex-col items-center gap-6 lg:gap-16">
 
   <!-- Logo -->
   <a href="/" class="bg-[#204a7a] w-[77px] h-[79px] lg:w-[156px] lg:h-[138px] flex items-center justify-center shrink-0 px-[14px] py-[29px] lg:p-[14px]" aria-label="دار الرؤى للتدريب - الرئيسية">
@@ -86,27 +86,29 @@
 
       <!-- Heading (Figma #3509:8532 / #3509:6494) -->
       <header class="w-full flex flex-col items-center gap-2 lg:gap-5 text-center lg:max-w-[602px]">
-        <div class="flex items-center justify-center gap-[2px] lg:gap-[10px] pr-2 lg:pr-0 w-full">
+        <div class="flex items-center justify-center gap-[2px] lg:gap-[12px] pr-2 lg:pr-0 w-full h-[31px] lg:h-[54px]">
           <img src="{{ $img }}/check-shield.svg" alt="" width="32" height="35" class="w-[23px] h-[25px] lg:w-[32px] lg:h-[35px] shrink-0" />
-          <h1 class="font-bold lg:font-semibold text-[18px] lg:text-[36px] leading-normal lg:leading-[1.5] text-[#204a7a] whitespace-nowrap">{{ cms('perceptual_result.header.title', 'تقرير نتائج مقياس الأنماط الإدراكية') }}</h1>
+          <h1 class="font-bold lg:font-semibold text-[18px] lg:text-[36px] leading-[28px] lg:leading-[54px] text-[#204a7a] whitespace-nowrap">{{ cms('perceptual_result.header.title', 'تقرير نتائج مقياس الأنماط الإدراكية') }}</h1>
         </div>
-        <p class="font-medium text-[14px] lg:text-[25px] leading-normal text-[#262626] max-w-[311px] lg:max-w-[602px]">{{ cms('perceptual_result.header.subtitle', 'اكتشف النمط الإدراكي، الغالب لديك (بصري، سمعي، أو حسي) لتحسين أساليب التعلم والتواصل') }}</p>
+        <p class="font-medium text-[14px] lg:text-[25px] leading-[22px] lg:leading-[39px] text-[#262626] max-w-[311px] lg:max-w-[602px]">{{ cms('perceptual_result.header.subtitle', 'اكتشف النمط الإدراكي، الغالب لديك (بصري، سمعي، أو حسي) لتحسين أساليب التعلم والتواصل') }}</p>
       </header>
 
       <!-- Report info (Figma #3509:8539 / #3509:6503) -->
       <section class="w-full max-w-[361px] lg:max-w-none bg-white rounded-[16px] lg:rounded-[20px] drop-shadow-[0px_1px_4.55px_rgba(0,0,0,0.04)] flex flex-wrap lg:flex-nowrap items-start justify-center lg:justify-between gap-[10px] lg:px-12 lg:py-8">
         @foreach ($infoItems as $item)
-          <div class="flex flex-col items-center gap-2 lg:gap-4 p-[10px] lg:p-0 min-h-[117px] lg:min-h-0 {{ $item['mw'] }} lg:w-auto {{ $item['w'] }}">
+          <div class="flex flex-col items-center gap-2 lg:gap-4 lg:pt-0 min-h-[117px] lg:min-h-0 {{ $item['w'] }}">
             <div class="bg-[#fff0e4] rounded-[8px] lg:rounded-[11px] size-[32px] lg:size-[60px] flex items-center justify-center shrink-0">
-              <img src="{{ $img }}/{{ $item['icon'] }}" alt="" class="size-[19px] lg:size-[32px] object-contain" />
+              <img src="{{ $img }}/{{ $item['icon'] }}" alt="" class="{{ $item['icon_size'] }} object-contain" />
             </div>
-            <p class="font-medium text-[11px] lg:text-[18px] leading-[16.5px] text-[#565656] whitespace-nowrap lg:min-h-[25px]"><span class="lg:hidden">{{ $item['mlabel'] }}</span><span class="hidden lg:inline">{{ $item['label'] }}</span></p>
-            <p class="font-semibold text-[14px] lg:text-[25px] leading-[20px] text-[#1e293b] text-center max-w-full {{ ($item['wrap'] ?? false) ? 'max-lg:whitespace-normal max-lg:break-words' : '' }} whitespace-nowrap lg:min-h-[29px] lg:flex lg:items-center" dir="auto">{{ $item['value'] }}</p>
+            <p class="font-medium text-[11px] lg:text-[18px] leading-[16.5px] text-[#565656] whitespace-nowrap flex items-center relative top-[1px] h-[17px] {{ $item['label_h'] }}"><span class="lg:hidden">{{ $item['mlabel'] }}</span><span class="hidden lg:inline">{{ $item['label'] }}</span></p>
+            <p class="font-semibold text-[14px] lg:text-[25px] leading-[20px] text-[#1e293b] text-center max-w-full {{ ($item['wrap'] ?? false) ? 'max-lg:whitespace-normal max-lg:break-words' : '' }} whitespace-nowrap flex items-center {{ $item['value_h'] }}" dir="auto">{{ $item['value'] }}</p>
           </div>
         @endforeach
       </section>
 
-      @include('website.partials.perceptual-overview')
+      <div class="w-full xl:-mt-[4px] xl:-mb-[2px]">
+        @include('website.partials.perceptual-overview')
+      </div>
 
       <!-- درجاتك في الاختبار (Figma 4248:14859 / 4248:14706): درجات المستخدم الفعلية من قاعدة البيانات -->
       @php
@@ -119,7 +121,7 @@
         $topScore = $styles->max('score');
       @endphp
       <section class="w-full max-w-[361px] xl:max-w-none -mt-6 xl:mt-0 bg-white border-[1.5px] border-[#bac7d6] rounded-[16px] p-[16px] xl:p-[24px] flex flex-col gap-[16px] xl:gap-[20px]" aria-labelledby="pr-scores">
-        <h2 id="pr-scores" class="font-bold text-[17px] xl:text-[24px] leading-[26px] xl:leading-[36px] text-[#204a7a]">{{ cms('perceptual_result.scores.title', 'درجاتك في الاختبار') }}</h2>
+        <h2 id="pr-scores" class="font-bold text-[17px] xl:text-[24px] leading-[26px] xl:leading-[36px] text-[#204a7a] pr-[4px] xl:pr-[6px]">{{ cms('perceptual_result.scores.title', 'درجاتك في الاختبار') }}</h2>
         <table class="w-full table-fixed border-separate border-spacing-y-[8px] xl:border-spacing-y-[10px] -my-[8px] xl:-my-[10px]">
           <thead>
             <tr class="h-[40px] xl:h-[55px] text-[12px] xl:text-[16px] text-[#262626] font-medium">
@@ -139,41 +141,44 @@
             @endforeach
           </tbody>
         </table>
-        <p class="bg-[#e9edf2] rounded-[8px] p-[10px] xl:px-[16px] xl:py-[12px] text-[12px] xl:text-[16px] leading-[20px] xl:leading-[24px] text-[#262626]">{{ str_replace(':max', (string) $styles->max('max'), cms('perceptual_result.scores.note', 'تعرض الدرجات نتائجك الفعلية في كل نمط من أصل :max')) }}</p>
+        <p class="bg-[#e9edf2] rounded-[8px] p-[10px] pr-[13px] xl:px-[16px] xl:pr-[20px] xl:py-[12px] text-[12px] xl:text-[16px] leading-[20px] xl:leading-[24px] text-[#262626]">{{ str_replace(':max', (string) $styles->max('max'), cms('perceptual_result.scores.note', 'تعرض الدرجات نتائجك الفعلية في كل نمط من أصل :max')) }}</p>
       </section>
 
       <!-- Four cards (Figma #3509:8645 / #3509:6619) -->
-      <div class="w-full max-w-[361px] lg:max-w-none flex flex-col lg:grid lg:grid-cols-2 gap-6 lg:gap-x-[46px] lg:gap-y-16 items-start lg:items-stretch -mt-6 lg:mt-0">
+      <div class="w-full max-w-[361px] lg:max-w-none flex flex-col lg:grid lg:grid-cols-2 gap-6 lg:gap-x-[46px] lg:gap-y-16 items-start lg:items-stretch -mt-6 lg:mt-0 xl:w-[1246px] xl:-mx-[3px] xl:translate-x-[3px]">
         @foreach ($cards as $card)
-          <article class="relative border-r-[3px] lg:border-r-[5px] rounded-[17px] lg:rounded-[30px] w-full flex flex-col" style="background:{{ $card['bg'] }};border-right-color:{{ $card['edge'] }}" @if ($card['expandable']) data-expandable @endif>
-            <div class="rounded-[17px] lg:rounded-[30px] border lg:border-2 pt-[15px] pb-[17px] pr-[17px] pl-6 lg:pt-[25px] lg:pb-[26px] lg:pr-[30px] lg:pl-[40px] min-h-[174px] lg:min-h-[289px] flex-1 flex flex-col justify-between" style="border-color:{{ $card['ring'] }}">
-              <div class="flex-1 flex flex-col justify-between gap-[18px] lg:gap-[24px]">
-                <div class="flex flex-col gap-4 lg:gap-6">
-                  <div class="flex items-start justify-between gap-3">
-                    <div class="flex items-center gap-[10px] lg:gap-[18px] min-w-0">
-                      <div class="rounded-[12px] lg:rounded-[20px] border lg:border-[1.658px] size-[32px] lg:size-[54px] flex items-center justify-center shrink-0 p-px lg:p-[1.658px]" style="background:{{ $card['icon_bg'] }};border-color:{{ $card['icon_border'] }}">
-                        @if ($card['key'] === 'strategies')
-                          <span class="relative block size-[18px] lg:size-[30px] overflow-hidden"><span class="absolute inset-[8.33%_4.17%_12.5%_8.33%]"><img src="{{ $res }}/{{ $card['icon'] }}" alt="" class="absolute block max-w-none left-[-3.81%] top-0 w-[103.81%] h-[104.21%]" /></span></span>
-                        @else
-                          <img src="{{ $res }}/{{ $card['icon'] }}" alt="" class="size-[18px] lg:size-[30px]" />
-                        @endif
-                      </div>
-                      <h3 class="font-semibold text-[17px] lg:text-[28.191px] leading-[1.3] lg:leading-[1.5] text-[#262626] min-w-0">{{ $card['title'] }}</h3>
-                    </div>
-                    @if ($card['expandable'])
-                      <span class="shrink-0 rounded-full lg:rounded-[20px] border lg:border-[1.658px] px-[11px] py-[3px] lg:w-[145px] lg:h-[42px] lg:py-[5.658px] flex items-center justify-center font-bold text-[10px] lg:text-[20px] leading-normal whitespace-nowrap" style="background:{{ $card['badge_bg'] }};border-color:{{ $card['badge_border'] }};color:{{ $card['color'] }}">{{ $card['badge'] }}</span>
-                    @endif
+          <article class="relative border-r-[3px] lg:border-r-[5px] border-r-[color:var(--edge-m)] lg:border-r-[color:var(--edge)] rounded-[17px] lg:rounded-[30px] w-full flex flex-col" style="background:{{ $card['bg'] }};--edge:{{ $card['edge'] }};--edge-m:{{ $card['edge_m'] ?? $card['edge'] }};--ring:{{ $card['ring'] }};--ring-m:{{ $card['ring_m'] }};--line:{{ $card['icon_border'] }};--line-m:{{ $card['border_m'] ?? $card['icon_border'] }}" @if ($card['expandable']) data-expandable @endif>
+            <div class="rounded-[17px] lg:rounded-[30px] border lg:border-2 border-[color:var(--ring-m)] lg:border-[color:var(--ring)] pt-[14px] pr-[16px] pl-[23px] lg:pt-[23px] lg:pb-[28px] lg:pr-[28px] lg:pl-[38px] {{ $card['expandable'] ? 'pb-[19px] min-h-[174px]' : 'pb-[20px]' }} lg:min-h-[289px] flex-1 flex flex-col">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-[10px] lg:gap-[18px] min-w-0">
+                  <div class="rounded-[12px] lg:rounded-[20px] border lg:border-[1.658px] border-[color:var(--line-m)] lg:border-[color:var(--line)] size-[32px] lg:size-[54px] flex items-center justify-center shrink-0" style="background:{{ $card['icon_bg'] }}">
+                    @foreach ([[$card['icon_m'] ?? $card['icon'], 'size-[18px] lg:hidden'], [$card['icon'], 'hidden lg:block size-[30px]']] as [$icon, $iconSize])
+                      @if ($card['key'] === 'strategies')
+                        <span class="relative {{ $iconSize }} overflow-hidden"><span class="absolute inset-[8.33%_4.17%_12.5%_8.33%]"><img src="{{ $res }}/{{ $icon }}" alt="" class="absolute block max-w-none left-[-3.81%] top-0 w-[103.81%] h-[104.21%]" /></span></span>
+                      @else
+                        <img src="{{ $res }}/{{ $icon }}" alt="" class="{{ $iconSize }}" />
+                      @endif
+                    @endforeach
                   </div>
-                  <p class="font-semibold text-[12px] lg:text-[20px] leading-[1.5] text-[#565656] text-right @if ($card['expandable']) pr-clamp line-clamp-2 @endif" @if ($card['expandable']) data-card-text @endif>{{ $card['text'] }}</p>
+                  <h3 class="font-semibold text-[17px] lg:text-[28.191px] leading-[1.5] text-[#262626] min-w-0 relative top-[1px] lg:top-0">@if (($card['title_m'] ?? $card['title']) !== $card['title'])<span class="lg:hidden">{{ $card['title_m'] }}</span><span class="hidden lg:inline">{{ $card['title'] }}</span>@else{{ $card['title'] }}@endif</h3>
                 </div>
                 @if ($card['expandable'])
-                  <button type="button" data-toggle aria-expanded="false" class="pr-no-print self-start lg:w-[161px] lg:h-[50px] rounded-full lg:rounded-[30px] border lg:border-[1.658px] px-[13px] py-[5px] lg:px-[21.658px] lg:py-[9.658px] flex items-center justify-center gap-[6px] lg:gap-[10px] cursor-pointer font-bold text-[12px] lg:text-[19.899px] leading-normal whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2" style="background:{{ $card['btn_bg'] }};border-color:{{ $card['btn_border'] }};color:{{ $card['color'] }};--tw-ring-color:{{ $card['color'] }}">
-                    <span data-label-more>{{ cms('perceptual_result.sections.show_more', 'عرض المزيد') }}</span>
-                    <span data-label-less class="hidden">{{ cms('perceptual_result.sections.show_less', 'عرض أقل') }}</span>
-                    <img src="{{ $res }}/{{ $card['chevron'] }}" alt="" data-chevron class="w-[14px] h-[14px] lg:h-[23px] transition-transform duration-200" />
-                  </button>
+                  <span class="shrink-0 rounded-full lg:rounded-[20px] border lg:border-[1.658px] border-[color:var(--badge-m)] lg:border-[color:var(--badge)] px-[10px] h-[22px] lg:px-0 lg:w-[145px] lg:h-[42px] flex items-center justify-center font-bold text-[10px] lg:text-[20px] leading-[16px] lg:leading-[31px] whitespace-nowrap" style="background:{{ $card['badge_bg'] }};--badge:{{ $card['badge_border'] }};--badge-m:{{ $card['border_m'] ?? $card['badge_border'] }};color:{{ $card['color'] }}">{{ $card['badge'] }}</span>
                 @endif
               </div>
+              <p class="{{ $card['expandable'] ? 'mt-[24px] lg:mt-[40px] pr-clamp line-clamp-2' : 'mt-[16px] lg:mt-[50px]' }} font-semibold text-[12px] lg:text-[20px] leading-[1.5] text-[#565656] text-right relative top-[1px]" @if ($card['expandable']) data-card-text @endif>{{ $card['text'] }}</p>
+              @if ($card['expandable'])
+                <div class="pr-no-print mt-auto pt-[18px] lg:pt-[30px] flex justify-end">
+                  <button type="button" data-toggle aria-expanded="false" class="min-w-[103px] h-[29px] lg:min-w-[161px] lg:h-[50px] px-[12px] lg:px-[20px] rounded-full lg:rounded-[30px] border lg:border-[1.658px] border-[color:var(--btn-m)] lg:border-[color:var(--btn)] bg-[color:var(--btn-bg-m)] lg:bg-[color:var(--btn-bg)] flex items-center justify-center gap-[6px] lg:gap-[10px] cursor-pointer font-bold text-[12px] lg:text-[19.899px] leading-[19px] lg:leading-[31px] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2" style="--btn-bg:{{ $card['btn_bg'] }};--btn-bg-m:rgba(255,255,255,0.9);--btn:{{ $card['btn_border'] }};--btn-m:{{ $card['btn_border_m'] ?? $card['btn_border'] }};color:{{ $card['color'] }};--tw-ring-color:{{ $card['color'] }}">
+                    <span data-label-more>{{ cms('perceptual_result.sections.show_more', 'عرض المزيد') }}</span>
+                    <span data-label-less class="hidden">{{ cms('perceptual_result.sections.show_less', 'عرض أقل') }}</span>
+                    <span data-chevron class="shrink-0 transition-transform duration-200">
+                      <img src="{{ $res }}/{{ str_replace('.svg', '-m.svg', $card['chevron']) }}" alt="" class="size-[14px] lg:hidden" />
+                      <img src="{{ $res }}/{{ $card['chevron'] }}" alt="" class="hidden lg:block w-[14px] h-[23px]" />
+                    </span>
+                  </button>
+                </div>
+              @endif
             </div>
           </article>
         @endforeach
@@ -182,13 +187,13 @@
 
     <!-- Actions (Figma #3509:8665 / #3509:6635) -->
     <div class="pr-no-print w-full max-w-[346px] lg:max-w-none flex items-center justify-between lg:justify-center gap-3 lg:gap-[75px]">
-      <a href="{{ request()->fullUrlWithQuery(['pdf' => 1, 'print' => 1]) }}" target="_blank" rel="noopener" class="w-[165px] lg:w-[290px] h-[45px] lg:h-[60px] rounded-[10px] lg:rounded-[15px] bg-[#204a7a] text-[#e9edf2] font-semibold text-[14px] lg:text-[21px] leading-[1.5] flex items-center justify-center gap-2 hover:bg-[#102744] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#204a7a] focus-visible:ring-offset-2 cursor-pointer">
+      <a href="{{ request()->fullUrlWithQuery(['pdf' => 1, 'print' => 1]) }}" target="_blank" rel="noopener" class="w-[165px] lg:w-[290px] h-[45px] lg:h-[60px] rounded-[8px] lg:rounded-[15px] bg-[#204a7a] text-[#e9edf2] font-semibold text-[14px] lg:text-[21px] leading-[1.5] flex items-center justify-center gap-2 hover:bg-[#102744] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#204a7a] focus-visible:ring-offset-2 cursor-pointer">
         <img src="{{ $img }}/download.svg" alt="" class="w-[18px] h-[16px] lg:w-[22px] lg:h-[20px]" />
-        <span>{{ cms('perceptual_result.sections.download_button', 'تحميل التقرير') }}</span>
+        <span class="relative top-[1px]">{{ cms('perceptual_result.sections.download_button', 'تحميل التقرير') }}</span>
       </a>
-      <a href="/" class="w-[165px] lg:w-[290px] h-[45px] lg:h-[60px] rounded-[10px] lg:rounded-[15px] border border-[#204a7a] text-[#204a7a] font-semibold text-[14px] lg:text-[21px] leading-[1.5] flex items-center justify-center gap-2 hover:bg-[#e9edf2] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#204a7a] focus-visible:ring-offset-2">
-        <img src="{{ $img }}/home.svg" alt="" class="size-[18px] lg:size-[24px]" />
-        <span>{{ cms('perceptual_result.sections.home_button', 'العودة إلى الرئيسية') }}</span>
+      <a href="/" class="w-[165px] lg:w-[290px] h-[45px] lg:h-[60px] rounded-[8px] lg:rounded-[15px] border border-[#204a7a] text-[#204a7a] font-semibold text-[14px] lg:text-[21px] leading-[1.5] flex items-center justify-center gap-2 hover:bg-[#e9edf2] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#204a7a] focus-visible:ring-offset-2">
+        <img src="{{ $img }}/home.svg" alt="" class="size-[15.5px] m-[1.25px] lg:size-[20px] lg:m-[2px]" />
+        <span class="relative top-[1px]">{{ cms('perceptual_result.sections.home_button', 'العودة إلى الرئيسية') }}</span>
       </a>
     </div>
   </div>
