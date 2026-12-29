@@ -23,13 +23,7 @@
   <div class="courses-wrap">
 
     {{-- Breadcrumb (desktop only, as in Figma) --}}
-    <nav aria-label="مسار التنقل" class="courses-breadcrumb d-none d-lg-block">
-      <ol class="crumb-list">
-        <li><a href="{{ url('/') }}">الرئيسية</a></li>
-        <li class="crumb-sep" aria-hidden="true"><img src="{{ $ico }}/breadcrumb-arrow.svg" alt="" width="7" height="13" /></li>
-        <li class="is-current" aria-current="page">الدورات</li>
-      </ol>
-    </nav>
+    <x-site.crumbs class="d-none d-lg-block" :items="[['الرئيسية', route('home')], ['الدورات']]" />
 
     {{-- ==================== HERO ==================== --}}
     <section class="courses-hero" aria-labelledby="courses-title">

@@ -16,19 +16,19 @@
         ['contact', cms('global.nav.contact', 'تواصل معنا'), cms_url('global.nav.contact_url', '#contact')],
     ];
 @endphp
-{{-- ==================== HEADER: the same full-width bar as the main site (Figma 4267:13669 desktop / 4288:13662 phone) ==================== --}}
+{{-- ==================== HEADER: the same full-width bar as the main site (Figma 4447:16440 desktop / 4288:13662 phone) ==================== --}}
 <header id="main-header" class="bs-header">
   <div class="bs-header-end d-flex align-items-center">
     <a href="{{ url('/') }}" class="bs-logo" aria-label="الصفحة الرئيسية لدار الرؤى">
       <img src="/assets/website/images/nav/logo-mobile.png" alt="شعار دار الرؤى للتدريب" width="58" height="45" class="bs-logo-mark d-lg-none" fetchpriority="high" />
       <img src="/assets/website/images/nav/wordmark-mobile.png" alt="" aria-hidden="true" width="80" height="45" class="bs-logo-word d-lg-none" />
-      <img src="{{ cms_image('global.nav.logo_home', '/assets/website/images/nav/logo-home.png') }}" alt="شعار دار الرؤى للتدريب" width="115" height="106" class="bs-logo-desktop d-none d-lg-block" fetchpriority="high" />
+      <img src="{{ cms_image('global.nav.logo_home', '/assets/website/images/nav/logo-home.png') }}" alt="شعار دار الرؤى للتدريب" width="85" height="78" class="bs-logo-desktop d-none d-lg-block" fetchpriority="high" />
     </a>
   </div>
 
   <nav class="bs-nav d-none d-lg-flex" aria-label="القائمة الرئيسية">
     @foreach ($navItems as [$key, $label, $href])
-      <a href="{{ $href }}" data-text="{{ $label }}" class="bs-nav-link {{ ($active ?? null) === $key ? 'is-active' : '' }}" @if (($active ?? null) === $key) aria-current="page" @endif>
+      <a href="{{ $href }}" data-text="{{ $label }}" data-nav="{{ $key }}" class="bs-nav-link {{ ($active ?? null) === $key ? 'is-active' : '' }}" @if (($active ?? null) === $key) aria-current="page" @endif>
         <span>{{ $label }}</span>
       </a>
     @endforeach

@@ -1,3 +1,4 @@
+@import './site-crumbs.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -6,7 +7,7 @@
   html {
     font-family: 'El Messiri', 'Cairo', sans-serif;
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 100px;
     background-color: #F6F6F6;
     color: #1D1D1D;
   }
@@ -408,7 +409,7 @@ body:has(#main-header) { padding-top: 0; }
 .home-band__headline { padding-top: calc(7 * var(--u)); font-weight: 700; font-size: calc(18 * var(--u)); line-height: calc(28 * var(--u)); color: #204a7a; }
 
 @media (min-width: 1024px) {
-  /* Figma 4267:13667: header 120px, then the hero (400px) 2px below it, the heading band 32px under the hero */
+  /* Figma 4267:13667: the header, then the hero (400px) 2px below it, the heading band 32px under the hero */
   .home-banner { --u: min(1px, calc(100vw / 1440)); height: calc(400 * var(--u)); margin-top: calc(2 * var(--u)); }
   .home-banner__bg { top: calc(-1 * var(--u)); height: calc(392 * var(--u)); }
   .home-banner__ribbon--m { display: none; }
@@ -495,7 +496,7 @@ body:has(#main-header) { padding-top: 0; }
 /* ==================== Home page desktop: spacing from Figma 4267:13667 (1440) ====================
    Column 879px wide (x 451-1330), panel 281px at x 97; every section 112px apart. */
 @media (min-width: 1024px) {
-  .home-layout { --fc-top: 136px; padding-top: 55px; }          /* heading band ends 734 → column 789 */
+  .home-layout { --fc-top: 106px; padding-top: 55px; }          /* heading band ends 734 → column 789 */
   .home-col, .home-rest { width: min(calc(100% - 12px), 879px); margin-inline: 12px auto; }
   .free-courses-slot { padding-top: 36px; }
   .home-col .home-orbit { max-width: 810.6px; margin: 2px auto 48px; }   /* 0.8754 × the old 926 drawing */
@@ -874,14 +875,13 @@ body:has(#main-header) { padding-top: 0; }
   #pt-options .pt-option span { font-size: min(17px, 15px + var(--e) * 0.006); }
 }
 
-/* header nav at the Figma widths (4267:13675): 20px gaps, fixed item boxes, text centred in each */
-@media (min-width: 1280px) {
-  #main-nav { gap: 20px; }
+/* header nav at the Figma widths (4447:16447): 22px gaps, fixed item boxes, text centred in each */
+@media (min-width: 1024px) {
   #main-nav .nav-item { display: flex; justify-content: center; }
-  #main-nav [data-nav="home"] { width: 74px; }
-  #main-nav [data-nav="courses"] { width: 61px; }
-  #main-nav [data-nav="certifications"] { width: 168px; }
-  #main-nav [data-nav="assessments"] { width: 84px; }
-  #main-nav [data-nav="about"] { width: 105px; }
-  #main-nav [data-nav="contact"] { width: 100px; }
+  #main-nav [data-nav="home"] { min-width: 64px; }
+  #main-nav [data-nav="courses"] { min-width: 50px; }
+  #main-nav [data-nav="certifications"] { min-width: 137px; }
+  #main-nav [data-nav="assessments"] { min-width: 65px; }
+  #main-nav [data-nav="about"] { min-width: 76px; }
+  #main-nav [data-nav="contact"] { min-width: 71px; }
 }

@@ -44,11 +44,7 @@
     </div>
 
     <!-- Desktop breadcrumb (#3083:14979) -->
-    <nav class="hidden md:flex items-center gap-2 h-[33px] mb-[64px]" aria-label="مسار التنقل">
-      <a href="/#home" class="text-[#6f6f6f] hover:text-brand-primary transition-colors text-[18px] font-normal">{{ cms('perceptual_test.header.breadcrumb_home', 'الرئيسية') }}</a>
-      <i class="fa-solid fa-chevron-left text-[12px] text-[#6f6f6f]" aria-hidden="true"></i>
-      <span class="text-brand-primary text-[18px] font-medium">{{ cms('perceptual_test.header.title', 'اختبار أنماط الإدراك') }}</span>
-    </nav>
+    <x-site.crumbs class="hidden md:block mb-[64px]" :items="[[cms('perceptual_test.header.breadcrumb_home', 'الرئيسية'), route('home')], [cms('perceptual_test.header.title', 'اختبار أنماط الإدراك')]]" />
 
     <!-- Desktop title + description (#3083:14992) -->
     <div class="hidden md:flex flex-col items-center gap-[28px] max-w-[729px] mx-auto text-center mb-[64px]">

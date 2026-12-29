@@ -81,11 +81,7 @@
   @include('website.partials.navbar')
 
   <main id="main-content" class="w-full max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-0 pt-5 lg:pt-[40px] pb-[64px] lg:pb-[112px] flex-1">
-    <nav aria-label="مسار التنقل" class="mb-4 lg:mb-6 flex items-center gap-2 text-[14px] lg:text-[17px]">
-      <a href="{{ route('home') }}" class="text-[#6f6f6f] hover:text-[#204a7a] transition-colors">{{ cms('profile.page.breadcrumb_home', 'الرئيسية') }}</a>
-      <i class="fa-solid fa-chevron-left text-[10px] text-[#9aa3ad]" aria-hidden="true"></i>
-      <span class="font-semibold text-[#204a7a]" aria-current="page">{{ cms('profile.page.title', 'الملف الشخصي') }}</span>
-    </nav>
+    <x-site.crumbs class="mb-4 lg:mb-6" :items="[[cms('profile.page.breadcrumb_home', 'الرئيسية'), route('home')], [cms('profile.page.title', 'الملف الشخصي')]]" />
 
     @if (session('status'))
       <div role="status" class="mb-4 flex items-start gap-3 rounded-[14px] border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 text-[14px] lg:text-[16px] font-semibold text-[#166534]">

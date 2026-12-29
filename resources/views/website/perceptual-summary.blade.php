@@ -27,15 +27,7 @@
   <main id="main-content" class="w-full max-w-[393px] min-[1280px]:max-w-[1240px] mx-auto px-[16px] min-[1280px]:px-0 pt-[32px] min-[1280px]:pt-[48px] pb-[64px] min-[1280px]:pb-[128px] font-messiri">
 
     <!-- Breadcrumb (ديسكتوب بس) -->
-    <nav class="hidden min-[1280px]:flex items-center h-[33px] mb-[64px] text-[21px] leading-[1.5]" aria-label="مسار التنقل">
-      @foreach ([[cms('perceptual_summary.page.breadcrumb_home', 'الرئيسية'), route('home')], [cms('perceptual_summary.page.breadcrumb_test', 'اختبار أنماط الإدراك'), route('perceptual.test')]] as [$label, $href])
-        <span class="flex items-center gap-[4px] pr-[4px]">
-          <a href="{{ $href }}" class="text-[#565656] hover:text-brand-primary transition-colors">{{ $label }}</a>
-          <i class="fa-solid fa-chevron-left text-[12px] text-[#565656] mx-[4px]" aria-hidden="true"></i>
-        </span>
-      @endforeach
-      <span class="text-[#204a7a] font-medium pr-[4px]">{{ cms('perceptual_summary.page.title', 'نتيجة التقييم') }}</span>
-    </nav>
+    <x-site.crumbs class="hidden min-[1280px]:block mb-[64px]" :items="[[cms('perceptual_summary.page.breadcrumb_home', 'الرئيسية'), route('home')], [cms('perceptual_summary.page.breadcrumb_test', 'اختبار أنماط الإدراك'), route('perceptual.test')], [cms('perceptual_summary.page.title', 'نتيجة التقييم')]]" />
 
     <h1 class="text-center text-[#204a7a] font-bold min-[1280px]:font-semibold text-[21px] leading-[32px] min-[1280px]:text-[36px] min-[1280px]:leading-[1.5] min-[1280px]:h-[70px] min-[1280px]:flex min-[1280px]:items-center min-[1280px]:justify-center mb-[32px] min-[1280px]:mb-[64px]">{{ cms('perceptual_summary.page.title', 'نتيجة التقييم') }}</h1>
 

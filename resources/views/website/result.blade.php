@@ -80,21 +80,7 @@
     </div>
 
     <!-- Desktop breadcrumb (Figma #3414:6356): 21px، والمسافة بعده 64px -->
-    <nav class="hidden md:flex items-center justify-start mb-16" aria-label="مسار التنقل">
-      <ol class="flex items-center">
-        <li class="flex items-center gap-1 pr-1">
-          <a href="/#home" class="text-[#6f6f6f] hover:text-brand-primary transition-colors text-[21px] font-normal leading-[1.5] whitespace-nowrap">{{ cms('wheel_result.header.breadcrumb_home', 'الرئيسية') }}</a>
-          <span class="relative shrink-0 size-[18px]" aria-hidden="true"><img src="/assets/website/icons/result/chevron.svg" alt="" class="absolute block max-w-none h-[13px] left-[33.33%] right-[27.78%] top-[calc(50%+1.5px)] -translate-y-1/2" /></span>
-        </li>
-        <li class="flex items-center gap-1 pr-1">
-          <a href="/life-wheel-assessment.html" class="text-[#6f6f6f] hover:text-brand-primary transition-colors text-[21px] font-normal leading-[1.5] whitespace-nowrap">{{ cms('wheel_result.header.breadcrumb_test', 'اختبار عجلة الحياة') }}</a>
-          <span class="relative shrink-0 size-[18px]" aria-hidden="true"><img src="/assets/website/icons/result/chevron.svg" alt="" class="absolute block max-w-none h-[13px] left-[33.33%] right-[27.78%] top-[calc(50%+1.5px)] -translate-y-1/2" /></span>
-        </li>
-        <li class="flex items-center">
-          <span class="text-[#204a7a] text-[21px] font-medium leading-normal whitespace-nowrap" aria-current="page">{{ cms('wheel_result.header.title', 'نتيجة التقييم') }}</span>
-        </li>
-      </ol>
-    </nav>
+    <x-site.crumbs class="hidden md:block mb-16" :items="[[cms('wheel_result.header.breadcrumb_home', 'الرئيسية'), route('home')], [cms('wheel_result.header.breadcrumb_test', 'اختبار عجلة الحياة'), route('life-wheel.assessment')], [cms('wheel_result.header.title', 'نتيجة التقييم')]]" />
 
     <!-- Desktop title (Figma #3414:6377): 36px semibold، ارتفاع 70px، والمسافة بعده 64px -->
     <h2 class="hidden md:flex items-center justify-center h-[70px] mb-16 text-[36px] font-semibold text-[#204a7a] leading-[1.5] text-center">{{ cms('wheel_result.header.title', 'نتيجة التقييم') }}</h2>

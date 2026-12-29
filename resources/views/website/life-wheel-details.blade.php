@@ -44,29 +44,7 @@
     </div>
 
     {{-- Breadcrumb: Figma 3083:12433 (items 160/135/168/73 = pl 4 + link + gap 4 + 18px arrow; links have fixed widths, text right-aligned) --}}
-    <nav dir="ltr" aria-label="مسار التنقل" class="hidden md:flex items-center justify-end h-[32px] mb-8 xl:mb-[64px]">
-      <div class="flex items-center justify-end gap-[4px] pl-[4px] shrink-0">
-        <p class="relative top-px w-[134px] font-messiri font-normal leading-[1.5] text-[#204a7a] text-[15px] md:text-[21px] text-right whitespace-nowrap" dir="auto" aria-current="page">{{ cms('wheel_details.page.title', 'تفاصيل الجوانب') }}</p>
-        <div class="relative shrink-0 size-[18px]" aria-hidden="true">
-          <div class="absolute inset-[21.88%_24.45%_4.01%_34.38%]"><img alt="" class="absolute block inset-0 max-w-none size-full" src="{{ $d }}/breadcrumb-arrow-active.svg" /></div>
-        </div>
-      </div>
-      <div class="flex items-center justify-end gap-[4px] pl-[4px] shrink-0">
-        <a href="{{ route('life-wheel.result') }}" class="relative top-px block w-[109px] font-messiri font-normal leading-[1.5] text-[#6f6f6f] text-[15px] md:text-[21px] text-right whitespace-nowrap" dir="auto">{{ cms('wheel_details.page.breadcrumb_result', 'نتيجة التقييم') }}</a>
-        <div class="relative shrink-0 size-[18px]" aria-hidden="true">
-          <div class="absolute inset-[21.88%_24.45%_4.01%_34.38%]"><img alt="" class="absolute block inset-0 max-w-none size-full" src="{{ $d }}/breadcrumb-arrow.svg" /></div>
-        </div>
-      </div>
-      <div class="flex items-center justify-end gap-[4px] pl-[4px] shrink-0">
-        <a href="{{ route('life-wheel.assessment') }}" class="relative top-px block w-[142px] font-messiri font-normal leading-[1.5] text-[#6f6f6f] text-[15px] md:text-[21px] text-right whitespace-nowrap" dir="auto">{{ cms('wheel_details.page.breadcrumb_test', 'اختبار عجلة الحياة') }}</a>
-        <div class="relative shrink-0 size-[18px]" aria-hidden="true">
-          <div class="absolute inset-[21.88%_24.45%_4.01%_34.38%]"><img alt="" class="absolute block inset-0 max-w-none size-full" src="{{ $d }}/breadcrumb-arrow.svg" /></div>
-        </div>
-      </div>
-      <div class="block pl-[4px] shrink-0">
-        <a href="/" class="relative top-px block w-[69px] font-messiri font-normal leading-[1.5] text-[#6f6f6f] text-[15px] md:text-[21px] text-right whitespace-nowrap" dir="auto">{{ cms('wheel_details.page.breadcrumb_home', 'الرئيسية') }}</a>
-      </div>
-    </nav>
+    <x-site.crumbs class="hidden md:block mb-8 xl:mb-[64px]" :items="[[cms('wheel_details.page.breadcrumb_home', 'الرئيسية'), route('home')], [cms('wheel_details.page.breadcrumb_test', 'اختبار عجلة الحياة'), route('life-wheel.assessment')], [cms('wheel_details.page.breadcrumb_result', 'نتيجة التقييم'), route('life-wheel.result')], [cms('wheel_details.page.title', 'تفاصيل الجوانب')]]" />
 
     {{-- Aspect cards: Figma 3083:12460 -- three independent columns (RTL: right column first) so an expanded card only pushes the cards below it
          in its own column. Below xl the column wrappers disappear (display: contents) and the cards follow `order-N` in a 1/2-column grid. --}}

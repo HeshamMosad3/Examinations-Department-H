@@ -15,6 +15,7 @@
 @import '@fontsource/cairo/latin-500.css';
 @import '@fontsource/cairo/latin-600.css';
 @import '@fontsource/cairo/latin-700.css';
+@import '../site-crumbs.css';
 
 /* ==========================================================================
    Dar Al-Ruya — shared theme for the Bootstrap + jQuery pages
@@ -44,7 +45,7 @@
   --bs-link-hover-color: var(--brand-navy);
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 90px; background: var(--page-bg); }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; background: var(--page-bg); }
 body.bs-page {
   font-family: var(--font-messiri);
   background: var(--page-bg);
@@ -73,7 +74,7 @@ body.bs-page {
 .bs-logo { display: flex; align-items: center; gap: 3px; border-radius: 8px; }
 .bs-logo-mark { width: 58px; height: 45px; object-fit: contain; }
 .bs-logo-word { width: 80px; height: 45px; object-fit: contain; }
-.bs-logo-desktop { width: 115px; height: 106px; object-fit: contain; }
+.bs-logo-desktop { width: 85px; height: 78px; object-fit: contain; }
 .bs-header-phone { gap: 12px; }
 .bs-account-btn {
   width: 34px; height: 34px; border-radius: 50%; background: #E9EDF2; color: var(--brand);
@@ -86,7 +87,7 @@ body.bs-page {
 }
 .bs-menu-btn:active { transform: scale(.95); }
 
-.bs-nav { align-items: center; justify-content: center; gap: 20px; height: 82px; flex: 1 1 auto; max-width: 855px; border-radius: 44px; background: rgba(233, 237, 242, .45); white-space: nowrap; font-size: 15px; line-height: 1; }
+.bs-nav { align-items: center; justify-content: center; gap: 22px; height: 58px; flex: 0 1 718px; border-radius: 44px; background: rgba(233, 237, 242, .45); white-space: nowrap; font-size: 15px; line-height: 1; }
 .bs-nav-link {
   position: relative; display: inline-flex; flex-direction: column; align-items: center; padding: 4px 0; color: var(--brand-dark); font-weight: 500;
   text-decoration: none; border-radius: 4px; transition: color .3s ease-out, font-weight .3s ease-out;
@@ -104,26 +105,29 @@ body.bs-page {
 .bs-nav-link:hover::after, .bs-nav-link.is-active::after { transform: scaleX(1); opacity: 1; }
 
 .bs-login-btn {
-  width: 100%; height: 56px; display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 46px; display: flex; align-items: center; justify-content: center;
   border: 1px solid var(--brand); border-radius: 10px; color: var(--brand);
-  font-family: var(--font-messiri); font-weight: 600; font-size: 18px; white-space: nowrap;
+  font-family: var(--font-cairo); font-weight: 600; font-size: 14px; white-space: nowrap;
   text-decoration: none; transition: background-color .3s ease-out, color .3s ease-out;
 }
 .bs-login-btn:hover { background: var(--brand); color: #fff; }
 
 @media (min-width: 992px) {
   .bs-header {
-    height: 120px; gap: 24px; background: rgba(255, 255, 255, .9); border-bottom-color: #cdd5e5; box-shadow: 0 4px 4px rgba(205, 213, 229, .8);
-    padding-inline: max(24px, calc((100% - 1240px) / 2));
-    padding-right: max(24px, calc((100% - 1240px) / 2 + 10px));
+    height: 90px; gap: 24px; background: rgba(255, 255, 255, .9); border-bottom-color: #DBE3F3; box-shadow: inset 0 -1px 1.2px rgba(205, 213, 229, .8); /* Figma 4447:16440 */
+    padding-inline: max(24px, calc((100% - 1237px) / 2));
     -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
   }
-  .bs-header-start { width: 150px; flex: none; }
+  .bs-header-start { width: 144px; flex: none; }
 }
-@media (min-width: 1200px) {
-  .bs-header { gap: 40px; }
-  .bs-header-start { width: 180px; }
-  .bs-nav { gap: 35px; font-size: 18px; }
+/* link boxes at the Figma widths, text centred in each */
+@media (min-width: 1024px) {
+  .bs-nav-link[data-nav="home"] { min-width: 64px; }
+  .bs-nav-link[data-nav="courses"] { min-width: 50px; }
+  .bs-nav-link[data-nav="certifications"] { min-width: 137px; }
+  .bs-nav-link[data-nav="assessments"] { min-width: 65px; }
+  .bs-nav-link[data-nav="about"] { min-width: 76px; }
+  .bs-nav-link[data-nav="contact"] { min-width: 71px; }
 }
 
 /* ---------- Phone full-screen menu (Bootstrap offcanvas, drops from the top; Figma 4248:14557) ---------- */

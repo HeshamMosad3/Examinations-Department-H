@@ -77,13 +77,7 @@
     </div>
 
     <!-- Desktop full breadcrumb -->
-    <nav id="lw-desktop-breadcrumb" class="hidden md:flex items-center justify-start gap-2 mb-10 font-messiri" aria-label="مسار التنقل">
-      <div class="flex items-center gap-2">
-        <a href="/#home" class="text-[#6f6f6f] hover:text-brand-primary transition-colors text-[15px] md:text-[18px] font-normal">{{ cms('wheel_test.header.breadcrumb_home', 'الرئيسية') }}</a>
-        <i class="fa-solid fa-chevron-left text-[10px] md:text-[12px] text-[#6f6f6f]" aria-hidden="true"></i>
-        <span class="text-brand-primary text-[15px] md:text-[18px] font-medium">{{ cms('wheel_test.header.title', 'اختبار عجلة الحياة') }}</span>
-      </div>
-    </nav>
+    <x-site.crumbs class="hidden md:block mb-10" :items="[[cms('wheel_test.header.breadcrumb_home', 'الرئيسية'), route('home')], [cms('wheel_test.header.title', 'اختبار عجلة الحياة')]]" />
 
     <!-- Stepper (8 categories) -->
     <div id="lw-stepper" class="relative mb-6 md:mb-12 w-full select-none"></div>

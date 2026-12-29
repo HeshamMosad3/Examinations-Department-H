@@ -1,4 +1,4 @@
-@extends('website.bootstrap.layouts.app', ['active' => 'home'])
+@extends('website.bootstrap.layouts.app', ['active' => null])
 
 @section('title', cms('initiative.seo.title', 'مبادرة التدريب للجميع | دار الرؤى للتدريب'))
 @section('description', cms('initiative.seo.description', 'تدريب مجاني لمنسوبي الجهات الحكومية والخاصة طوال العام: اختاروا الدورات المناسبة ورشّحوا منسوبيكم من مكان واحد.'))
@@ -55,6 +55,8 @@
 
   {{-- ==================== HERO ==================== --}}
   <section class="ini-hero" aria-labelledby="ini-title">
+    {{-- Breadcrumb (desktop only, as in Figma 4447:16380) --}}
+    <x-site.crumbs class="ini-crumbs d-none d-lg-block" :items="[[cms('initiative.hero.breadcrumb_home', 'الرئيسية'), route('home')], [cms('initiative.hero.breadcrumb_current', 'مبادرة التدريب للجميع')]]" />
     <div class="ini-hero-in">
       <span class="ini-badge"><i aria-hidden="true"></i>{{ cms('initiative.hero.badge', 'مسار الجهات الحكومية والخاصة') }}</span>
       <h1 id="ini-title">{{ cms('initiative.hero.title', 'مبادرة التدريب للجميع') }}</h1>

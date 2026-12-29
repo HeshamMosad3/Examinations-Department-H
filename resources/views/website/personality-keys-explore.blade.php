@@ -93,11 +93,7 @@
   <main id="main-content" class="w-full max-w-[1240px] min-[1280px]:max-w-[1243px] mx-auto px-4 min-[1280px]:px-0 pt-[24px] md:pt-[48px] font-messiri overflow-x-clip">
 
     <!-- Breadcrumb (ديسكتوب بس) -->
-    <nav class="hidden min-[1280px]:flex items-center gap-2 h-[32px] mb-[64px]" aria-label="مسار التنقل">
-      <a href="/#home" class="text-[#6f6f6f] hover:text-brand-primary transition-colors text-[18px]">{{ cms('keys_explore.hero.breadcrumb_home', 'الرئيسية') }}</a>
-      <i class="fa-solid fa-chevron-left text-[12px] text-[#6f6f6f]" aria-hidden="true"></i>
-      <span class="text-brand-primary text-[18px] font-medium">{{ cms('keys_explore.hero.breadcrumb_current', 'اكتشف مفاتيح الشخصية السبعة') }}</span>
-    </nav>
+    <x-site.crumbs class="hidden min-[1280px]:block mb-[64px]" :items="[[cms('keys_explore.hero.breadcrumb_home', 'الرئيسية'), route('home')], [cms('keys_explore.hero.breadcrumb_current', 'اكتشف مفاتيح الشخصية السبعة')]]" />
 
     <div class="flex flex-col gap-[48px] min-[1280px]:gap-[112px]">
 

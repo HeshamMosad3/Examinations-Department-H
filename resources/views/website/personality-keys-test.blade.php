@@ -44,11 +44,7 @@
          data-error="{{ cms('keys_test.error', 'تعذّر حفظ إجاباتك، يرجى المحاولة مرة أخرى.') }}">
 
       {{-- مسار التنقل (ديسكتوب) --}}
-      <nav class="hidden lg:flex items-center" aria-label="مسار التنقل">
-        <a href="{{ route('home') }}" class="font-normal text-[21px] leading-[1.5] text-[#6f6f6f] hover:text-brand-primary transition-colors">{{ cms('keys_test.breadcrumb_home', 'الرئيسية') }}</a>
-        <span class="flex size-[18px] items-center justify-center mx-1" aria-hidden="true"><img src="{{ $dir }}/chevron.svg" alt="" class="block w-[7px] h-[13px]" /></span>
-        <span class="font-medium text-[21px] text-[#204a7a]" aria-current="page">{{ $title }}</span>
-      </nav>
+      <x-site.crumbs class="hidden lg:block" :items="[[cms('keys_test.breadcrumb_home', 'الرئيسية'), route('home')], [$title]]" />
 
       <div id="pk-top" class="flex flex-col gap-8 lg:gap-[64px] scroll-mt-[90px]">
         {{-- ===== الخطوات K1 ← K7 ===== --}}

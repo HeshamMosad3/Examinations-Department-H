@@ -8,8 +8,8 @@
     $activeNav = $isHome ? 'home' : (request()->is('courses*') ? 'courses' : '');
     $loginUrl = route('login', ['next' => request()->getRequestUri()]);
 @endphp
-  {{-- Same header on every page (Figma 4267:13669 desktop / 4288:13662 phone): a full-width white bar --}}
-  <header id="main-header" class="home-header sticky top-0 z-40 w-full h-[72px] lg:h-[120px] bg-white lg:bg-white/90 lg:backdrop-blur-xl border-b border-[#dee4eb] lg:border-[#cdd5e5] lg:shadow-[0_4px_4px_rgba(205,213,229,0.8)] px-[16px] lg:pl-[max(24px,calc((100%_-_1240px)/2))] lg:pr-[max(24px,calc((100%_-_1240px)/2_+_10px))] flex items-center justify-between gap-0 lg:gap-[24px] xl:gap-[40px]">
+  {{-- Same header on every page (Figma 4447:16440 desktop / 4288:13662 phone): a full-width white bar --}}
+  <header id="main-header" class="home-header sticky top-0 z-40 w-full h-[72px] lg:h-[90px] bg-white lg:bg-white/90 lg:backdrop-blur-xl border-b border-[#dee4eb] lg:border-[#dbe3f3] lg:shadow-[inset_0_-1px_1.2px_rgba(205,213,229,0.8)] px-[16px] lg:px-[max(24px,calc((100%_-_1237px)/2))] flex items-center justify-between gap-0 lg:gap-[24px]">
 
     <!-- RIGHT SIDE IN RTL: Logo & Mobile Hamburger Menu (#934:5756 / #656:3820) -->
     <div class="flex items-center gap-[3px] lg:gap-3 max-lg:w-full max-lg:justify-between lg:order-1">
@@ -26,16 +26,16 @@
         </button>
       </div>
 
-      <!-- LOGO — phone (Figma 4195:13001): 58x45 mark + 80x45 wordmark, 3px apart; desktop: 115x106 mark -->
+      <!-- LOGO — phone (Figma 4195:13001): 58x45 mark + 80x45 wordmark, 3px apart; desktop: 85x78 mark -->
       <a href="#home" data-nav="home" aria-label="الصفحة الرئيسية لدار الرؤى" class="flex items-center gap-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-lg">
         <img src="/assets/website/images/nav/logo-mobile.png" alt="شعار دار الرؤى للتدريب" loading="eager" fetchpriority="high" decoding="async" width="58" height="45" class="lg:hidden w-[58px] h-[45px] object-contain" />
         <img src="/assets/website/images/nav/wordmark-mobile.png" alt="" aria-hidden="true" loading="eager" decoding="async" width="80" height="45" class="lg:hidden w-[80px] h-[45px] object-contain" />
-        <img src="{{ cms_image('global.nav.logo_home', '/assets/website/images/nav/logo-home.png') }}" alt="شعار دار الرؤى للتدريب" loading="eager" decoding="async" width="115" height="106" class="hidden lg:block w-[115px] h-[106px] object-contain" />
+        <img src="{{ cms_image('global.nav.logo_home', '/assets/website/images/nav/logo-home.png') }}" alt="شعار دار الرؤى للتدريب" loading="eager" decoding="async" width="85" height="78" class="hidden lg:block w-[85px] h-[78px] object-contain" />
       </a>
     </div>
 
     <!-- Center Navigation Links (desktop) (#I875:7147;656:3882) -->
-    <nav id="main-nav" aria-label="القائمة الرئيسية" class="hidden lg:flex items-center font-messiri leading-none whitespace-nowrap lg:order-2 flex-1 max-w-[855px] h-[82px] justify-center gap-[20px] xl:gap-[35px] text-[15px] xl:text-[18px] rounded-[44px] bg-[#e9edf2]/45">
+    <nav id="main-nav" aria-label="القائمة الرئيسية" class="hidden lg:flex items-center font-messiri leading-none whitespace-nowrap lg:order-2 flex-[0_1_718px] h-[58px] justify-center gap-[22px] text-[15px] rounded-[44px] bg-[#e9edf2]/45">
       <a href="{{ cms_url('global.nav.home_url', '/#home') }}" data-nav="home" class="nav-item relative py-1 {{ $isHome ? 'text-[#204A7A] font-bold' : 'text-[#1D1D1D] font-medium hover:text-[#204A7A]' }} transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
         <span class="nav-text">{{ cms('global.nav.home', 'الرئيسية') }}</span>
         @if($isHome)
@@ -60,7 +60,7 @@
     </nav>
 
     <!-- LEFT SIDE IN RTL: User Profile Dropdown or Login Button -->
-    <div class="flex items-center justify-end max-lg:hidden lg:order-3 lg:w-[150px] xl:w-[180px] shrink-0">
+    <div class="flex items-center justify-end max-lg:hidden lg:order-3 lg:w-[144px] shrink-0">
       @if ($navUser)
         <!-- User Profile Dropdown (Hover Trigger) -->
         <div class="relative group" id="user-profile-menu">
@@ -123,7 +123,7 @@
           </div>
         </div>
       @else
-        <a href="{{ $loginUrl }}" class="lg:!w-full lg:!h-[56px] lg:!rounded-[10px] lg:!text-[18px] lg:!shadow-none w-[80px] h-[28px] lg:w-[154px] lg:h-[45px] rounded-[5px] lg:rounded-[16px] border border-[#204A7A] text-[#204A7A] font-messiri lg:font-cairo font-semibold text-[10px] lg:text-[14px] hover:bg-[#204A7A] hover:text-white transition-all duration-200 shadow-sm flex items-center justify-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
+        <a href="{{ $loginUrl }}" class="lg:!w-full lg:!h-[46px] lg:!rounded-[10px] lg:!text-[14px] lg:!shadow-none w-[80px] h-[28px] lg:w-[154px] lg:h-[45px] rounded-[5px] lg:rounded-[16px] border border-[#204A7A] text-[#204A7A] font-messiri lg:font-cairo font-semibold text-[10px] lg:text-[14px] hover:bg-[#204A7A] hover:text-white transition-all duration-200 shadow-sm flex items-center justify-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
           <span class="leading-none lg:hidden">{{ cms('global.nav.login_mobile', 'تسجيل دخول') }}</span>
           <span class="leading-none hidden lg:inline">{{ cms('global.nav.login', 'تسجيل الدخول') }}</span>
         </a>

@@ -75,11 +75,7 @@
   <main id="main-content" class="w-full max-w-[1240px] mx-auto px-4 lg:px-0 pt-4 md:pt-[48px] font-messiri overflow-x-clip">
 
     <!-- Desktop breadcrumb -->
-    <nav class="hidden md:flex items-center gap-2 h-[32px] mb-[64px]" aria-label="مسار التنقل">
-      <a href="/#home" class="text-[#6f6f6f] hover:text-brand-primary transition-colors text-[18px]">{{ cms('perceptual_explore.hero.breadcrumb_home', 'الرئيسية') }}</a>
-      <i class="fa-solid fa-chevron-left text-[12px] text-[#6f6f6f]" aria-hidden="true"></i>
-      <span class="text-brand-primary text-[18px] font-medium">{{ cms('perceptual_explore.hero.breadcrumb_current', 'أنماط الإدراك') }}</span>
-    </nav>
+    <x-site.crumbs class="hidden md:block mb-[64px]" :items="[[cms('perceptual_explore.hero.breadcrumb_home', 'الرئيسية'), route('home')], [cms('perceptual_explore.hero.breadcrumb_current', 'أنماط الإدراك')]]" />
 
     <div class="flex flex-col gap-[48px] lg:gap-[112px]">
 

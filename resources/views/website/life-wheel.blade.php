@@ -47,13 +47,7 @@
   <main id="main-content" class="w-full max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-0 pt-6 lg:pt-[48px] relative font-messiri">
 
     <!-- Desktop breadcrumb (#3615:7587) -->
-    <nav class="hidden lg:flex items-center justify-start gap-1 h-[33px] mb-[64px]" aria-label="مسار التنقل">
-      <a href="{{ route('home') }}" class="text-[#6f6f6f] hover:text-brand-primary transition-colors text-[21px] font-normal leading-[1.5]">{{ cms('life_wheel.breadcrumb.home', 'الرئيسية') }}</a>
-      <span class="w-[18px] h-[18px] flex items-center justify-center shrink-0" aria-hidden="true">
-        <img src="/assets/website/images/life-wheel-explore/breadcrumb-arrow.svg" alt="" width="7" height="13" />
-      </span>
-      <span class="text-[#204a7a] text-[21px] font-medium leading-normal" aria-current="page">{{ cms('life_wheel.breadcrumb.current', 'عجلة الحياة') }}</span>
-    </nav>
+    <x-site.crumbs class="hidden lg:block mb-[64px]" :items="[[cms('life_wheel.breadcrumb.home', 'الرئيسية'), route('home')], [cms('life_wheel.breadcrumb.current', 'عجلة الحياة')]]" />
 
     <div class="flex flex-col gap-[48px] lg:gap-[112px]">
 

@@ -47,13 +47,7 @@
   <main class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 flex-1 flex flex-col items-center">
 
     <!-- Top Breadcrumb -->
-    <nav class="w-full max-w-[1080px] flex items-center justify-start gap-2 mb-6 font-messiri text-[14px] sm:text-[16px]" aria-label="مسار التنقل">
-      <a href="{{ route('home') }}" class="text-[#6f6f6f] hover:text-brand-primary transition-colors">الرئيسية</a>
-      <i class="fa-solid fa-chevron-left text-[11px] text-[#8e8e8e]"></i>
-      <a href="{{ route('life-wheel.explore') }}" class="text-[#6f6f6f] hover:text-brand-primary transition-colors">عجلة الحياة</a>
-      <i class="fa-solid fa-chevron-left text-[11px] text-[#8e8e8e]"></i>
-      <span class="text-brand-primary font-bold">مختبر اختبار العجلة (UI & Behavior Lab)</span>
-    </nav>
+    <x-site.crumbs class="w-full max-w-[1080px] mb-6" :items="[['الرئيسية', route('home')], ['عجلة الحياة', route('life-wheel.explore')], ['مختبر اختبار العجلة (UI & Behavior Lab)']]" />
 
     <!-- Header Section (Centered) -->
     <div class="w-full max-w-[1080px] bg-gradient-to-r from-[#173357] via-[#204a7a] to-[#2c65a4] text-white rounded-3xl p-6 sm:p-8 shadow-lg mb-6 relative overflow-hidden text-center flex flex-col items-center">

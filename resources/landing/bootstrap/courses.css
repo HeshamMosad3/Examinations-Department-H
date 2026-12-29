@@ -9,14 +9,6 @@
 @supports not (overflow: clip) { .courses-page { overflow-x: hidden; } } /* glows may bleed past the hero but never widen the page */
 .courses-wrap { max-width: 1241px; margin: 0 auto; padding-top: 24px; display: flex; flex-direction: column; gap: 24px; }
 
-/* ---------- Breadcrumb ---------- */
-.courses-breadcrumb { font-size: 21px; line-height: 33px; }
-.crumb-list { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; }
-.crumb-list a { color: #6F6F6F; text-decoration: none; font-weight: 400; line-height: 32px; transition: color .3s ease-out; }
-.crumb-list a:hover { color: var(--brand); }
-.crumb-list .is-current { color: var(--brand); font-weight: 500; }
-.crumb-sep { display: flex; align-items: center; padding: 0 5px; }
-
 /* ---------- Hero (mobile = 361×257, r38) ---------- */
 .courses-hero { position: relative; border-radius: 38px; padding: 24px 7px 18px; }
 .hero-glow { position: absolute; z-index: -1; border-radius: 9999px; filter: blur(64px); pointer-events: none; } /* not clipped by the hero, so the glow fades out smoothly */

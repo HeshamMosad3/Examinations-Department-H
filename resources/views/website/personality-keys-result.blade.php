@@ -28,15 +28,7 @@
   <main id="main-content" class="w-full max-w-[393px] min-[1280px]:max-w-[1240px] mx-auto px-[16px] min-[1280px]:px-0 pt-[16px] min-[1280px]:pt-[48px] pb-[39px] md:pb-[13px] min-[1280px]:pb-[77px] font-messiri">
 
     <!-- Breadcrumb (ديسكتوب بس) -->
-    <nav class="hidden min-[1280px]:flex items-center h-[33px] mb-[64px] text-[21px] leading-[1.5]" aria-label="مسار التنقل">
-      @foreach ([[cms('keys_result.page.breadcrumb_home', 'الرئيسية'), route('home')], [cms('keys_result.page.breadcrumb_test', 'اختبار مفاتيح الشخصية السبعة'), route('keys.test')]] as [$label, $href])
-        <span class="flex items-center gap-[4px] pr-[4px]">
-          <a href="{{ $href }}" class="text-[#6f6f6f] hover:text-brand-primary transition-colors">{{ $label }}</a>
-          <i class="fa-solid fa-chevron-left text-[12px] text-[#6f6f6f] mx-[4px]" aria-hidden="true"></i>
-        </span>
-      @endforeach
-      <span class="text-[#204a7a] pr-[4px]">{{ cms('keys_result.page.title', 'نتيجة التقييم') }}</span>
-    </nav>
+    <x-site.crumbs class="hidden min-[1280px]:block mb-[64px]" :items="[[cms('keys_result.page.breadcrumb_home', 'الرئيسية'), route('home')], [cms('keys_result.page.breadcrumb_test', 'اختبار مفاتيح الشخصية السبعة'), route('keys.test')], [cms('keys_result.page.title', 'نتيجة التقييم')]]" />
 
     <h1 class="text-center text-[#204a7a] font-bold min-[1280px]:font-semibold text-[21px] leading-[28px] tracking-[-0.5px] min-[1280px]:tracking-normal min-[1280px]:text-[36px] min-[1280px]:leading-[1.5] min-[1280px]:h-[70px] min-[1280px]:flex min-[1280px]:items-center min-[1280px]:justify-center mb-[32px] min-[1280px]:mb-[64px]">{{ cms('keys_result.page.title', 'نتيجة التقييم') }}</h1>
 

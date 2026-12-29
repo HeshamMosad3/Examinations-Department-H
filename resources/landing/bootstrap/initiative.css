@@ -23,6 +23,7 @@
 /* ---------- Hero ---------- */
 .ini-hero { position: relative; min-height: 298px; text-align: center; background: #fff; }
 .ini-hero::before { content: ''; position: absolute; inset: 0; background: url('/assets/website/images/initiative/hero.webp') center / 100% 100% no-repeat; opacity: .4; }
+.ini-crumbs { position: absolute; z-index: 1; top: 45px; inset-inline: max(24px, calc((100% - 1238px) / 2)); }
 .ini-hero-in { position: relative; padding: 17px 16px 17px; display: flex; flex-direction: column; align-items: center; }
 .ini-badge { display: inline-flex; align-items: center; gap: 4px; height: 21px; padding: 0 12px; border: 1px solid rgba(226, 232, 240, .9); border-radius: 99px; background: rgba(255, 255, 255, .95); color: var(--text); font-size: 8px; line-height: 13px; font-weight: 700; }
 .ini-badge i { width: 4px; height: 4px; border-radius: 50%; background: #2C5C92; }
@@ -350,6 +351,7 @@
 @media (min-width: 992px) {
   .ini-fields--4 { grid-template-columns: repeat(4, 1fr); }
   .ini-person { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ini-hero-in { padding-top: 84px; }
 }
 
 /* ==========================================================================
@@ -361,8 +363,8 @@
   .ini-head h2 { font-size: 32px; line-height: 50px; }
   .ini-head p, .ini-options .ini-head p, .ini-nomination .ini-head p, .ini-entities .ini-head p { margin-top: 14px; font-size: 21px; }
 
-  .ini-hero { min-height: 625px; }
-  .ini-hero-in { padding: 69px 16px 82px; }
+  .ini-hero { min-height: 592px; }
+  .ini-hero-in { padding: 84px 16px 34px; }
   .ini-page .ini-hero h1 { font-size: 52px; line-height: 81px; }
   .ini-page .ini-hero-sub { font-size: 30px; }
   .ini-page .ini-hero-text { margin-top: 28px; line-height: 26px; }
