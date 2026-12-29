@@ -80,7 +80,7 @@ class TrainingInitiativeTest extends TestCase
 
     public function test_nominees_are_read_from_the_excel_file(): void
     {
-        $file = $this->sheet([array_values(self::PERSON), array_values(array_replace(self::PERSON, ['national_id' => '1098765433']))]);
+        $file = $this->sheet([$this->row(), $this->row(['national_id' => '1098765433'])]);
 
         $this->nominate(['entry_method' => 'file', 'nominees_file' => $file])->assertCreated();
 
@@ -88,9 +88,31 @@ class TrainingInitiativeTest extends TestCase
         $this->assertDatabaseHas('training_nominees', ['first_name' => 'محمد', 'last_name' => 'العتيبي', 'phone' => '555123456']);
     }
 
+    public function test_the_centre_file_without_nationality_is_accepted(): void
+    {
+        $header = ['رقم الهوية', 'الاسم الاول', 'الاسم الثاني', 'الاسم الثالث', 'الاسم الاخير', 'البريد الالكتروني', 'رقم الجوال'];
+        $file = $this->sheet([array_slice($this->row(), 0, 7)], $header);
+
+        $this->nominate(['entry_method' => 'file', 'nominees_file' => $file])->assertCreated();
+        $this->assertDatabaseHas('training_nominees', [
+            'national_id' => '1098765432', 'father_name' => 'عبدالله', 'grandfather_name' => 'سعد', 'email' => 'm@example.test', 'nationality' => null,
+        ]);
+
+        // typed in the page, the nationality is still required
+        $this->nominate(['nominees' => [['nationality' => ''] + self::PERSON]])
+            ->assertStatus(422)->assertJsonValidationErrors('nominees.0.nationality');
+    }
+
+    public function test_the_first_version_of_the_template_is_still_accepted(): void
+    {
+        $header = ['الاسم الأول (بالعربي)', 'اسم الأب (بالعربي)', 'اسم الجد (بالعربي)', 'الاسم الأخير (بالعربي)', 'رقم الهوية', 'الجنسية', 'البريد الإلكتروني', 'رقم الجوال'];
+        $this->nominate(['entry_method' => 'file', 'nominees_file' => $this->sheet([array_values(self::PERSON)], $header)])->assertCreated();
+        $this->assertDatabaseHas('training_nominees', ['father_name' => 'عبدالله', 'grandfather_name' => 'سعد', 'nationality' => 'سعودي']);
+    }
+
     public function test_errors_in_the_excel_file_name_the_row(): void
     {
-        $file = $this->sheet([array_values(self::PERSON), array_values(array_replace(self::PERSON, ['national_id' => '12']))]);
+        $file = $this->sheet([$this->row(), $this->row(['national_id' => '12'])]);
 
         $this->nominate(['entry_method' => 'file', 'nominees_file' => $file])
             ->assertStatus(422)
@@ -161,6 +183,12 @@ class TrainingInitiativeTest extends TestCase
             'logo' => UploadedFile::fake()->image('logo.png'), 'course' => 'pmp', 'entry_method' => 'manual',
             'nominees' => [self::PERSON], 'confirm' => '1',
         ], ['Accept' => 'application/json']);
+    }
+
+    /** One employee in the order of the template columns */
+    private function row(array $data = []): array
+    {
+        return array_values(array_replace(NomineesSheet::COLUMNS, self::PERSON, $data));
     }
 
     /** The ready template with rows typed in it */

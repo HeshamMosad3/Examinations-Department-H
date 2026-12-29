@@ -41,6 +41,7 @@ class StoreNominationRequest extends FormRequest
             'nominees' => array_map(fn ($n) => [
                 'phone' => ContactInput::phone($n['phone'] ?? null),
                 'national_id' => ContactInput::digits($n['national_id'] ?? null),
+                'nationality' => ($n['nationality'] ?? '') === '' ? null : $n['nationality'],
             ] + $n, $nominees),
         ]);
     }
@@ -65,7 +66,8 @@ class StoreNominationRequest extends FormRequest
             'nominees.*.grandfather_name' => $name,
             'nominees.*.last_name' => $name,
             'nominees.*.national_id' => ['required', 'regex:/^\d{8,15}$/', 'distinct'],
-            'nominees.*.nationality' => ['required', 'string', 'max:60'],
+            // ملف Excel ممكن ييجي من غير الجنسية
+            'nominees.*.nationality' => [$this->input('entry_method') === 'manual' ? 'required' : 'nullable', 'string', 'max:60'],
             'nominees.*.email' => ['required', 'string', 'email', 'max:255'],
             'nominees.*.phone' => ['required', 'regex:/^5\d{8}$/'],
             'confirm' => ['accepted'],
@@ -104,9 +106,13 @@ class StoreNominationRequest extends FormRequest
             'entity_name' => 'اسم الجهة', 'coordinator_name' => 'اسم المنسق', 'email' => 'البريد الإلكتروني',
             'phone' => 'رقم الجوال', 'logo' => 'شعار الجهة', 'course' => 'الدورة',
         ];
+        // الأسماء زي ما هي مكتوبة قدام المستخدم: عناوين الملف أو حقول الصفحة
+        $labels = $this->input('entry_method') === 'manual'
+            ? array_replace(NomineesSheet::COLUMNS, ['father_name' => 'اسم الأب', 'grandfather_name' => 'اسم الجد'])
+            : NomineesSheet::COLUMNS;
         foreach ($this->positions as $i => $position) {
-            foreach (NomineesSheet::COLUMNS as $field => $label) {
-                $attributes["nominees.$i.$field"] = $position . ': ' . trim(str_replace('(بالعربي)', '', $label));
+            foreach ($labels as $field => $label) {
+                $attributes["nominees.$i.$field"] = $position . ': ' . $label;
             }
         }
 

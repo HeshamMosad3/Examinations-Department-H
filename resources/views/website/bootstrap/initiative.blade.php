@@ -195,7 +195,7 @@
               <p class="ini-excel-file" data-drop-text data-empty="" hidden></p>
             </div>
             <div class="ini-excel-btns">
-              <a href="/assets/website/files/nominees-template.xlsx" download="نموذج المرشحين.xlsx" class="ini-btn ini-btn--fill"><img src="{{ $ii }}/download.svg" alt="" aria-hidden="true" /><span>تنزيل النموذج</span></a>
+              <a href="/assets/website/files/nominees-template.xlsx?v=2" download="نموذج المرشحين.xlsx" class="ini-btn ini-btn--fill"><img src="{{ $ii }}/download.svg" alt="" aria-hidden="true" /><span>تنزيل النموذج</span></a>
               <label class="ini-btn ini-btn--line"><img src="{{ $ii }}/cloud-upload.svg" alt="" aria-hidden="true" /><span>رفع الملف</span><input type="file" name="nominees_file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" /></label>
             </div>
           </div>

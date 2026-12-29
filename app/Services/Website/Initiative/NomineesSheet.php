@@ -19,15 +19,21 @@ class NomineesSheet
 
     /** عناوين الأعمدة في النموذج الجاهز (public/assets/website/files/nominees-template.xlsx) */
     public const COLUMNS = [
-        'first_name' => 'الاسم الأول (بالعربي)',
-        'father_name' => 'اسم الأب (بالعربي)',
-        'grandfather_name' => 'اسم الجد (بالعربي)',
-        'last_name' => 'الاسم الأخير (بالعربي)',
         'national_id' => 'رقم الهوية',
-        'nationality' => 'الجنسية',
+        'first_name' => 'الاسم الأول',
+        'father_name' => 'الاسم الثاني',
+        'grandfather_name' => 'الاسم الثالث',
+        'last_name' => 'الاسم الأخير',
         'email' => 'البريد الإلكتروني',
         'phone' => 'رقم الجوال',
+        'nationality' => 'الجنسية',
     ];
+
+    /** عناوين تانية مقبولة لنفس العمود (النموذج القديم) */
+    private const ALIASES = ['father_name' => 'اسم الأب', 'grandfather_name' => 'اسم الجد'];
+
+    /** أعمدة ممكن الملف ميكونش فيها */
+    private const OPTIONAL = ['nationality'];
 
     /**
      * @return array<int, array<string, string>> رقم الصف في الملف => بيانات المرشح
@@ -74,8 +80,12 @@ class NomineesSheet
         $labels = array_map($this->label(...), $header);
         $columns = [];
         foreach (self::COLUMNS as $field => $label) {
-            $column = array_search($this->label($label), $labels, true);
-            if ($column === false) {
+            $names = array_map($this->label(...), array_filter([$label, self::ALIASES[$field] ?? null]));
+            $column = array_key_first(array_intersect($labels, $names));
+            if ($column === null && in_array($field, self::OPTIONAL, true)) {
+                continue;
+            }
+            if ($column === null) {
                 throw new RuntimeException('الملف لا يطابق النموذج الجاهز: عمود «' . $label . '» غير موجود.');
             }
             $columns[$field] = $column;
@@ -84,9 +94,10 @@ class NomineesSheet
         return $columns;
     }
 
+    /** توحيد العنوان للمقارنة: من غير مسافات ولا أقواس، و«الاول» زي «الأول» */
     private function label(string $text): string
     {
-        return preg_replace('/\(.*?\)|[\s*]+/u', '', $text);
+        return preg_replace(['/\(.*?\)|[\s*]+/u', '/[أإآ]/u'], ['', 'ا'], $text);
     }
 
     /** @return array<int, array<string, string>> رقم الصف => [حرف العمود => القيمة] */
