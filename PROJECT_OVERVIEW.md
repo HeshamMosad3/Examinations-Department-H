@@ -2,7 +2,7 @@
 
 > **Document Type:** AI Agent Context & System Architecture Guide  
 > **Target Audience:** AI Coding Assistants (LLM Pair Programmers) & Technical Collaborators  
-> **Last Updated:** October 2026  
+> **Last Updated:** December 2026  
 
 ---
 
@@ -52,13 +52,13 @@ flowchart LR
 
 | Layer | Technologies & Tools |
 | :--- | :--- |
-| **Backend Framework** | Laravel 12 (PHP 8.2+) |
-| **Database** | MySQL (with migrations, seeders, and factory support) |
+| **Backend Framework** | Laravel 12 (PHP 8.3+) |
+| **Database** | SQLite by default, MySQL supported (with migrations, seeders, and factory support) |
 | **Landing & Assessments UI** | Laravel Blade templates + Tailwind CSS 3.x + Vanilla JS (Modular ES6) |
 | **Admin Dashboard UI** | Laravel Blade + Bootstrap 5 / Custom Admin Theme |
-| **Bundler & Build Tool** | Vite (dedicated `vite.landing.config.js` and standard `vite.config.js`) |
-| **Authentication** | Two session guards: `web` (trainees, `users` table) and `admin` (`admins` table); roles via `spatie/laravel-permission`; OTP password resets for trainees |
-| **Testing** | PHPUnit / Pest (`php artisan test`) |
+| **Bundler & Build Tool** | Vite (`vite.landing.config.js`, the only Vite config) |
+| **Authentication** | Three session guards: `web` (trainees, `users` table), `admin` (`admins` table) and `coordinator` (`coordinators` table, training initiative); roles via `spatie/laravel-permission`; OTP password resets for trainees |
+| **Testing** | PHPUnit (`php artisan test`) |
 | **Localization & Direction** | Native Arabic (RTL - `dir="rtl"`), UTF-8 encoding |
 
 ---
@@ -85,7 +85,7 @@ Examinations-Department/
 │       ├── Website/               # LifeWheelService, Assessments/ (scoring, attempts, reports), Auth/ (RegisterForm, ProfileForm)
 │       └── (root)                 # Shared: FileUploadService, SiteContentService, UserService
 ├── bootstrap/                     # Laravel bootstrap & app configuration (app.php, providers.php)
-├── config/                        # Laravel config files (auth.php with guards web + admin, permission.php, ...)
+├── config/                        # Laravel config files (auth.php with guards web + admin + coordinator, permission.php, ...)
 ├── database/
 │   ├── factories/                 # Eloquent model factories for testing
 │   ├── migrations/                # Database schema migrations
@@ -105,10 +105,9 @@ Examinations-Department/
 │   ├── web.php                    # All web routes (Auth, Website, Profile, /admin panel)
 │   └── console.php                # CLI console commands
 ├── tests/
-│   ├── Feature/                   # Feature & integration tests (Auth, Quiz, Scoring)
-│   └── Unit/                      # Unit tests for Services & math logic
-├── vite.config.js                 # Standard Vite configuration
-├── vite.landing.config.js         # Dedicated Vite config for the Tailwind bundle (output: public/assets/website/build)
+│   ├── Feature/                   # Feature & integration tests (Auth, Assessments, Reports, Initiative)
+│   └── Support/                   # Shared test helpers
+├── vite.landing.config.js         # Vite config for all public CSS/JS (output: public/assets/website/build)
 └── composer.json                  # PHP dependencies & autoloader
 ```
 
