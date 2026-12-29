@@ -19,7 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: '*');
 
         // 'guest' routes (login, register, password reset) send signed-in users back to the site
-        $middleware->redirectUsersTo('/');
+        $middleware->redirectUsersTo(fn (Request $request) => $request->routeIs('coordinator.*') ? route('initiative.show') : '/');
 
         $middleware->alias([
             'admin' => AdminMiddleware::class,

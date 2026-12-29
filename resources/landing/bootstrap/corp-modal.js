@@ -1,7 +1,8 @@
-// "اطلب عرض سعر لجهتك" dialog (partials/course-corp-modal, Bootstrap modal) — client-side validation only, nothing is sent.
-// Imported by the course page entries (course-details.js and course-details-v2.js).
+// "اطلب عرض سعر لجهتك" dialog (partials/course-corp-modal, Bootstrap modal): validation, saving, then the success dialog.
+// Imported by the course page entries (course-details.js and course-details-v2.js) and by initiative.js.
 import $ from 'jquery';
 import './course-details-modal.css';
+import './select-menu.js';
 
 $(function () {
   var $form = $('#cd-corp-form');
@@ -45,7 +46,21 @@ $(function () {
       ok = ok && !bad;
     });
     if (!ok) return;
-    window.bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+    var modal = window.bootstrap.Modal.getOrCreateInstance(modalEl);
+
+    var $send = $form.find('.cd-send').prop('disabled', true);
+    var $error = $form.find('.cd-form-error').prop('hidden', true);
+    $.ajax({
+      url: $form.attr('action'), method: 'POST', data: $form.serialize(), dataType: 'json',
+      headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+    }).done(function () {
+      $(modalEl).one('hidden.bs.modal', function () { window.bootstrap.Modal.getOrCreateInstance(document.getElementById('request-done')).show(); });
+      modal.hide();
+    }).fail(function (xhr) {
+      var errors = (xhr.status === 422 && xhr.responseJSON && xhr.responseJSON.errors) || {};
+      $.each(errors, function (name) { markInvalid($form.find('[name="' + name + '"]'), true); });
+      $error.text(xhr.status === 422 ? 'يرجى مراجعة الحقول المحددة.' : xhr.status === 419 ? 'انتهت صلاحية الصفحة. يرجى تحديثها ثم إعادة الإرسال.' : 'تعذّر إرسال الطلب. يرجى المحاولة مرة أخرى.').prop('hidden', false);
+    }).always(function () { $send.prop('disabled', false); });
   });
 
   modalEl.addEventListener('hidden.bs.modal', function () {
@@ -53,5 +68,6 @@ $(function () {
     $form.find('.is-invalid').removeClass('is-invalid');
     $form.find('.cd-date').removeClass('has-value');
     $city.prop('disabled', false);
+    $form.find('.cd-form-error').prop('hidden', true);
   });
 });

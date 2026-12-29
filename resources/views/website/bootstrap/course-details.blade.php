@@ -272,5 +272,5 @@
 
   </div>
 </div>
-@include('website.bootstrap.partials.course-corp-modal')
+@include('website.bootstrap.partials.course-corp-modal', ['courseSlug' => $slug])
 @endsection

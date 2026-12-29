@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Admin;
+use App\Models\Coordinator;
 use App\Models\User;
 
 return [
@@ -48,6 +49,12 @@ return [
             'driver' => 'session',
             'provider' => 'admins',
         ],
+
+        // بوابة المنسقين (مبادرة التدريب للجميع)
+        'coordinator' => [
+            'driver' => 'session',
+            'provider' => 'coordinators',
+        ],
     ],
 
     /*
@@ -76,6 +83,11 @@ return [
         'admins' => [
             'driver' => 'eloquent',
             'model' => Admin::class,
+        ],
+
+        'coordinators' => [
+            'driver' => 'eloquent',
+            'model' => Coordinator::class,
         ],
 
         // 'users' => [
@@ -108,6 +120,13 @@ return [
             'provider' => 'users',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
             'expire' => 60,
+            'throttle' => 60,
+        ],
+
+        'coordinators' => [
+            'provider' => 'coordinators',
+            'table' => 'coordinator_password_tokens',
+            'expire' => 60 * 24,
             'throttle' => 60,
         ],
     ],

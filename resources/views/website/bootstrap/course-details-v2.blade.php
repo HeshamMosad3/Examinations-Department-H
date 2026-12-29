@@ -461,6 +461,6 @@
   </div>
 </div>
 @endunless
-{{-- corporate quote dialog (Figma desktop 4169:13799 / phone 4169:13878) --}}
-@include('website.bootstrap.partials.course-corp-modal')
+{{-- corporate quote dialog (Figma desktop 4422:17813 / phone 4422:17908) --}}
+@include('website.bootstrap.partials.course-corp-modal', ['courseSlug' => $slug])
 @endsection

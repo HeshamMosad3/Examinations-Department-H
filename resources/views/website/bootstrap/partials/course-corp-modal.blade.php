@@ -1,4 +1,5 @@
-{{-- "اطلب عرض سعر لجهتك" dialog (Bootstrap modal). Figma: desktop 4169:13799 · mobile 4169:13878. UI demo only — nothing is sent. --}}
+{{-- "اطلب عرض سعر لجهتك" dialog (Bootstrap modal) of the course pages and the training initiative page. Figma: desktop 4422:17813 · phone 4422:17908.
+     Saved by InitiativeController::quote, then partials/request-done-modal opens. $courseSlug (optional) = the course chosen in advance. --}}
 @php
     $di = '/assets/website/icons/course-details/dialog';
     // RTL order: right → left, top → bottom (the mobile frame shows the same sequence in one column)
@@ -9,15 +10,16 @@
         ['field', 'مجال الشركة', 'text', 'مثال: تقنية المعلومات', true],
         ['phone', 'رقم الجوال', 'tel', '5XXXXXXXX', true],
         ['count', 'عدد المتدربين', 'count', 'مثال: 10', true],
+        ['course', 'اختر الدورة', 'select', 'اختر الدورة التدريبية', true, array_column(require resource_path('data/courses.php'), 'title', 'slug')],
+        ['date', 'التاريخ المتوقع (اختياري)', 'date', 'mm/dd/yy', false],
         ['method', 'طريقة التدريب', 'select', 'مثال: حضوري', true, ['حضوري', 'أونلاين']],
         ['city', 'مكان التدريب', 'select', 'اختر المدينة', true, ['الرياض', 'جدة', 'مكة المكرمة', 'المدينة المنورة', 'الدمام', 'الخبر', 'الظهران', 'الأحساء', 'الجبيل', 'الطائف', 'بريدة', 'تبوك', 'حائل', 'أبها', 'خميس مشيط', 'نجران', 'جازان', 'ينبع']],
-        ['date', 'التاريخ المتوقع(اختياري)', 'date', 'mm/dd/yy', false],
         ['notes', 'تفاصيل إضافية (اختياري)', 'textarea', 'اكتب أهداف التدريب أو أي متطلبات خاصة....', false],
     ];
 @endphp
 <div class="modal fade cd-modal" id="cd-corp-modal" tabindex="-1" aria-labelledby="cd-corp-title" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-    <form class="modal-content" id="cd-corp-form" novalidate>
+    <form class="modal-content" id="cd-corp-form" action="{{ route('initiative.quotes.store') }}" novalidate>
       <div class="cd-modal-head">
         <span class="cd-modal-ico"><img src="{{ $di }}/building.svg" alt="" aria-hidden="true" /></span>
         <div class="cd-modal-titles">
@@ -32,12 +34,12 @@
         <div class="cd-fields">
           @foreach ($fields as $f)
             @php [$fName, $fLabel, $fType, $fHint, $fReq] = $f; @endphp
-            <div class="cd-field {{ in_array($fType, ['date', 'textarea']) ? 'cd-field--full' : '' }}">
-              <label for="cd-f-{{ $fName }}">{{ $fLabel }}@if ($fReq)<img src="{{ $di }}/asterisk.svg" alt="" aria-hidden="true" />@endif</label>
+            <div class="cd-field {{ $fType === 'textarea' ? 'cd-field--full' : '' }}">
+              <label for="cd-f-{{ $fName }}">@if ($fReq)<img src="{{ $di }}/asterisk.svg" alt="" aria-hidden="true" />@endif{{ $fLabel }}</label>
               @if ($fType === 'select')
                 <select id="cd-f-{{ $fName }}" name="{{ $fName }}" class="cd-input cd-select" @if ($fReq) required @endif>
-                  <option value="" selected disabled hidden>{{ $fHint }}</option>
-                  @foreach ($f[5] as $opt)<option>{{ $opt }}</option>@endforeach
+                  <option value="" @selected($fName !== 'course' || ! isset($courseSlug)) disabled hidden>{{ $fHint }}</option>
+                  @foreach ($f[5] as $value => $opt)<option value="{{ is_string($value) ? $value : $opt }}" @selected($fName === 'course' && $value === ($courseSlug ?? null))>{{ $opt }}</option>@endforeach
                 </select>
               @elseif ($fType === 'textarea')
                 <textarea id="cd-f-{{ $fName }}" name="{{ $fName }}" class="cd-input cd-textarea" rows="3" placeholder="{{ $fHint }}"></textarea>
@@ -55,6 +57,7 @@
           @endforeach
         </div>
 
+        <p class="cd-form-error" role="alert" hidden></p>
         <div class="cd-modal-foot">
           <p class="cd-note"><img src="{{ $di }}/shield.svg" alt="" aria-hidden="true" /><span>بياناتك محفوظة وتستخدم للتواصل بشأن هذا الطلب فقط.</span></p>
           <button type="submit" class="cd-send"><span>إرسال طلب عرض السعر</span><img src="/assets/website/icons/course-details/arrow-left-light.svg" alt="" aria-hidden="true" /></button>
@@ -63,3 +66,5 @@
     </form>
   </div>
 </div>
+
+@include('website.bootstrap.partials.request-done-modal')

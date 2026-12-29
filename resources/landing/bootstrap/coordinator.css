@@ -1,0 +1,104 @@
+/* بوابة المنسقين. Base = phone (Figma 393 wide), ≥ 768px = the desktop design (1440 wide) */
+.co-page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #F6F8FB; font-family: var(--font-messiri); }
+.co-page :where(h1, p, ul) { margin: 0; padding: 0; }
+
+.co-header { flex: none; height: 72px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; background: #fff; border-bottom: 1px solid #DCE3EB; }
+.co-header-text { text-align: left; color: var(--brand); }
+.co-header-text strong { position: relative; top: .5px; display: block; font-size: 15px; line-height: 22px; font-weight: 700; }
+.co-header-text span { display: none; }
+/* the logo file has empty space around it: Figma crops it (header 78.5% × 80%, card 80% × 84% of the picture) */
+.co-logo { position: relative; flex: none; display: block; width: 62px; height: 57.1px; overflow: hidden; }
+.co-logo img { position: absolute; left: -14.4%; top: -12.77%; width: 127.45%; height: 124.73%; max-width: none; }
+.co-logo--card { width: 86px; height: 86px; }
+.co-logo--card img { left: -12.38%; top: -11.82%; width: 124.76%; height: 119.09%; }
+
+.co-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 16px 36px; }
+.co-card { width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.co-card h1 { margin-top: 24px; color: var(--brand); font-size: 21px; line-height: 35px; font-weight: 700; }
+.co-lead { margin-top: 8px; max-width: 311px; color: #565656; font-size: 14px; line-height: 22px; font-weight: 500; text-wrap: balance; }
+.co-lock { flex: none; width: 63px; height: 63px; display: grid; place-items: center; border: 1px solid var(--brand); border-radius: 16px; background: #FEFEFE; }
+.co-lock img { width: 36px; height: 36px; }
+
+.co-card--login { padding-bottom: 61px; }
+.co-card--login .co-lead { max-width: 255px; text-wrap: wrap; }
+.co-form { width: 100%; margin-top: 32px; text-align: right; }
+.co-card--create .co-form, .co-card--forgot .co-form { margin-top: 36px; }
+.co-field + .co-field { margin-top: 20px; }
+.co-field label { display: flex; align-items: flex-start; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; color: #262626; font-size: 14px; line-height: 20px; font-weight: 500; }
+.co-field label img { width: 10px; height: 10px; }
+.co-input { position: relative; margin-top: 12px; }
+.co-input input { width: 100%; height: 56px; padding: 0 15px; border: 1px solid #DADADA; border-radius: 10px; background: transparent; color: #262626; font: 400 14px/17px var(--font-messiri); text-align: right; outline: 0; transition: border-color .2s ease-out, box-shadow .2s ease-out; }
+.co-input:has(.co-eye) input:placeholder-shown { padding-top: 8px; } /* the ******** hint sits in the middle; the font draws * high */
+.co-input input::placeholder { color: #949494; opacity: 1; }
+.co-input input[type="email"] { direction: ltr; }
+.co-input:has(.co-eye) input { padding-left: 48px; }
+.co-input input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(32, 74, 122, .12); }
+.co-input input[aria-invalid="true"] { border-color: #D92D20; }
+.co-eye { position: absolute; left: 8px; top: 10px; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: none; }
+.co-eye img { grid-area: 1 / 1; width: 20px; height: 20px; transition: opacity .2s ease; }
+.co-eye img + img, .co-eye[aria-pressed="true"] img:first-child { opacity: 0; }
+.co-eye[aria-pressed="true"] img + img { opacity: 1; }
+.co-page :is(.co-eye, .co-btn, .co-forgot, .co-logo):focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.co-error { margin-top: 6px !important; color: #D92D20; font-size: 13px; line-height: 20px; font-weight: 500; }
+.co-status { margin-top: 20px !important; padding: 12px 15px !important; border: 1px solid #A7E3CB; border-radius: 10px; background: #ECFDF5; color: #046C4E; font-size: 14px; line-height: 22px; font-weight: 500; }
+
+.co-forgot { display: table; margin-top: 16px; color: var(--brand); font-size: 16px; line-height: 23px; font-weight: 600; text-decoration: none; }
+.co-forgot:hover { color: var(--brand-navy); text-decoration: underline; }
+.co-forgot--back { margin-inline: auto; margin-top: 20px; }
+.co-rules { margin: 24px 1.5px 0; padding: 11px 14px; border: 1px solid #E1E7EF; border-radius: 10px; background: #F1F6FD; }
+.co-rules strong { display: block; color: var(--brand); font-size: 14px; line-height: 22px; font-weight: 700; }
+.co-rules ul { list-style: none; }
+.co-rules li { position: relative; margin-top: 4px; padding-right: 13px; color: #46586D; font-size: 13px; line-height: 20px; font-weight: 500; }
+.co-rules li::before { content: ''; position: absolute; right: 0; top: 7.5px; width: 5px; height: 5px; border-radius: 50%; background: var(--brand); }
+
+.co-btn { width: 100%; height: 56px; margin-top: 32px; padding: 2px 0 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 10px; background: var(--brand); color: #E9EDF2; font: 600 14px/21px var(--font-messiri); text-decoration: none; transition: background-color .3s ease-out; }
+.co-btn:hover { background: var(--brand-navy); color: #fff; }
+
+/* ---------- password created ---------- */
+.co-card--done { padding: 32px 22px 27px; border: 1px solid #DCE3EB; border-radius: 28px; background: #fff; }
+.co-check { width: 80px; height: 80px; display: grid; place-items: center; border-radius: 50%; background: #ECFDF5; box-shadow: 0 0 0 8px rgba(236, 253, 245, .5), inset 0 2px 4px rgba(0, 0, 0, .05); }
+.co-check span { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: #059669; box-shadow: 0 2px 4px -2px rgba(5, 150, 105, .3), 0 4px 6px -1px rgba(5, 150, 105, .3); }
+.co-check img { width: 32px; height: 32px; }
+.co-card--done h1 { margin-top: 31px; color: #262626; line-height: 39px; font-weight: 600; }
+.co-card--done .co-lead { margin-top: 7px; max-width: none; line-height: 24px; text-wrap: wrap; }
+.co-card--done .co-btn { height: 50px; color: #fff; font-weight: 700; }
+
+.co-footer { flex: none; height: 52px; padding: 0 20px 1px; display: flex; align-items: center; justify-content: center; background: #fff; border-top: 1px solid #DCE3EB; color: #565656; font-size: 13px; line-height: 22px; font-weight: 500; }
+.co-footer strong { display: none; color: var(--brand); font-weight: 700; }
+
+@media (min-width: 768px) {
+  .co-header { height: 90px; padding: 0 clamp(24px, 6.944vw, 100px); }
+  .co-header-text strong { top: 0; font-size: 18px; line-height: 26px; }
+  .co-header-text span { display: block; margin-top: 1px; color: #565656; font-size: 13px; line-height: 19px; font-weight: 500; }
+  .co-logo { width: 84px; height: 77.4px; }
+  .co-logo--card { width: 80px; height: 80px; }
+
+  .co-main { padding: 40px 24px 42px; }
+  .co-card, .co-card--login { max-width: 538px; padding: 34.5px 35px; border: 1px solid #DCE3EB; border-radius: 20px; background: #fff; }
+  .co-card--create, .co-card--forgot { padding-block: 40.5px; }
+  .co-card h1 { font-size: 25px; }
+  .co-lead { margin-top: 15px; max-width: none; font-size: 17px; line-height: 26px; }
+  .co-lock { width: 56px; height: 56px; }
+  .co-lock img { width: 30px; height: 30px; }
+  .co-form { margin-top: 40px; }
+  .co-card--create .co-form, .co-card--forgot .co-form { margin-top: 38px; }
+  .co-field label { font-size: 16px; }
+  .co-card--login .co-field + .co-field { margin-top: 24px; }
+  .co-card--login h1 { margin-top: 23.5px; }
+  .co-card--login .co-lead { max-width: none; }
+  .co-card--login .co-form { margin-top: 40.5px; }
+  .co-card--create .co-field label { height: 20px; line-height: 21px; }
+  .co-input input { background: #fff; }
+  .co-forgot { margin-top: 20px; }
+  .co-rules { margin-inline: 0; }
+  .co-btn { font-size: 17px; line-height: 25px; color: #F6F6F6; }
+
+  .co-card--done { max-width: 560px; padding: 45px 36px 47px; border-radius: 28px; }
+  .co-card--done h1 { margin-top: 32px; font-size: 30px; line-height: 51px; }
+  .co-card--done .co-lead { margin-top: 13px; line-height: 27px; font-weight: 600; }
+  .co-card--done .co-btn { height: 60px; }
+
+  .co-footer { height: 64px; padding: 0 clamp(24px, 6.944vw, 100px) 1px; justify-content: space-between; font-size: 14px; }
+  .co-footer strong { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .co-page * { transition: none !important; } }

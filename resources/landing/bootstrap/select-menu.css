@@ -1,0 +1,20 @@
+/* Dropdown list of the forms (select-menu.js) — Figma 3710:8390 / 3710:8424 (Forms): 56px rows, hover / chosen row #E6F2FA with brand text */
+.sel { position: relative; width: 100%; min-width: 0; }
+.sel > select { pointer-events: none; background-image: none; }
+.sel-btn { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 10px; background: none; cursor: pointer; outline: 0; }
+.sel-btn::after { content: ''; position: absolute; left: 16px; top: 50%; width: 20px; height: 10px; margin-top: -5px; background: url('/assets/website/icons/course-details/dialog/chevron.svg') center / contain no-repeat; transition: rotate .2s ease-out; }
+.sel-btn[aria-expanded="true"]::after { rotate: 180deg; }
+.sel-btn:disabled { cursor: not-allowed; }
+.sel-btn:disabled::after { opacity: .5; }
+.sel:focus-within > select { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(32, 74, 122, .12); }
+
+.sel-btn .sel-flag { position: absolute; right: 14px; top: 50%; margin-top: -11px; }
+.sel > select.has-flag { padding-right: 45px; }
+.sel-flag { flex: none; width: 22px; height: 22px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06); }
+
+.sel-menu { position: fixed; z-index: 1090; margin: 0; padding: 0; list-style: none; overflow-y: auto; overscroll-behavior: contain; border: 1px solid #DADADA; border-radius: 10px; background: #fff; box-shadow: 0 8px 24px rgba(32, 74, 122, .12); font-family: var(--font-messiri); scrollbar-width: thin; scrollbar-color: #BAC7D6 transparent; animation: sel-in .25s cubic-bezier(.4,0,.2,1); }
+.sel-menu li { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; color: var(--text); font-size: 14px; line-height: 19px; font-weight: 500; cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out; }
+.sel-menu li.is-active, .sel-menu li[aria-selected="true"] { background: #E6F2FA; color: var(--brand); }
+@keyframes sel-in { from { opacity: 0; transform: translateY(-6px); } }
+@media (min-width: 768px) { .cd-modal .sel-btn::after { width: 24px; height: 12px; margin-top: -6px; } }
+@media (prefers-reduced-motion: reduce) { .sel-menu { animation: none; } .sel-btn::after { transition: none; } }
