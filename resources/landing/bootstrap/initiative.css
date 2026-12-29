@@ -206,6 +206,23 @@
 /* ==========================================================================
    Tablet
    ========================================================================== */
+/* phone employee card: the text lines of the Figma frame (4422:18292) */
+@media (max-width: 767.98px) {
+  .ini-person .ini-field > label:first-child { height: 20px; line-height: 22px; }
+  .ini-person .ini-input { padding: 2px 15px 0; }
+  .ini-person .sel-btn::after { left: 12px; width: 18px; height: 9px; }
+  .ini-person .ini-phone .ini-input { padding: 2px 9px 0; }
+  .ini-person .ini-dial { padding: 1px 10px 0 7px; }
+  .ini-person .ini-dial span { position: relative; top: 1px; }
+  .ini-person .ini-add { padding: 1px 0 0 5px; }
+  .ini-person .ini-remove { padding-top: 2px; }
+}
+/* narrow phones: a full 10 digit number stays visible beside the code */
+@media (max-width: 379.98px) {
+  .ini-person .ini-dial { padding-inline: 6px 4px; }
+  .ini-person .ini-phone .ini-input { padding-inline: 5px; }
+}
+
 @media (min-width: 768px) {
   .bs-page:has(.ini-page) { background: #fff; }
   .ini-head h2 { font-size: 26px; line-height: 40px; }
