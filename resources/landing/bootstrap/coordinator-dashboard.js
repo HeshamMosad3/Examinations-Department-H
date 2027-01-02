@@ -1,64 +1,67 @@
 // لوحة المنسق: mobile side menu drawer, mobile user popover, accordion rows, filter auto-submit, coming-soon notices
+import $ from 'jquery';
 import './coordinator-dashboard.css';
 
-document.addEventListener('DOMContentLoaded', () => {
+$(function () {
   // ---------- Mobile Drawer (Figma 4489:22589) ----------
-  const drawer = document.getElementById('cd-drawer');
-  const backdrop = document.getElementById('cd-drawer-backdrop');
-  const openBtn = document.getElementById('cd-drawer-open');
+  var $drawer = $('#cd-drawer');
+  var $backdrop = $('#cd-drawer-backdrop');
+  var $openBtn = $('#cd-drawer-open');
+  var $body = $('body');
 
-  const setDrawerOpen = (open) => {
-    if (!drawer || !backdrop || !openBtn) return;
-    openBtn.setAttribute('aria-expanded', String(open));
-    drawer.setAttribute('aria-hidden', String(!open));
-    document.body.classList.toggle('is-drawer-open', open);
+  function setDrawerOpen(open) {
+    if (!$drawer.length || !$backdrop.length || !$openBtn.length) return;
+    $openBtn.attr('aria-expanded', String(open));
+    $drawer.attr('aria-hidden', String(!open));
+    $body.toggleClass('is-drawer-open', open);
 
     if (open) {
-      backdrop.hidden = false;
-      requestAnimationFrame(() => {
-        backdrop.classList.add('is-open');
-        drawer.classList.add('is-open');
+      $backdrop.prop('hidden', false);
+      window.requestAnimationFrame(function () {
+        $backdrop.addClass('is-open');
+        $drawer.addClass('is-open');
       });
     } else {
-      backdrop.classList.remove('is-open');
-      drawer.classList.remove('is-open');
-      window.setTimeout(() => {
-        if (!drawer.classList.contains('is-open')) {
-          backdrop.hidden = true;
+      $backdrop.removeClass('is-open');
+      $drawer.removeClass('is-open');
+      window.setTimeout(function () {
+        if (!$drawer.hasClass('is-open')) {
+          $backdrop.prop('hidden', true);
         }
       }, 240);
     }
-  };
+  }
 
-  openBtn?.addEventListener('click', () => {
-    const isOpen = drawer?.classList.contains('is-open');
-    setDrawerOpen(!isOpen);
+  $openBtn.on('click', function () {
+    setDrawerOpen(!$drawer.hasClass('is-open'));
   });
 
-  backdrop?.addEventListener('click', () => setDrawerOpen(false));
+  $backdrop.on('click', function () {
+    setDrawerOpen(false);
+  });
 
   // ---------- Mobile User Popover ----------
-  const userBtn = document.getElementById('cd-mobile-user-btn');
-  const userPop = document.getElementById('cd-mobile-user-pop');
+  var $userBtn = $('#cd-mobile-user-btn');
+  var $userPop = $('#cd-mobile-user-pop');
 
-  const setUserPop = (open) => {
-    if (!userBtn || !userPop) return;
-    userBtn.setAttribute('aria-expanded', String(open));
-    userPop.hidden = !open;
-  };
+  function setUserPop(open) {
+    if (!$userBtn.length || !$userPop.length) return;
+    $userBtn.attr('aria-expanded', String(open));
+    $userPop.prop('hidden', !open);
+  }
 
-  userBtn?.addEventListener('click', (e) => {
+  $userBtn.on('click', function (e) {
     e.stopPropagation();
-    setUserPop(userPop?.hidden ?? false);
+    setUserPop($userPop.prop('hidden'));
   });
 
-  document.addEventListener('click', (e) => {
-    if (userPop && !userPop.hidden && !userPop.contains(e.target) && e.target !== userBtn) {
+  $(document).on('click', function (e) {
+    if ($userPop.length && !$userPop.prop('hidden') && !$(e.target).closest('#cd-mobile-user-pop, #cd-mobile-user-btn').length) {
       setUserPop(false);
     }
   });
 
-  document.addEventListener('keydown', (e) => {
+  $(document).on('keydown', function (e) {
     if (e.key === 'Escape') {
       setDrawerOpen(false);
       setUserPop(false);
@@ -66,49 +69,44 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ---------- Mobile Table Accordions ----------
-  document.querySelectorAll('[data-accordion-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const row = btn.closest('[data-accordion-row]');
-      const panel = row?.querySelector('[data-accordion-panel]');
-      if (!row || !panel) return;
+  $(document).on('click', '[data-accordion-toggle]', function () {
+    var $btn = $(this);
+    var $row = $btn.closest('[data-accordion-row]');
+    var $panel = $row.find('[data-accordion-panel]').first();
+    if (!$row.length || !$panel.length) return;
 
-      const nextOpen = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', String(nextOpen));
-      row.classList.toggle('is-open', nextOpen);
-      panel.hidden = !nextOpen;
-    });
+    var nextOpen = $btn.attr('aria-expanded') !== 'true';
+    $btn.attr('aria-expanded', String(nextOpen));
+    $row.toggleClass('is-open', nextOpen);
+    $panel.prop('hidden', !nextOpen);
   });
 
   // ---------- Status Filter Auto-Submit ----------
-  document.querySelectorAll('[data-auto-submit] select').forEach((select) => {
-    select.addEventListener('change', () => {
-      select.closest('form')?.submit();
-    });
+  $('[data-auto-submit]').on('change', 'select', function () {
+    $(this).closest('form').trigger('submit');
   });
 
   // ---------- Upcoming Sections Toast ----------
-  const toast = document.getElementById('cd-toast');
-  let toastTimer = null;
+  var $toast = $('#cd-toast');
+  var toastTimer = null;
 
-  const showToast = (msg) => {
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.hidden = false;
+  function showToast(msg) {
+    if (!$toast.length) return;
+    $toast.text(msg).prop('hidden', false);
     window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => {
-      toast.hidden = true;
+    toastTimer = window.setTimeout(function () {
+      $toast.prop('hidden', true);
     }, 2800);
-  };
+  }
 
-  document.querySelectorAll('[data-coming-soon]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const label = link.getAttribute('data-coming-soon') || '';
-      const href = link.getAttribute('href') || '';
-      if (href.startsWith('#') || href.includes('#latest-courses')) {
-        e.preventDefault();
-        setDrawerOpen(false);
-        showToast(`صفحة «${label}» قيد الإعداد وستُتاح قريبًا`);
-      }
-    });
+  $(document).on('click', '[data-coming-soon]', function (e) {
+    var $link = $(this);
+    var label = $link.data('coming-soon') || '';
+    var href = $link.attr('href') || '';
+    if (href.indexOf('#') === 0 || href.indexOf('#latest-courses') !== -1) {
+      e.preventDefault();
+      setDrawerOpen(false);
+      showToast('صفحة «' + label + '» قيد الإعداد وستُتاح قريبًا');
+    }
   });
 });
