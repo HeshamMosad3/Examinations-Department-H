@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\CoordinatorMiddleware;
 use App\Http\Middleware\EnsureProfileComplete;
 use App\Http\Middleware\UserMiddleware;
 use Illuminate\Auth\AuthenticationException;
@@ -19,10 +20,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: '*');
 
         // 'guest' routes (login, register, password reset) send signed-in users back to the site
-        $middleware->redirectUsersTo(fn (Request $request) => $request->routeIs('coordinator.*') ? route('initiative.show') : '/');
+        $middleware->redirectUsersTo(fn (Request $request) => $request->routeIs('coordinator.*') ? route('coordinator.dashboard') : '/');
 
         $middleware->alias([
             'admin' => AdminMiddleware::class,
+            'coordinator' => CoordinatorMiddleware::class,
             'user' => UserMiddleware::class,
             'profile.complete' => EnsureProfileComplete::class,
         ]);

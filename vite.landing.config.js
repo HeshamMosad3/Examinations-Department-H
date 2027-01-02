@@ -31,6 +31,7 @@ export default defineConfig({
                 'resources/landing/bootstrap/course-details-v2.js',
                 'resources/landing/bootstrap/initiative.js',
                 'resources/landing/bootstrap/coordinator.js',
+                'resources/landing/bootstrap/coordinator-dashboard.js',
             ],
             buildDirectory: 'assets/website/build',
             hotFile: 'public/landing.hot',

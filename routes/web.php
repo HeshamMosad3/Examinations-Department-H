@@ -5,6 +5,7 @@
 use App\Http\Controllers\Dashboard\Admin;
 use App\Http\Controllers\Website\AuthController;
 use App\Http\Controllers\Website\CoordinatorAuthController;
+use App\Http\Controllers\Website\CoordinatorDashboardController;
 use App\Http\Controllers\Website\InitiativeController;
 use App\Http\Controllers\Website\LandingController;
 use App\Http\Controllers\Website\LifeWheelController;
@@ -35,18 +36,28 @@ Route::get('/training-initiative', [InitiativeController::class, 'show'])->name(
 Route::post('/training-initiative/nominations', [InitiativeController::class, 'nominate'])->middleware('throttle:10,1')->name('initiative.nominations.store');
 Route::post('/training-initiative/quotes', [InitiativeController::class, 'quote'])->middleware('throttle:10,1')->name('initiative.quotes.store');
 
-// بوابة المنسقين: دخول، ونسيت كلمة المرور، وإنشاء كلمة المرور من الرابط المرسل بالبريد
-Route::prefix('coordinator')->name('coordinator.')->controller(CoordinatorAuthController::class)->group(function () {
-    Route::middleware('guest:coordinator')->group(function () {
-        Route::get('/login', 'showLogin')->name('login');
-        Route::post('/login', 'login')->middleware('throttle:10,1')->name('login.post');
-        Route::get('/forgot-password', 'showForgot')->name('password.forgot');
-        Route::post('/forgot-password', 'sendLink')->middleware('throttle:5,1')->name('password.send');
+// بوابة المنسقين: دخول، إنشاء كلمة المرور، ولوحة تحكم المنسق (حارس coordinator)
+Route::prefix('coordinator')->name('coordinator.')->group(function () {
+    Route::controller(CoordinatorAuthController::class)->group(function () {
+        Route::middleware('guest:coordinator')->group(function () {
+            Route::get('/login', 'showLogin')->name('login');
+            Route::post('/login', 'login')->middleware('throttle:10,1')->name('login.post');
+            Route::get('/forgot-password', 'showForgot')->name('password.forgot');
+            Route::post('/forgot-password', 'sendLink')->middleware('throttle:5,1')->name('password.send');
+        });
+        Route::get('/create-password/{token}', 'showCreatePassword')->name('password.create');
+        Route::post('/create-password', 'createPassword')->middleware('throttle:10,1')->name('password.store');
+        Route::get('/password-created', 'showCreated')->name('password.created');
+        Route::post('/logout', 'logout')->name('logout');
     });
-    Route::get('/create-password/{token}', 'showCreatePassword')->name('password.create');
-    Route::post('/create-password', 'createPassword')->middleware('throttle:10,1')->name('password.store');
-    Route::get('/password-created', 'showCreated')->name('password.created');
-    Route::post('/logout', 'logout')->name('logout');
+
+    Route::middleware('coordinator')->controller(CoordinatorDashboardController::class)->group(function () {
+        Route::redirect('/', '/coordinator/dashboard');
+        Route::get('/dashboard', 'home')->name('dashboard');
+        Route::get('/employees', 'employees')->name('employees.index');
+        Route::get('/employees/{employee}', 'showEmployee')->whereNumber('employee')->name('employees.show');
+        Route::get('/certificates/{nominee}', 'showCertificate')->whereNumber('nominee')->name('certificates.show');
+    });
 });
 
 Route::view('/life-wheel.html', 'website.life-wheel')->name('life-wheel.explore');

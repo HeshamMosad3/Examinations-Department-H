@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Container" clip-path="url(#clip0_0_4)">
+<path id="Icon" d="M3.53333 14.5667C2.94444 14.5667 2.44722 14.3639 2.04167 13.9583C1.63611 13.5528 1.43333 13.0556 1.43333 12.4667V3.53333C1.43333 2.94444 1.63611 2.44722 2.04167 2.04167C2.44722 1.63611 2.94444 1.43333 3.53333 1.43333H8.13333V3.53333H3.53333V3.53333V3.53333V12.4667V12.4667V12.4667H8.13333V14.5667H3.53333ZM10.45 12.1333L8.98333 10.65L10.5833 9.05H5.86667V6.95H10.5833L8.98333 5.35L10.45 3.86667L14.5667 8L10.45 12.1333Z" fill="white" fill-opacity="0.9"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>

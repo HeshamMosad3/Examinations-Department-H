@@ -64,7 +64,8 @@
       <p class="ini-hero-text">{{ cms('initiative.hero.text', 'ندعوكم لاختيار الدورات التي تناسب احتياجات جهتكم، وترشيح منسوبيكم، ومتابعة حضورهم عبر تقارير تفاعلية تعرض تفاصيل كل دورة وملخصًا لجميع الدورات.') }}</p>
       <div class="ini-hero-btns">
         @auth('coordinator')
-          <form method="POST" action="{{ route('coordinator.logout') }}">@csrf<button type="submit" class="ini-btn ini-btn--fill"><span>{{ cms('initiative.hero.logout_button', 'تسجيل الخروج') }}</span></button></form>
+          <a href="{{ route('coordinator.dashboard') }}" class="ini-btn ini-btn--fill"><span>{{ cms('initiative.hero.dashboard_button', 'لوحة المنسق') }}</span><img src="/assets/website/icons/courses/arrow-left.svg" alt="" aria-hidden="true" /></a>
+          <form method="POST" action="{{ route('coordinator.logout') }}">@csrf<button type="submit" class="ini-btn ini-btn--line"><span>{{ cms('initiative.hero.logout_button', 'تسجيل الخروج') }}</span></button></form>
         @else
         <a href="{{ cms_url('initiative.hero.login_url', '/coordinator/login') }}" class="ini-btn ini-btn--fill"><span>{{ cms('initiative.hero.login_button', 'دخول المنسق') }}</span><img src="/assets/website/icons/courses/arrow-left.svg" alt="" aria-hidden="true" /></a>
         @endauth

@@ -33,11 +33,11 @@ class CoordinatorPortalTest extends TestCase
     {
         $this->coordinator();
         $this->get('/coordinator/login')->assertOk()->assertSee('تسجيل دخول المنسق');
-        $this->post('/coordinator/login', ['email' => ' LEAD@example.com ', 'password' => 'OldSecret1'])->assertRedirect('/training-initiative');
+        $this->post('/coordinator/login', ['email' => ' LEAD@example.com ', 'password' => 'OldSecret1'])->assertRedirect('/coordinator/dashboard');
         $this->assertAuthenticated('coordinator');
         $this->assertGuest('web');
-        $this->get('/coordinator/login')->assertRedirect('/training-initiative');
-        $this->get('/training-initiative')->assertSee('تسجيل الخروج');
+        $this->get('/coordinator/login')->assertRedirect('/coordinator/dashboard');
+        $this->get('/training-initiative')->assertSee('لوحة المنسق')->assertSee('تسجيل الخروج');
 
         $this->post('/coordinator/logout')->assertRedirect('/coordinator/login');
         $this->assertGuest('coordinator');
@@ -72,7 +72,7 @@ class CoordinatorPortalTest extends TestCase
 
         $send('NewSecret1')->assertRedirect('/coordinator/password-created');
         $this->get('/coordinator/password-created')->assertOk()->assertSee('تم إنشاء كلمة المرور بنجاح!');
-        $this->post('/coordinator/login', ['email' => 'lead@example.com', 'password' => 'NewSecret1'])->assertRedirect('/training-initiative');
+        $this->post('/coordinator/login', ['email' => 'lead@example.com', 'password' => 'NewSecret1'])->assertRedirect('/coordinator/dashboard');
 
         $send('Another1Secret')->assertRedirect('/coordinator/forgot-password');
         $this->assertTrue(password_verify('NewSecret1', $coordinator->fresh()->password));

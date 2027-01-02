@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -19,6 +20,12 @@ class Coordinator extends Authenticatable
     public static function forNomination(TrainingNomination $nomination): self
     {
         return self::firstOrCreate(['email' => mb_strtolower(trim($nomination->email))], ['name' => $nomination->coordinator_name]);
+    }
+
+    /** @return Builder<TrainingNomination> */
+    public function nominations(): Builder
+    {
+        return TrainingNomination::forCoordinator($this);
     }
 
     public function setEmailAttribute(string $email): void

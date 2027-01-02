@@ -29,7 +29,7 @@ class CoordinatorAuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->route('initiative.show');
+        return redirect()->intended(route('coordinator.dashboard'));
     }
 
     public function showForgot(): View
